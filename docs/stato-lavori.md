@@ -67,6 +67,7 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 Globo in fondo alla home, senza librerie. Compare solo se c'è `dati/clienti.json` con i numeri veri per Paese (formato in `clienti()`, `lib/catalogo.php`); si gestirà dal pannello. Nell'anteprima i numeri sono inventati.
 
 ## Bozze da valutare (`docs/bozze/`)
+- **Pannello, catalogo** (`catalogo.php`): pubblicati, sospesi, mancanti rispetto a mechanicalparts, modifica completa. Due disposizioni: scheda a pagina intera, oppure elenco a fianco.
 - **Pannello**, risposta a una richiesta: contatti del cliente in alto, articoli chiesti, risposte pronte, messaggio e preventivo in allegato (file preparato con il programma del cliente, salvato con la richiesta), con l’email dal vivo di lato. Niente prezzi.
 
 ## Privacy e cookie: cosa c'è su violimacchine.it (letto il 27 dicembre 2026)
@@ -87,6 +88,7 @@ Sito pubblico:
 Poi: pannello con MySQL e «Allinea». Alla fine: privacy e cookie, controlli e messa online (togliere o aggiornare `SITO_DI_PROVA`).
 
 Pannello, richieste già fatte:
+- Un accesso per persona, tutti con gli stessi permessi. Password, più codice via email da un dispositivo nuovo. Si comincia dal catalogo.
 - Catalogo molto dettagliato: modifiche, spostamenti, foto, parametri, documenti, stato pubblicato o sospeso.
 - Vista di confronto: articoli pubblicati, sospesi e **mancanti rispetto a mechanicalparts**, ben evidenziati, per capire con il cliente se hanno cambiato nome o non si usano più. Partenza: i 23 di `docs/confronto-mechanicalparts.md`.
 - Ricambi in evidenza scelti a mano, con suggerimenti dalle statistiche (più richiesti, più visitati).
