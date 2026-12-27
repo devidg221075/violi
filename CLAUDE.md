@@ -19,7 +19,8 @@
 - Priorità: grafica il più possibile allineata al sito ufficiale, velocità, scelta semplice di prodotto e parametri, pannello facile.
 - Il sito si carica con file zip: password e dati del server non vanno mai nello zip né su GitHub (il repository è pubblico).
 - **A ogni fermata con una domanda** consegna lo zip aggiornato (`php strumenti/pacchetto.php`) da caricare su https://nuovoviolistore.keyidea.it/. Lo zip non contiene il `.htaccess` principale, altrimenti si perde la versione di PHP scelta (8.5): se cambia, va detto a parte.
-- Idee da valutare al passo del pannello: assistente che guida l'inserimento di un articolo, modelli di prodotto da completare.
+- **Modelli di scheda per tipo di articolo** (a misure, su misura, a modelli, pezzo unico): proposti in base ai dati e selezionabili dal pannello. Quando si crea un articolo, un assistente chiede i dati previsti dal suo modello, partendo da quelli che ci sono oggi.
+- La scheda articolo deve essere pulita, moderna e giovane, non solo riordinata.
 - I dati dubbi degli articoli non si inventano: si tolgono dalla pagina e si scrivono in `da_verificare`.
 - L'abbinamento ricambio-macchina è facoltativo e vale per tipo di macchina: i dati per modello potrebbero non esserci. Mai scrivere «compatibile»; il cliente può indicare modello o matricola nella richiesta.
 - È uno store di **ricambi**: home, menù e percorsi partono dai ricambi; le pagine macchina restano come guida secondaria.

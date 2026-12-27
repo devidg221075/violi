@@ -18,6 +18,21 @@ Categorie come foto con titolo e sottocategorie sopra, 8 ricambi in griglia, tre
 
 Ogni lavorazione è una fascia con foto che si apre e si chiude, la prima già aperta; la ricerca apre tutte quelle con risultati. I 49 articoli restano separati, le categorie vuote mostrano lo 0.
 
+## Da decidere adesso: la scheda articolo
+
+Tre stili in `docs/bozze-articolo/` (A luminosa, B fascia verde, C misura in grande). Per vederli: `php strumenti/esporta.php CARTELLA && php docs/bozze-articolo/fai.php CARTELLA`.
+
+Modelli per tipo, oggi ricavati dai dati (poi campo `modello_scheda`, modificabile dal pannello):
+
+| Modello | Articoli | Quando | Dati che l'assistente chiederà |
+|---|---|---|---|
+| A misure | 15 | si sceglie da un elenco | nome, foto, descrizione, elenco delle misure, una o più scelte, misura fuori elenco |
+| Su misura | 8 | il cliente scrive o seleziona una misura | come sopra, più campi da compilare e unità |
+| A modelli | 17 | articoli gemelli, separati | nome, foto, modello o misura, articoli collegati |
+| Pezzo unico | 9 | nessuna scelta | nome, foto, descrizione, dati tecnici |
+
+Per tutti: categorie, unità, condizioni di fornitura.
+
 ## Dopo, un passo alla volta
 
 1. Presentazione della scheda articolo.
