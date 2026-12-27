@@ -13,6 +13,14 @@ $attiva = in_array($vista, ['articolo', 'categoria'], true) ? 'negozio' : $qui;
 <?php } elseif (Contesto::$base !== '') { ?><link rel="canonical" href="<?= e(assoluto($qui)) ?>">
 <?php } ?>
 <meta name="theme-color" content="#045327">
+<?php if (Contesto::$base !== '') { ?><link rel="icon" href="<?= e(Contesto::$base) ?>favicon.ico" sizes="32x32">
+<?php } ?><link rel="icon" href="<?= risorsa('icone/icona.svg') ?>" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="<?= risorsa('icone/icona-apple.png') ?>">
+<link rel="manifest" href="<?= risorsa('icone/site.webmanifest') ?>">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Violi Macchine"><meta property="og:title" content="<?= e($titolo) ?>">
+<?php if ($descrizione) { ?><meta property="og:description" content="<?= e($descrizione) ?>">
+<?php } if (Contesto::$base !== '') { ?><meta property="og:url" content="<?= e(assoluto($qui)) ?>"><meta property="og:image" content="<?= e(assoluto('assets/icone/condivisione.png')) ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<?php } ?>
 <link rel="preload" href="<?= risorsa('caratteri/titillium-400.woff2') ?>" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="<?= risorsa('sito.css') ?>">

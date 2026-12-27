@@ -64,7 +64,7 @@ function assoluto(string $percorso): string
 // L'indirizzo cambia quando cambia il file: chi torna sul sito vede subito stile e foto nuovi
 function risorsa(string $file): string
 {
-    $v = Contesto::$file === '' && preg_match('/\.(css|js|webp|svg)$/', $file) ? '?v=' . @filemtime(dirname(__DIR__) . '/assets/' . $file) : '';
+    $v = Contesto::$file === '' && preg_match('/\.(css|js|webp|svg|png)$/', $file) ? '?v=' . @filemtime(dirname(__DIR__) . '/assets/' . $file) : '';
     return e(Contesto::$radice . 'assets/' . $file . $v);
 }
 

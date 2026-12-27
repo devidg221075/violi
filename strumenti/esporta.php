@@ -20,6 +20,7 @@ foreach ($pagine as $p) {
     $foto = array_merge($foto, $x[1]);
 }
 foreach (glob(dirname(__DIR__) . '/assets/caratteri/*.woff2') as $c) { $foto[] = 'caratteri/' . basename($c); }
+foreach (glob(dirname(__DIR__) . '/assets/icone/*') as $i) { $foto[] = 'icone/' . basename($i); }
 foreach (array_unique($foto) as $f) {
     @mkdir(dirname("$dove/assets/$f"), 0777, true);
     copy(dirname(__DIR__) . "/assets/$f", "$dove/assets/$f");

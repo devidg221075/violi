@@ -20,8 +20,9 @@ foreach ($testi as $t) {
 }
 foreach (articoli() as $a) { foreach ($a['foto'] as $f) { $usati[] = 'foto/' . $f['file']; } }
 foreach (glob("$radice/assets/caratteri/*") as $c) { $usati[] = 'caratteri/' . basename($c); }
+foreach (glob("$radice/assets/icone/*") as $i) { $usati[] = 'icone/' . basename($i); }
 $file = array_map(fn($f) => 'assets/' . $f, array_unique($usati));
-array_push($file, '.htaccess', 'index.php', 'dati/.htaccess', 'dati/catalogo.json', 'lib/.htaccess');
+array_push($file, '.htaccess', 'index.php', 'favicon.ico', 'dati/.htaccess', 'dati/catalogo.json', 'lib/.htaccess');
 foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$radice/lib", FilesystemIterator::SKIP_DOTS)) as $f) {
     if ($f->getExtension() === 'php') { $file[] = substr($f->getPathname(), strlen($radice) + 1); }
 }

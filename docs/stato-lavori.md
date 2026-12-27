@@ -14,6 +14,16 @@ Categorie come foto con titolo e sottocategorie sopra, 8 ricambi in griglia, tre
 
 «I ricambi più richiesti» legge `in_evidenza` in `dati/catalogo.json`. L'elenco è **provvisorio, scelto a mano**: non ci sono ancora dati di visite o richieste. Prima della messa online va confermato dal cliente, oppure va cambiato il titolo. Il pannello lo ordinerà da solo, con possibilità di fissare gli articoli.
 
+## Da decidere adesso: lo shop
+
+Tre bozze in `docs/bozze-shop/`, tutte con i 49 articoli separati e i nomi del cliente. Le sottocategorie vuote diventano una riga «Su richiesta».
+
+- **1**: griglia più fitta, 4 per riga.
+- **2**: lavorazioni che si aprono e si chiudono, la prima già aperta. **Consigliata.**
+- **3**: elenco a righe su due colonne.
+
+Per vederle: `php strumenti/esporta.php CARTELLA && php docs/bozze-shop/fai.php CARTELLA`.
+
 ## Dopo, un passo alla volta
 
 1. Presentazione dei prodotti nello shop e nella scheda.

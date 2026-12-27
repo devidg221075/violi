@@ -12,8 +12,8 @@
 </section>
 <?php if ($scelti = in_evidenza()) { ?><section class="largo sezione">
   <div class="intesta"><h2>I ricambi più richiesti</h2></div>
-  <ul class="vetrina"><?php foreach ($scelti as $x) { ?>
-    <li><a href="<?= url(indirizzo_articolo($x['articolo'])) ?>"><span class="foto"><?= immagine($x['articolo']['foto'][0] ?? null, '') ?></span><span class="che"><strong><?= e($x['nome']) ?></strong><small><?= e($x['nota']) ?></small></span></a></li>
+  <ul class="vetrina"><?php foreach ($scelti as $a) { ?>
+    <li><a href="<?= url(indirizzo_articolo($a)) ?>"><span class="foto"><?= immagine($a['foto'][0] ?? null, '') ?></span><span class="che"><strong><?= e(tr($a['nome'])) ?></strong><small><?= e(in_breve($a)) ?></small></span></a></li>
   <?php } ?></ul>
 </section><?php } ?>
 <section class="tre"><ol class="largo">

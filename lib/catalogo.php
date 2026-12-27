@@ -92,24 +92,7 @@ function gruppo(array $a): array
 // I ricambi mostrati in home, nell'ordine scelto. Chi non esiste più o è nascosto salta da solo.
 function in_evidenza(int $quanti = 8): array
 {
-    $scelti = [];
-    foreach (catalogo()['in_evidenza'] ?? [] as $x) {
-        $a = articolo($x['articolo']);
-        if ($a) {
-            $versioni = count(gruppo($a));
-            $nota = in_breve($a);
-            // Una nota troppo lunga verrebbe tagliata: si dice solo quante versioni ci sono
-            if ($versioni < 2 && mb_strlen($nota) > 32 && $a['opzioni']) {
-                $versioni = count($a['opzioni'][0]['voci']);
-            }
-            $scelti[] = [
-                'articolo' => $a,
-                'nome' => tr($x['nome'] ?? $a['nome']),
-                'nota' => $versioni > 1 ? $versioni . ' versioni a scelta' : $nota,
-            ];
-        }
-    }
-    return array_slice($scelti, 0, $quanti);
+    return array_slice(array_filter(array_map('articolo', catalogo()['in_evidenza'] ?? [])), 0, $quanti);
 }
 
 function quanti(int $n): string
