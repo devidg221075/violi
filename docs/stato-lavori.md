@@ -50,10 +50,15 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 - Testata e foto degli articoli viaggiano dentro l'email in JPG. Le foto richiedono la libreria grafica di PHP (GD) con WebP: senza, l'email parte senza foto.
 - Da provare: Gmail, Outlook, Apple Mail e consegna vera dal server.
 
+## Fascia in cima alla home (`assets/apertura.js`)
+
+- Foto, macchina 3D e marchio 3D si alternano (6 secondi la foto, 11 le altre), con pulsanti per scegliere e fermare. Tutto disegnato dal codice, senza librerie: circa 9 KB compressi, caricati dopo la foto.
+- Resta ferma se chi guarda ha chiesto meno movimento, mentre scrive nella ricerca o se la fascia non è in vista. Senza 3D resta la foto e i pulsanti spariscono.
+- Da provare: Firefox su un computer vero, fluidità su telefoni economici.
+
 ## Bozze da valutare (`docs/bozze/`)
 
 - **Pannello**: risposta alla richiesta con prezzo per riga, totale automatico, consegna, validità, risposte pronte. Due disposizioni: dati del cliente di lato, oppure email dal vivo. I prezzi sono inventati: lo store non ne ha.
-- **Home**: foto, macchina 3D e marchio 3D che si alternano (`macchina.js`, senza librerie; senza WebGL2 resta la foto). `python3 docs/bozze/home-3d.py CARTELLA_ESPORTATA`.
 
 ## Privacy e cookie: cosa c'è su violimacchine.it (letto il 27 dicembre 2026)
 

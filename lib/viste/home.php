@@ -1,9 +1,12 @@
-<section class="apertura"><img src="<?= risorsa('foto/testata.webp') ?>" alt="" width="1500" height="1000" fetchpriority="high">
+<section class="apertura"><div class="sfondo vivo"><img src="<?= risorsa('foto/testata.webp') ?>" alt="" width="1500" height="1000" fetchpriority="high"></div><div class="sfondo tre-d"><canvas data-logo="<?= risorsa('violi-logo-web.webp') ?>" aria-hidden="true"></canvas></div><div class="sfondo tre-d"><canvas aria-hidden="true"></canvas></div>
 <div class="largo"><div class="cornice">
   <p>Ricambi originali Violi Macchine</p>
   <h1>Trova il ricambio giusto.</h1>
   <?= vista('cerca', ['id' => 'q', 'etichetta' => 'Nome del pezzo, misura o modello']) ?>
-</div></div></section>
+</div>
+<div class="comandi" role="group" aria-label="Immagine in alto"><button type="button" aria-pressed="true">Foto</button><button type="button" aria-pressed="false">Macchina</button><button type="button" aria-pressed="false">Marchio</button><button type="button">Ferma</button></div>
+</div></section>
+<script src="<?= risorsa('apertura.js') ?>" defer></script>
 <section class="largo sezione">
   <div class="intesta"><h2>Scegli la lavorazione</h2><a href="<?= url('negozio') ?>">Tutti i <?= quanti(count(articoli())) ?></a></div>
   <ul class="lavorazioni"><?php foreach (sottocategorie() as $c) { ?>

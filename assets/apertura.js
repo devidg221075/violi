@@ -1,4 +1,5 @@
-/* Bozza: avvolgitore e marchio in 3D disegnati dal codice, senza librerie né modelli da scaricare. macchina(canvas, targa) → l'avvolgitore, macchina(canvas) → il marchio; { parti, ferma } oppure null se il 3D non c'è */
+/* Fascia in cima alla home: foto, macchina 3D e marchio 3D che si alternano. Il 3D è disegnato dal codice, senza librerie né modelli da scaricare.
+   macchina(canvas, logo) → l'avvolgitore, macchina(canvas) → il marchio; danno { parti, ferma, disegna }, oppure null se il browser non ha il 3D: resta la foto. */
 // I tre pezzi del marchio, dal tracciato ufficiale di assets/violi-logo-web.svg: non modificarli a mano
 const MARCHIO = [[[-0.65,1.1],[-0.541,0.829],[-0.433,0.56],[-0.325,0.292],[-0.217,0.025],[-0.109,-0.243],[0.0,-0.513],[0.111,-0.243],[0.222,0.025],[0.332,0.292],[0.442,0.56],[0.553,0.828],[0.664,1.098],[0.674,1.075],[0.684,1.054],[0.693,1.034],[0.701,1.016],[0.709,0.998],[0.716,0.98],[0.747,0.91],[0.778,0.839],[0.808,0.769],[0.838,0.698],[0.868,0.627],[0.897,0.556],[0.902,0.54],[0.905,0.523],[0.906,0.506],[0.905,0.488],[0.902,0.472],[0.897,0.457],[0.787,0.206],[0.676,-0.046],[0.565,-0.297],[0.453,-0.548],[0.34,-0.799],[0.228,-1.05],[0.221,-1.06],[0.212,-1.071],[0.2,-1.08],[0.187,-1.088],[0.174,-1.094],[0.162,-1.096],[0.106,-1.098],[0.05,-1.099],[-0.006,-1.099],[-0.062,-1.099],[-0.118,-1.098],[-0.174,-1.096],[-0.186,-1.094],[-0.199,-1.089],[-0.212,-1.082],[-0.223,-1.073],[-0.233,-1.062],[-0.239,-1.052],[-0.347,-0.789],[-0.454,-0.526],[-0.561,-0.263],[-0.668,0.001],[-0.774,0.265],[-0.88,0.529],[-0.884,0.538],[-0.887,0.549],[-0.889,0.559],[-0.889,0.57],[-0.889,0.58],[-0.886,0.589],[-0.848,0.671],[-0.81,0.754],[-0.771,0.838],[-0.732,0.923],[-0.691,1.011]],[[1.559,-1.1],[1.486,-1.1],[1.414,-1.1],[1.344,-1.1],[1.274,-1.1],[1.205,-1.1],[1.137,-1.098],[1.128,-1.096],[1.118,-1.092],[1.109,-1.085],[1.101,-1.077],[1.093,-1.068],[1.088,-1.059],[1.044,-0.95],[1.0,-0.841],[0.956,-0.731],[0.911,-0.621],[0.868,-0.511],[0.824,-0.401],[0.821,-0.392],[0.818,-0.382],[0.816,-0.371],[0.815,-0.361],[0.816,-0.351],[0.818,-0.342],[0.852,-0.259],[0.886,-0.175],[0.921,-0.09],[0.956,-0.005],[0.993,0.083],[1.031,0.174],[1.12,-0.04],[1.209,-0.253],[1.297,-0.465],[1.384,-0.676],[1.472,-0.887]],[[-1.559,-1.1],[-1.472,-0.888],[-1.384,-0.677],[-1.297,-0.466],[-1.209,-0.254],[-1.121,-0.041],[-1.032,0.174],[-1.017,0.138],[-1.003,0.105],[-0.99,0.073],[-0.977,0.042],[-0.964,0.012],[-0.951,-0.017],[-0.926,-0.075],[-0.898,-0.133],[-0.87,-0.191],[-0.846,-0.25],[-0.829,-0.308],[-0.822,-0.367],[-0.828,-0.424],[-0.843,-0.481],[-0.867,-0.538],[-0.894,-0.596],[-0.922,-0.653],[-0.948,-0.71],[-0.97,-0.766],[-0.993,-0.822],[-1.016,-0.878],[-1.038,-0.934],[-1.06,-0.99],[-1.081,-1.046],[-1.089,-1.066],[-1.099,-1.08],[-1.111,-1.09],[-1.126,-1.097],[-1.143,-1.1],[-1.164,-1.1],[-1.228,-1.099],[-1.293,-1.099],[-1.359,-1.099],[-1.425,-1.1],[-1.491,-1.1]]];
 function macchina(canvas, targa) {
@@ -93,18 +94,39 @@ void main(){vec3 q=o.xyz/o.w*.5+.5;float l=0.;for(int i=-2;i<=2;i++)for(int j=-2
   const per = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[i * 4 + j] += a[k * 4 + j] * b[i * 4 + k]; return o; }, norma = v => { const l = hypot(...v); return v.map(x => x / l); }, X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], D = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const guarda = (e, c) => { const z = norma(e.map((v, i) => v - c[i])), x = norma(X([0, 1, 0], z)), y = X(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -D(x, e), -D(y, e), -D(z, e), 1]; }, ruota = (a, x, y, z) => [1, 0, 0, 0, 0, cos(a), sin(a), 0, 0, -sin(a), cos(a), 0, x, y, z, 1];
   const SOLE = norma([-.35, 1, .55]), LU = per([1 / 5.2, 0, 0, 0, 0, 1 / 5.2, 0, 0, 0, 0, -2 / 24, 0, 0, 0, -1, 1], guarda(SOLE.map((v, i) => v * 12 + [.4, .8, -.5][i]), [.4, .8, -.5]));
-  let id = 0, prima = 0, tempo = 0, mx = 0, mxv = 0;
+  let id = 0, prima = 0, fini = 1, media = 16, conta = 0, tempo = 0, mx = 0, mxv = 0;
   const muovi = e => { const r = canvas.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; }; addEventListener('pointermove', muovi, { passive: true });
   function disegna(t) {
-    const dpr = min(devicePixelRatio || 1, 2), W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return; const w = Math.round(W * dpr), h = Math.round(H * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const dpr = min(devicePixelRatio || 1, 2) * fini, W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return; const w = Math.round(W * dpr), h = Math.round(H * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     mxv += (mx - mxv) * .05; const th = t * .55, gira = th - .42 * sin(2 * th);   // rallenta quando è di fronte
-    const giroB = t * 2.1, xg = -.12 + .66 * (2 / PI) * Math.asin(sin(t * .32)) * .98, a = targa ? -.72 + .13 * sin(t * .21) + mxv * .35 : mxv * .3, stretto = W < 800, dist = targa ? stretto ? 12.5 : 11.2 : stretto ? 11 : 9.5, c = targa ? [.35, 1.35, -.55] : [0, 1.02, 0], E = [c[0] + dist * sin(a) * .93, c[1] + dist * (targa ? .36 : .14), c[2] + dist * cos(a) * .93];
-    const asp = W / H, f = stretto ? 1 / Math.tan(.29 * max(1, .62 / asp)) : 1 / Math.tan(.2), ox = stretto ? 0 : .47, oy = stretto ? targa ? -.34 : -.36 : targa ? .03 : 0, V = per([f / asp, 0, 0, 0, 0, f, 0, 0, -ox, -oy, -1.004, -1, 0, 0, -.2, 0], guarda(E, c));
+    const giroB = t * 2.1, xg = -.12 + .66 * (2 / PI) * Math.asin(sin(t * .32)) * .98, a = targa ? -.72 + .13 * sin(t * .21) + mxv * .35 : mxv * .3, stretto = W < 701, medio = !stretto && W < 1200, dist = targa ? stretto ? 13.8 : 11.2 : stretto ? 11 : medio ? 12.5 : 9.5, c = targa ? [.35, 1.35, -.55] : [0, 1.02, 0], E = [c[0] + dist * sin(a) * .93, c[1] + dist * (targa ? .36 : .14), c[2] + dist * cos(a) * .93];
+    const asp = W / H, f = stretto ? 1 / Math.tan(.29 * max(1, .62 / asp)) : 1 / Math.tan(.2), ox = stretto ? 0 : medio ? targa ? .54 : .66 : .47, oy = stretto ? targa ? -.27 : -.36 : targa ? .03 : 0, V = per([f / asp, 0, 0, 0, 0, f, 0, 0, -ox, -oy, -1.004, -1, 0, 0, -.2, 0], guarda(E, c));
     const M = z => z.moto === 'marchio' ? [cos(gira), 0, -sin(gira), 0, 0, 1, 0, 0, sin(gira), 0, cos(gira), 0, 0, 1.2 + .06 * sin(t), 0, 1] : z.moto === 'bobina' ? ruota(giroB, 0, Y, 0) : z.moto === 'carrello' ? ruota(0, xg, 0, 0) : z.moto === 'puleggia' ? ruota(giroB * RB / z.P.r * z.P.s, xg, z.P.y, z.P.z) : ruota(0, 0, 0, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, LATO, LATO); gl.clear(gl.DEPTH_BUFFER_BIT); ombra.usa(); gl.uniformMatrix4fv(ombra.L, false, LU); for (const z of pezzi) if (!z.suolo) { gl.uniformMatrix4fv(ombra.M, false, M(z)); gl.bindVertexArray(z.vao); gl.drawArrays(gl.TRIANGLES, 0, z.quanti); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); vero.usa(); gl.uniformMatrix4fv(vero.V, false, V); gl.uniformMatrix4fv(vero.L, false, LU); gl.uniform3fv(vero.E, E); gl.uniform3fv(vero.S, SOLE); gl.uniform1i(vero.T, 0); gl.uniform1i(vero.U, 1); gl.uniform4f(vero.Q, TX[0], TZ[0], TX[1] - TX[0], TZ[1] - TZ[0]);
     for (const z of pezzi) { gl.uniformMatrix4fv(vero.M, false, M(z)); gl.uniform3fv(vero.C, z.colore); gl.uniform1f(vero.A, z.metallo); gl.uniform1f(vero.R, z.ruvido); gl.uniform1f(vero.G, z.suolo || -(z.logo || 0)); gl.bindVertexArray(z.vao); gl.drawArrays(gl.TRIANGLES, 0, z.quanti); }
   }
-  const passo = o => { tempo += min(.05, (o - prima) / 1000); prima = o; disegna(tempo); id = requestAnimationFrame(passo); };
-  return { parti() { if (!id) { prima = performance.now(); id = requestAnimationFrame(passo); } }, ferma() { cancelAnimationFrame(id); id = 0; }, disegna: t => disegna(tempo = t ?? tempo) };
+  // Sui dispositivi lenti si abbassa la definizione, non la fluidità
+  const passo = o => { media += (min(200, o - prima) - media) * .08; if (++conta > 25 && media > 30 && fini > .5) { fini *= .75; conta = 0; } tempo += min(.05, (o - prima) / 1000); prima = o; disegna(tempo); id = requestAnimationFrame(passo); };
+  return { parti() { if (!id) { prima = performance.now(); media = 16; conta = 0; id = requestAnimationFrame(passo); } }, ferma() { cancelAnimationFrame(id); id = 0; }, disegna: t => disegna(tempo = t ?? tempo) };
+}
+
+{
+  const fascia = document.querySelector('.apertura'), sfondi = [...fascia.querySelectorAll('.sfondo')], comandi = fascia.querySelector('.comandi'), [pausa, ...scelte] = [...comandi.querySelectorAll('button')].reverse(), viste = scelte.reverse(), pronte = [];
+  let ora = 0, gira = !matchMedia('(prefers-reduced-motion:reduce)').matches, visibile = true, timer;
+  const anima = () => pronte.forEach((m, i) => m && (i === ora && visibile && gira ? m.parti() : m.ferma()));
+  // Senza 3D (o se si interrompe) resta la foto e i pulsanti spariscono
+  const via = () => { pronte.forEach(m => m?.ferma()); pronte[1] = pronte[2] = null; comandi.hidden = true; gira = false; mostra(0); };
+  function mostra(k) {
+    if (k && pronte[k] === undefined) { const c = sfondi[k].querySelector('canvas'); pronte[k] = macchina(c, c.dataset.logo); if (!pronte[k]) return via(); c.addEventListener('webglcontextlost', via); }
+    ora = k; sfondi.forEach((x, i) => x.classList.toggle('vivo', i === k)); viste.forEach((b, i) => b.setAttribute('aria-pressed', i === k)); pronte[k]?.disegna(); anima(); turno();
+  }
+  // Chi sta scrivendo nella ricerca non viene disturbato
+  function turno() { clearTimeout(timer); if (gira) timer = setTimeout(() => { if (!visibile || document.hidden || fascia.querySelector('.cerca').contains(document.activeElement)) return turno(); let k = ora; do k = (k + 1) % viste.length; while (viste[k].hidden); mostra(k); }, ora ? 11000 : 6000); }
+  const scritta = () => pausa.textContent = gira ? 'Ferma' : 'Anima';
+  viste.forEach((b, i) => b.onclick = () => mostra(i));
+  pausa.onclick = () => { gira = !gira; scritta(); anima(); turno(); };
+  new IntersectionObserver(e => { visibile = e[0].isIntersecting; anima(); }).observe(fascia);
+  addEventListener('resize', () => pronte[ora]?.disegna());
+  scritta(); turno();
 }

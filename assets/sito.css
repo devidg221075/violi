@@ -83,10 +83,13 @@ input,select,textarea{font:inherit;color:var(--scuro);background:#fff;border:1px
 .suggeriti li+li{border-top:1px solid var(--riga)}.niente{padding:16px}
 /* Apertura con la cornice */
 .apertura{position:relative;background:#5f9075;color:#fff}
-.apertura>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sfondo{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}.sfondo.vivo{opacity:1;visibility:visible;transition:opacity .9s}
+.sfondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tre-d{z-index:2;background:radial-gradient(circle at 74% 45%,#14916f,#075f43 38%,#033c1d 78%)}.tre-d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.comandi{position:absolute;right:calc(50% + 10px);bottom:16px;display:flex;gap:6px}html:not(.js) .comandi,.comandi[hidden]{display:none}.comandi button{min-height:40px;border:1px solid #ffffff8c;background:#033c1dcc;color:#fff;border-radius:22px;padding:4px 16px;font:600 15px Titillium,sans-serif;cursor:pointer}.comandi [aria-pressed=true]{background:#fff;color:#045327}
 .apertura::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#045327d9,#04532799 60%,#04532766)}
 .apertura .largo{position:relative;z-index:3;padding-block:34px 44px}
-.cornice{position:relative;padding:36px 0 34px 46px;max-width:1040px}
+.cornice{position:relative;z-index:1;padding:36px 0 34px 46px;max-width:1040px}
 .cornice::before{content:"";position:absolute;left:0;top:0;bottom:0;width:184px;border:solid #fff;border-width:11px 0 11px 11px;pointer-events:none}
 .cornice::after{content:"";position:absolute;left:180px;top:0;width:186px;height:56px;border:solid #fff;border-width:11px 11px 0 0;pointer-events:none}
 .cornice>*{position:relative;z-index:1}.cornice>p{font-weight:600;text-transform:uppercase;margin:0 0 10px;font-size:16px}
@@ -140,8 +143,10 @@ input,select,textarea{font:inherit;color:var(--scuro);background:#fff;border:1px
 .tendina{position:static;visibility:visible;opacity:1;width:100%;box-shadow:none;border:0;max-height:none}.js .tendina:not(.aperto){display:none}.tendina>ul{width:100%;grid-template-columns:1fr 1fr;gap:18px;padding:12px 14px;background:var(--grigio)}.tendina a{padding-block:8px}
 .con-lato{grid-template-columns:minmax(0,1fr)}.lato{position:static;max-height:none}.js .albero:not(.aperto){display:none}.apri-albero{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:50px;border:1px solid #87918c;border-radius:6px;background:#fff;padding:0 16px;font:600 17px Titillium,sans-serif;color:var(--scuro);cursor:pointer}.albero a{padding-block:10px}
 .due,.contatti{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:1199px){.apertura .largo{padding-bottom:76px}.comandi{left:0;right:auto}.apertura .cerca{max-width:min(500px,100%)}}
+@media(max-width:700px){.tre-d{background:radial-gradient(circle at 50% 78%,#14916f,#075f43 40%,#033c1d 85%)}.comandi{gap:4px}.comandi button{padding:4px 11px;font-size:14px}}
 @media(max-width:700px){body{font-size:16px}.logo img{height:44px}.griglia,.con-lato .griglia{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.barra .social span{display:none}.barra .largo{gap:8px}
-.apertura .largo{padding-block:24px 30px}.cornice{padding:46px 0 30px 24px}.cornice::before{border-width:9px 0 9px 9px;width:110px}.cornice::after{border-width:9px 9px 0 0;left:108px;width:90px;height:34px}
+.apertura .largo{padding-block:24px 330px}.cornice{padding:46px 0 30px 24px}.cornice::before{border-width:9px 0 9px 9px;width:110px}.cornice::after{border-width:9px 9px 0 0;left:108px;width:90px;height:34px}
 .cerca .bottone{padding-inline:18px}
 .reparto summary{grid-template-columns:88px minmax(0,1fr) auto;gap:12px;padding-right:12px}.reparto summary img{width:88px;height:76px}.reparto summary h2{font-size:17px}.reparto .dentro{padding:0 10px 14px}.sotto{padding:12px 8px 14px}.sotto strong{font-size:17px}.parte .largo,.vetro .largo,.doppio,.tendina>ul,.macchina{grid-template-columns:minmax(0,1fr)}.parte{padding-block:36px}.parte:nth-of-type(odd) img{order:0}.vetro .largo{padding-block:36px;gap:20px}.vetro section,.vetro section:last-child{padding:28px 22px}.vetro h2{font-size:31px}
 .righe li{grid-template-columns:64px minmax(0,1fr)}.righe img{width:64px;height:64px}.righe .campo{grid-column:2}.modulo{grid-template-columns:1fr}.blocco{padding-block:24px 48px}.mappa{height:220px}.lista{padding:10px 14px}}
