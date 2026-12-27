@@ -79,9 +79,10 @@ Fatto: ingresso, accessi, catalogo (elenco, in evidenza, sospesi, mancanti, modi
 - **Statistiche** (`lib/statistiche.php`): senza cookie; solo totali per giorno, con un'impronta giornaliera cancellata il giorno dopo. Consigliano gli articoli per la home. Da citare nell'informativa.
 - **Impostazioni**: destinatario, copia, mittente ed email di prova; accessi, con il codice via email che si può spegnere; clienti nel mondo. **Categorie**: nome, descrizione, visibilità.
 - **Nuovo articolo**: assistente in 5 passi, semplice o con varianti (misure da elenco, misura scritta, versione di un altro articolo).
+- **Ordine degli articoli** (`/pannello/ordine`): per ogni categoria, con trascinamento o frecce. Sta nel valore `ordine` del database e in `pubblicato.json`; un articolo in due categorie ha un posto suo in ciascuna, uno nuovo va in fondo.
+- Pannello installato e provato sul server di prova il 27 dicembre 2026: invio, email, risposta con allegato e modifica del catalogo funzionano. Per aggiornarlo: `php strumenti/pacchetto.php FILE.zip --aggiorna`.
 - Prove: `strumenti/prove/pannello.py`, su una copia non installata con database vuoto.
 
-Mancano: richieste e risposte con allegato, statistiche e suggerimenti, impostazioni (destinatario e copia), modifica delle categorie, ordine degli articoli nel catalogo.
 
 ## Bozze da valutare (`docs/bozze/`)
 - **Pannello**, risposta a una richiesta: contatti del cliente in alto, articoli chiesti, risposte pronte, messaggio e preventivo in allegato (file preparato con il programma del cliente, salvato con la richiesta), con l’email dal vivo di lato. Niente prezzi.

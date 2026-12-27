@@ -23,12 +23,41 @@ if (elenco) {
     catch (x) { t.checked = !t.checked; dice(x.message); }
     t.disabled = false;
   });
-  elenco.addEventListener('click', async e => {
-    const b = e.target.closest('.muovi button'); if (!b) return;
-    const r = b.closest('li'), v = righe().filter(x => !x.hidden), dopo = 'giu' in b.dataset, a = v[v.indexOf(r) + (dopo ? 1 : -1)]; if (!a) return;
-    try { await manda('sposta', { codice: r.dataset.c, vicino: a.dataset.c, dopo, evidenza: true }); a[dopo ? 'after' : 'before'](r); b.focus(); } catch (x) { dice(x.message); }
-  });
 }
+
+/* ---------- Ordine: frecce o trascinamento ----------
+   La riga si muove subito, il server riceve un comando alla volta. Se dice di no, torna tutto com'era. */
+$$('[data-ordine]').forEach(l => {
+  const visibili = () => [...l.children].filter(x => !x.hidden); let coda = Promise.resolve(), salvati = [...l.children];
+  const salva = r => {
+    const v = [...l.children], i = v.indexOf(r), dopo = i > 0, vicino = v[dopo ? i - 1 : 1];
+    coda = coda.then(async () => { try { await manda('sposta', { codice: r.dataset.c, vicino: vicino.dataset.c, dopo, categoria: l.dataset.ordine }); salvati = v; dice('Ordine salvato'); } catch (x) { l.append(...salvati); dice(x.message); } });
+  };
+  l.addEventListener('click', e => {
+    const b = e.target.closest('.muovi button'); if (!b) return;
+    const r = b.closest('li'), v = visibili(), giu = 'giu' in b.dataset, a = v[v.indexOf(r) + (giu ? 1 : -1)]; if (!a) return;
+    a[giu ? 'after' : 'before'](r); b.focus(); salva(r);
+  });
+  l.addEventListener('pointerdown', e => {
+    const p = e.target.closest('[data-presa]'); if (!p || e.button) return;
+    e.preventDefault(); p.setPointerCapture(e.pointerId);
+    const r = p.closest('li'), prima = [...l.children]; let y = e.clientY, giro;
+    r.classList.add('preso');
+    const passo = () => {
+      if (y < 70) scrollBy(0, -9); else if (y > innerHeight - 70) scrollBy(0, 9);
+      const v = visibili(), i = v.indexOf(r), su = v[i - 1], giu = v[i + 1], meta = x => { const q = x.getBoundingClientRect(); return q.top + q.height / 2; };
+      // Si muovono le righe vicine: spostando quella presa il browser lascerebbe la presa
+      if (su && y < meta(su)) r.after(su); else if (giu && y > meta(giu)) r.before(giu);
+      giro = requestAnimationFrame(passo);
+    };
+    const muove = e => y = e.clientY, fine = e => {
+      cancelAnimationFrame(giro); r.classList.remove('preso'); ['pointermove', 'pointerup', 'pointercancel'].forEach(k => p.removeEventListener(k, k === 'pointermove' ? muove : fine));
+      if (e.type === 'pointercancel') l.append(...prima); else if (prima.indexOf(r) !== [...l.children].indexOf(r)) salva(r);
+    };
+    p.addEventListener('pointermove', muove); p.addEventListener('pointerup', fine); p.addEventListener('pointercancel', fine); passo();
+  });
+});
+$$('[data-vai]').forEach(s => s.addEventListener('change', () => location.href = s.value));
 $$('[data-esito]').forEach(s => { let era = s.value; s.addEventListener('change', async () => { try { await manda('esito', { nome: s.dataset.esito, esito: +s.value }); const c = $('[data-conta=mancanti]'); c.textContent = +c.textContent + (s.value === '0') - (era === '0'); era = s.value; s.closest('li').classList.toggle('fatto', era !== '0'); dice('Salvato'); } catch (x) { s.value = era; dice(x.message); } }); });
 $$('[data-chiedi]').forEach(f => f.addEventListener('submit', e => { if (!confirm(f.dataset.chiedi)) e.preventDefault(); }));
 

@@ -81,7 +81,7 @@ function voci(string $tipo): array
 function pubblica(): void
 {
     $file = dirname(__DIR__) . '/dati/pubblicato.json';
-    $c = ['formato' => 2, 'categorie' => array_values(array_column(voci('categoria'), 'dati')), 'articoli' => array_values(array_column(voci('articolo'), 'dati')), 'in_evidenza' => valore('in_evidenza', [])];
+    $c = ['formato' => 2, 'categorie' => array_values(array_column(voci('categoria'), 'dati')), 'articoli' => array_values(array_column(voci('articolo'), 'dati')), 'in_evidenza' => valore('in_evidenza', []), 'ordine' => valore('ordine', [])];
     if (@file_put_contents("$file.nuovo", j($c), LOCK_EX) === false || !@rename("$file.nuovo", $file)) { throw new Avviso('Il server non lascia scrivere nella cartella «dati»: il sito non si è aggiornato. Vanno cambiati i permessi della cartella.'); }
 }
 
@@ -198,15 +198,23 @@ function nuovo_articolo(array $p, string $chi): string
     });
 }
 
-// Sposta un articolo subito prima o dopo un altro, nel catalogo o tra quelli in evidenza
-function sposta(string $codice, string $vicino, bool $dopo, bool $evidenza): void
+// Tutti gli articoli di una categoria, anche i sospesi, come li ordina il sito
+function della_categoria(string $c): array
 {
-    insieme(function () use ($codice, $vicino, $dopo, $evidenza) {
-        $l = $evidenza ? valore('in_evidenza', []) : array_keys(voci('articolo'));
+    $l = array_filter(array_map(fn($x) => $x['dati'], voci('articolo')), fn($a) => in_array($c, $a['categorie'], true));
+    return in_ordine($l, valore('ordine', [])[$c] ?? []);
+}
+
+// Sposta un articolo subito prima o dopo un altro: dentro una categoria o, senza categoria, tra quelli in evidenza
+function sposta(string $codice, string $vicino, bool $dopo, string $categoria): void
+{
+    insieme(function () use ($codice, $vicino, $dopo, $categoria) {
+        sql('SELECT chiave FROM violi_valori WHERE chiave IN ("in_evidenza", "ordine") FOR UPDATE')->fetchAll();   // due persone insieme: una alla volta
+        $l = $categoria === '' ? valore('in_evidenza', []) : array_keys(della_categoria($categoria));
         if ($codice === $vicino || !in_array($codice, $l, true) || !in_array($vicino, $l, true)) { throw new Avviso('L’ordine è cambiato: ricarica la pagina.'); }
         $l = array_values(array_diff($l, [$codice]));
         array_splice($l, array_search($vicino, $l, true) + ($dopo ? 1 : 0), 0, [$codice]);
-        if ($evidenza) { scrivi_valore('in_evidenza', $l); } else { foreach ($l as $i => $k) { sql('UPDATE violi_voci SET posizione=? WHERE tipo="articolo" AND codice=?', [$i, $k]); } }
+        if ($categoria === '') { scrivi_valore('in_evidenza', $l); } else { scrivi_valore('ordine', [$categoria => $l] + valore('ordine', [])); }
         pubblica();
     });
 }
@@ -575,7 +583,7 @@ function comando(string $dove, array $io): void
             $a['visibile'] = ($d['visibile'] ?? false) === true;
             salva_articolo($a['codice'], $a, $io['nome']);
             rispondi(['visibile' => $a['visibile']]);
-        case 'sposta': sposta($t('codice'), $t('vicino'), ($d['dopo'] ?? false) === true, ($d['evidenza'] ?? false) === true); rispondi(['ok' => true]);
+        case 'sposta': sposta($t('codice'), $t('vicino'), ($d['dopo'] ?? false) === true, $t('categoria')); rispondi(['ok' => true]);
         case 'esito':
             $e = valore('esiti', []);
             $e[$t('nome')] = isset(ESITI[(int) ($d['esito'] ?? -1)]) ? (int) $d['esito'] : throw new Avviso('Scelta non valida.');
@@ -660,6 +668,14 @@ function pagina_pannello(string $dove, array $io): never
     if ($dove === 'categorie') { mostra('categorie', [], 'Categorie', $io); }
     if ($dove === 'catalogo' || $dove === 'evidenza' || $dove === 'sospesi') {
         mostra('catalogo', ['vista' => $dove === 'catalogo' ? '' : $dove, 'articoli' => array_column(voci('articolo'), 'dati', null), 'evidenza' => valore('in_evidenza', []), 'mancanti' => mancanti(), 'nuovo' => file_nuovo()], 'Catalogo', $io);
+    }
+    if (preg_match('#^ordine(?:/([\w-]+))?$#', $dove, $m)) {
+        $q = array_count_values(array_merge([], ...array_map(fn($x) => $x['dati']['categorie'], array_values(voci('articolo')))));
+        $scelte = [];
+        foreach (albero() as $k => [$n, $s]) { foreach ([$k => $n] + $s as $c => $x) { if (($q[$c] ?? 0) > 1) { $scelte[$n][$c] = [$x, $q[$c]]; } } }
+        $codici = array_merge([], ...array_map('array_keys', array_values($scelte)));
+        $cat = in_array($m[1] ?? '', $codici, true) ? $m[1] : ($codici[0] ?? '');
+        mostra('ordine', ['vista' => 'ordine', 'cat' => $cat, 'categorie' => $scelte, 'lista' => della_categoria($cat), 'mancanti' => mancanti()], 'Ordine degli articoli', $io);
     }
     if ($dove === 'mancanti') { mostra('mancanti', ['articoli' => voci('articolo'), 'mancanti' => mancanti()], 'Articoli mancanti', $io); }
     if ($dove === 'nuovo') { mostra('nuovo', ['articoli' => voci('articolo')], 'Nuovo articolo', $io); }

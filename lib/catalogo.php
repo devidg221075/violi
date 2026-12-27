@@ -56,12 +56,18 @@ function sottocategorie(?string $padre = null): array
     });
 }
 
-// Gli articoli messi proprio in questa categoria
+// Gli articoli messi proprio in questa categoria, nell'ordine scelto dal pannello
 function articoli_di(string $categoria): array
 {
-    return array_filter(articoli(), function ($a) use ($categoria) {
+    return in_ordine(array_filter(articoli(), function ($a) use ($categoria) {
         return in_array($categoria, $a['categorie'], true);
-    });
+    }), catalogo()['ordine'][$categoria] ?? []);
+}
+
+// Prima quelli dell'elenco, poi gli altri com'erano: un articolo nuovo finisce in fondo
+function in_ordine(array $articoli, array $codici): array
+{
+    return array_replace(array_intersect_key(array_flip($codici), $articoli), $articoli);
 }
 
 // Gli articoli della categoria e delle sue sottocategorie, ognuno una volta sola

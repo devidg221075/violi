@@ -1,5 +1,6 @@
 <?php
-/* Prepara lo zip da caricare sul sito, con i soli file che servono: php strumenti/pacchetto.php FILE.zip [--primo] [--link=CODICE]
+/* Prepara lo zip da caricare sul sito, con i soli file che servono: php strumenti/pacchetto.php FILE.zip [--primo] [--link=CODICE] [--aggiorna]
+ * Con --aggiorna manca l'installazione guidata: per i siti dove il pannello è già installato.
  * L'hosting scrive nel .htaccess principale la versione di PHP scelta: per questo lo zip normale non lo contiene.
  * Con --primo c'è anche lui: solo per la prima installazione, poi si reimposta PHP dal pannello dell'hosting. */
 require dirname(__DIR__) . '/lib/base.php';
@@ -40,8 +41,10 @@ foreach (array_unique($file) as $f) {
     $z->addFile("$radice/$f", $f);
 }
 // Il link segreto dell'installazione guidata: nello zip c'è solo la sua impronta. A pannello installato non serve più
-$k = preg_match('/--link=([0-9a-f]{32})/', implode(' ', $argv), $m) ? $m[1] : bin2hex(random_bytes(16));   // --link=… tiene buono il link già dato
-$z->addFromString('dati/installa.php', "<?php return '" . hash('sha256', $k) . "';\n");
+if (!in_array('--aggiorna', $argv, true)) {
+    $k = preg_match('/--link=([0-9a-f]{32})/', implode(' ', $argv), $m) ? $m[1] : bin2hex(random_bytes(16));   // --link=… tiene buono il link già dato
+    $z->addFromString('dati/installa.php', "<?php return '" . hash('sha256', $k) . "';\n");
+    echo 'Installazione: https://', SITO_DI_PROVA, "/pannello?k=$k\n";
+}
 $z->close();
-echo 'Installazione: https://', SITO_DI_PROVA, "/pannello?k=$k\n";
 echo count(array_unique($file)), ' file, ', round(filesize($zip) / 1048576, 1), " MB\n";
