@@ -120,10 +120,10 @@ if (prev) {
     const lista = leggi();
     uno('.vuoto', prev).hidden = lista.length > 0; uno('.due', prev).hidden = !lista.length;
     uno('.righe', prev).replaceChildren(...lista.map((r, i) => {
-      const li = crea('li'), img = crea('img'), testo = crea('div'), q = crea('p', 'campo');
+      const li = crea('li'), img = crea('img'), testo = crea('div'), q = crea('div', 'campo');
       img.alt = ''; if (r.foto) img.src = foto + r.foto; else img.hidden = true;
       testo.append(crea('strong', '', r.nome));
-      for (const [k, v] of r.scelte) testo.append(crea('div', '', k + ': ' + v));
+      for (const [k, v] of r.scelte) testo.append(crea('div', 'dettaglio', k + ': ' + v.replace(/(\d) (?=\S+$)/, '$1\u00a0')));
       const nota = crea('input', 'nota-riga'); nota.placeholder = 'Nota per questo articolo'; nota.setAttribute('aria-label', 'Nota per ' + r.nome); nota.value = r.nota;
       nota.addEventListener('input', () => { const l = leggi(); l[i].nota = nota.value; salva(l); });
       const togli = crea('button', 'testo', 'Togli'); togli.type = 'button'; togli.setAttribute('aria-label', 'Togli ' + r.nome);
@@ -131,7 +131,13 @@ if (prev) {
       testo.append(nota, togli);
       const et = crea('label', '', 'Quantità (' + r.unita + ')'), n = crea('input'); n.id = 'q-' + i; et.htmlFor = n.id; n.type = 'number'; n.min = r.unita === 'm²' ? 0.01 : 1; n.step = r.unita === 'm²' ? 'any' : 1; n.value = r.quantita;
       n.addEventListener('change', () => { if (!n.checkValidity() || !n.value) { n.value = leggi()[i].quantita; return; } const l = leggi(); l[i].quantita = Number(n.value); salva(l); });
-      q.append(et, n); li.append(img, testo, q); return li;
+      const passo = crea('div', 'passo');
+      for (const k of [-1, 0, 1]) {
+        if (!k) { passo.append(n); continue; }
+        const b = crea('button', '', k < 0 ? '−' : '+'); b.type = 'button'; b.setAttribute('aria-label', (k < 0 ? 'Meno ' : 'Più ') + r.nome);
+        b.addEventListener('click', () => { n.value = Math.max(1, (Number(n.value) || 0) + k); n.dispatchEvent(new Event('change')); }); passo.append(b);
+      }
+      q.append(et, passo); li.append(img, testo, q); return li;
     }));
   };
   mostra();

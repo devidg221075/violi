@@ -33,6 +33,10 @@ Modelli per tipo, oggi ricavati dai dati (poi campo `modello_scheda`, modificabi
 
 Per tutti: categorie, unità, condizioni di fornitura.
 
+## Da decidere adesso: la pagina del preventivo
+
+Bozze in `docs/bozze-preventivo/`: A due colonne, B in tre passi, C foglio. Si vedono con `php docs/bozze-preventivo/fai.php CARTELLA` dopo l’esportazione.
+
 ## Dopo, un passo alla volta
 
 2. Percorso del preventivo e invio di preventivo e modulo contatti (oggi non attivi). Proposta: al posto dei tre passi in home, «Non sai come si chiama il pezzo?», che guida da lavorazione e macchina ai ricambi, o alla richiesta con modello e foto.
