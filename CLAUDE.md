@@ -35,6 +35,7 @@
 - **Invio**: destinatario e copia si sceglieranno dal pannello; durante le prove le richieste arrivano solo all'utente. **Il controllo che ci sia una persona è obbligatorio** su ogni modulo, senza servizi esterni.
 - **Il marchio Violi non si ridisegna mai**: ovunque, anche nelle stilizzazioni e nel 3D, si usano i tracciati e i colori di `assets/violi-logo-web.svg` (o della versione bianca), senza riquadro dietro perché il fondo è trasparente.
 - **In cima alla home** si alternano foto, macchina 3D e marchio 3D.
-- **Email**: testata con la trafila stilizzata. Alle richieste si potrà rispondere dal pannello, con i prezzi.
+- **Email**: testata con la trafila stilizzata. Alle richieste si potrà rispondere dal pannello.
+- **I prezzi non ci sono e non ci saranno mai**, né nello store né nel pannello né nelle email: il preventivo si manda come file allegato.
 - **Privacy e cookie, alla fine dei lavori**: banner e informative in linea con il GDPR e con le regole europee in vigore al momento, partendo da quelli di violimacchine.it (iubenda), che il cliente ha già accettato, e aggiungendo i dati che lo store raccoglie.
 - Stato dei lavori e prossimi passi: `docs/stato-lavori.md`.

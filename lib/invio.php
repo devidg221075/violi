@@ -207,7 +207,7 @@ function ricevi(string $corpo): array
         $testo = senza_collegamenti($testo);
         $corpo = email_testo("Il tuo numero è <strong style=\"font-weight:600;color:#1d2420\">$numero</strong>. Tienilo a portata di mano se ci chiami.") . email_titolo('Che cosa ci hai chiesto') . email_articoli($righe) . email_titolo('I tuoi dati') . email_dati($dati)
             . ($testo !== '' ? email_titolo('Il tuo messaggio') . email_testo(nl2br(e($testo), false)) : '')
-            . email_titolo('Che cosa succede adesso') . email_passi([['Controlliamo i pezzi', 'Misure e macchina, per mandarti quelli giusti.'], ['Ti scriviamo prezzi e tempi', 'Se manca un dato, ti chiamiamo.'], ['Confermi', 'Basta rispondere alla nostra email.']]);
+            . email_titolo('Che cosa succede adesso') . email_passi([['Controlliamo i pezzi', 'Misure e macchina, per mandarti quelli giusti.'], ['Ti mandiamo il preventivo', 'Se manca un dato, ti chiamiamo.'], ['Confermi', 'Basta rispondere alla nostra email.']]);
         spedisci($email, "Violi Macchine: abbiamo ricevuto la tua richiesta $numero", email_html("Grazie {$dati['nome']}, la richiesta è arrivata.", $corpo, '<strong style="color:#fff;font-weight:600">Violi Macchine S.r.l.</strong><br>Via XXV Aprile 86, Monte San Savino (Arezzo)<br>Telefono +39 0575 810487'), $i['destinatario'], '', $foto);
     }
     return [200, $numero];

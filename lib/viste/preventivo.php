@@ -2,7 +2,7 @@
   <div class="fascia"><div class="largo">
     <?= vista('briciole', ['passi' => [], 'ora' => 'Preventivo']) ?>
     <h1>Richiedi un preventivo</h1>
-    <p>Controlla gli articoli e lasciaci i tuoi dati: ti rispondiamo con prezzi e tempi.</p>
+    <p>Controlla gli articoli e lasciaci i tuoi dati: ti rispondiamo con il preventivo.</p>
   </div></div>
   <div class="largo corpo">
     <noscript><p>Per comporre il preventivo serve JavaScript. Puoi scriverci a <a href="mailto:sales@violimacchine.it">sales@violimacchine.it</a>.</p></noscript>

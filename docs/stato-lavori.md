@@ -45,7 +45,7 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 
 ## Email (`lib/invio.php`)
 
-- Testata scelta: **trafila a passaggi multipli stilizzata** (`assets/email/testata.jpg`, generatore in `docs/bozze/email.py`). La stessa grafica servirà alla risposta con i prezzi dal pannello.
+- Testata scelta: **trafila a passaggi multipli stilizzata** (`assets/email/testata.jpg`, generatore in `docs/bozze/email.py`). La stessa grafica servirà alla risposta dal pannello.
 - Il cliente riceve articoli, scelte, note, i suoi dati e il messaggio. I testi scritti da chi compila non diventano collegamenti (`senza_collegamenti`), perché la ricevuta va a un indirizzo scritto da lui.
 - Testata e foto degli articoli viaggiano dentro l'email in JPG. Le foto richiedono la libreria grafica di PHP (GD) con WebP: senza, l'email parte senza foto.
 - Da provare: Gmail, Outlook, Apple Mail e consegna vera dal server.
@@ -58,7 +58,7 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 
 ## Bozze da valutare (`docs/bozze/`)
 
-- **Pannello**: risposta alla richiesta con prezzo per riga, totale automatico, consegna, validità, risposte pronte. Due disposizioni: dati del cliente di lato, oppure email dal vivo. I prezzi sono inventati: lo store non ne ha.
+- **Pannello**, risposta a una richiesta: contatti del cliente in alto, articoli chiesti, risposte pronte, messaggio e preventivo in allegato, con l’email dal vivo di lato. Niente prezzi.
 
 ## Privacy e cookie: cosa c'è su violimacchine.it (letto il 27 dicembre 2026)
 
