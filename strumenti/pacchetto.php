@@ -1,5 +1,7 @@
 <?php
-/* Prepara lo zip da caricare sul sito, con i soli file che servono: php strumenti/pacchetto.php FILE.zip */
+/* Prepara lo zip da caricare sul sito, con i soli file che servono: php strumenti/pacchetto.php FILE.zip [--primo]
+ * L'hosting scrive nel .htaccess principale la versione di PHP scelta: per questo lo zip normale non lo contiene.
+ * Con --primo c'è anche lui: solo per la prima installazione, poi si reimposta PHP dal pannello dell'hosting. */
 require dirname(__DIR__) . '/lib/base.php';
 $zip = $argv[1] ?? '';
 if ($zip === '') {
@@ -22,7 +24,8 @@ foreach (articoli() as $a) { foreach ($a['foto'] as $f) { $usati[] = 'foto/' . $
 foreach (glob("$radice/assets/caratteri/*") as $c) { $usati[] = 'caratteri/' . basename($c); }
 foreach (glob("$radice/assets/icone/*") as $i) { $usati[] = 'icone/' . basename($i); }
 $file = array_map(fn($f) => 'assets/' . $f, array_unique($usati));
-array_push($file, '.htaccess', 'index.php', 'favicon.ico', 'dati/.htaccess', 'dati/catalogo.json', 'lib/.htaccess');
+if (in_array('--primo', $argv, true)) { $file[] = '.htaccess'; }
+array_push($file, 'index.php', 'favicon.ico', 'dati/.htaccess', 'dati/catalogo.json', 'lib/.htaccess');
 foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$radice/lib", FilesystemIterator::SKIP_DOTS)) as $f) {
     if ($f->getExtension() === 'php') { $file[] = substr($f->getPathname(), strlen($radice) + 1); }
 }
