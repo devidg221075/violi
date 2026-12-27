@@ -1,4 +1,7 @@
-dist/
-public/
-.DS_Store
-__MACOSX/
+s/
+dati/impostazioni.php
+dati/pubblicato.json*
+assets/foto/caricate/
+dati/installa.php
+dati/richieste/
+dati/impostazioni.php.nuovo

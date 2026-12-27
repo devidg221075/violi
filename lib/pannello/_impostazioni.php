@@ -1,0 +1,1 @@
+<nav class="viste" aria-label="Impostazioni"><?php foreach (['impostazioni' => 'Email', 'accessi' => 'Accessi', 'privacy' => 'Privacy e dati', 'clienti' => 'Clienti nel mondo'] as $k => $n) { ?><a href="<?= link_p($k) ?>"<?= $k === $pagina ? ' aria-current="page"' : '' ?>><?= $n ?></a><?php } ?></nav>

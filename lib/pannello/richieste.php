@@ -1,0 +1,6 @@
+<?php $q = quante_richieste(); $sto = isset(STATI[$_GET['stato'] ?? '']) ? $_GET['stato'] : ''; $righe = $richieste; ?>
+<div class="capo"><h1>Richieste</h1></div>
+<?php if (isset($_GET['cancellata'])) { ?><p class="bene" role="status">Richiesta cancellata, con le sue risposte e i suoi file.</p><?php } ?>
+<nav class="viste" aria-label="Richieste per stato"><?php foreach (['' => 'Tutte'] + STATI as $k => $n) { ?><a href="<?= link_p('richieste') . ($k !== '' ? "?stato=$k" : '') ?>"<?= $k === $sto ? ' aria-current="page"' : '' ?><?= $k === 'nuova' && $q[$k] ? ' class="allarme"' : '' ?>><?= $n ?> <b><?= $k === '' ? array_sum($q) - $q['spam'] : $q[$k] ?></b></a><?php } ?></nav>
+<?php if ($righe) { ?><div class="filtri uno"><input type="search" id="cerca-r" aria-label="Cerca tra le richieste" placeholder="Nome, azienda, numero o articolo"></div><?php require __DIR__ . '/_righe.php'; ?><p class="scatola" id="vuoto-r" hidden>Nessuna richiesta con queste parole.</p>
+<?php if (count($righe) === 300) { ?><p class="nota">Sono le 300 più recenti.</p><?php } } else { ?><p class="scatola"><?= $sto === '' ? 'Qui compaiono i preventivi, i messaggi e le foto mandati dal sito. Non ne è ancora arrivato nessuno.' : 'Nessuna richiesta in questo stato.' ?></p><?php } ?>

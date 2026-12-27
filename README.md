@@ -1,29 +1,43 @@
-# Violi Macchine — sito (Light Premium, Master 1.1)
+# Store ricambi Violi Macchine
 
-Sito statico, senza build né dipendenze: apri `index.html` nel browser.
+Rifacimento di violistore.keyidea.it senza WordPress. PHP 8.3 o superiore, Apache con `mod_rewrite`; MySQL arriva con il pannello.
 
-- `index.html`, `catalogo.html`, `per-filo.html` — le tre pagine, collegate tra loro
-- `assets/` — CSS, JS, font (Inter, Montserrat, licenze OFL), logo SVG, immagini di riferimento
-- `riferimenti/` — dati del confronto dimostrativo
-- `docs/` — regole Master 1.1, brief, stato e provenienza, verifiche, mockup approvati
-- `assets/icone/` — 24 icone ufficiali del kit vettoriale (varianti `currentColor`); `assets/violi-logo-web-bianco.svg` per i fondi scuri
-- `tools/build_sprite.py` — incorpora lo sprite delle icone nelle tre pagine (rieseguirlo se cambiano le icone)
-- `tools/build_standalone.py` — genera in `dist/` le versioni autonome (un solo file per pagina)
-- `tools/build_seo.py` — meta tag, 404, robots e sitemap (opzione `--domain`)
-- `tools/build_public.py` — crea `public/`, la cartella da pubblicare
-- `docs/PUBBLICAZIONE.md` — checklist per mettere il sito online
-- `docs/kit-vettoriale/` — kit vettoriale Master 1.1 (icone nei tre colori, componenti SVG, tavola riepilogativa)
+- **Prova sul computer:** `php -S localhost:8000 index.php`
+- **Zip da caricare:** `php strumenti/pacchetto.php FILE.zip`. Si estrae nella cartella principale del dominio. Contiene solo ciò che serve al sito. Il `.htaccess` principale è escluso, perché l'hosting ci scrive la versione di PHP: per la prima installazione si aggiunge `--primo`.
+- **Sito di prova:** `nuovoviolistore.keyidea.it`, escluso dai motori di ricerca (`SITO_DI_PROVA` in `lib/base.php`)
+- **Anteprima in pagine ferme:** `php strumenti/esporta.php CARTELLA`
 
-## Stato
+| Dove | Cosa |
+|---|---|
+| `index.php`, `lib/base.php` | Indirizzi, lingua, scelta della pagina |
+| `lib/catalogo.php` | Unico punto da cui le pagine leggono il catalogo |
+| `lib/viste/` | Le pagine |
+| `lib/testi/it.php` | Testi dell'interfaccia per lingua |
+| `lib/vecchi-indirizzi.php` | Indirizzi WordPress che non esistono più |
+| `dati/catalogo.json` | Categorie e articoli |
+| `assets/` | Stile, script, caratteri, foto |
 
-Le pagine sono una **ricostruzione** dalle anteprime di Homepage V3, Catalogo V2 e Per Filo V1:
-gli HTML approvati originali sono andati persi. Leggere `docs/REGOLE_MASTER_1.1.md` e
-`docs/BRIEF_PER_RIPRENDERE_IL_LAVORO.md` prima di modificare. Nessuna pubblicazione effettuata.
+## Catalogo
 
-Colori: verde `#045327`, oro `#C29536`. Logo: `assets/VIOLI_MACCHINE.svg` (originale, da non modificare).
+Riferimento: i 49 articoli di violistore, uno a uno, con le stesse categorie, le stesse opzioni e gli stessi indirizzi.
 
-## Versioni autonome
+**Categoria:** `codice`, `nome`, `padre`, `descrizione`, `modelli`, `foto`, `schede` (rimandi a violimacchine.it), `visibile`.
 
-```bash
-python3 tools/build_standalone.py
-```
+**Articolo:**
+
+- `codice`: è l'indirizzo della pagina e identifica l'articolo per sempre. **Non si cambia**: su questo si basano l'allineamento e i motori di ricerca.
+- `categorie`: una o più.
+- `dati`: tabella tecnica. `condizioni`: frasi mostrate prima della richiesta.
+- `opzioni`: quello che il cliente sceglie. `tipo` è `scelta` (elenco a discesa), `elenco` (pulsanti), `numero` o `testo`; `multipla` ammette più voci, `separa` crea una riga di preventivo per ogni voce, `altra` aggiunge un campo libero.
+- `gruppo`: collega articoli gemelli (per esempio le barre da 1,5 a 6 m) con pulsanti per passare dall'uno all'altro.
+- `da_verificare`: dubbi da chiarire con il cliente. Non si vedono nel sito.
+
+`/indice.js` (suggerimenti di ricerca) e `/sitemap.xml` si creano da soli dal catalogo.
+
+## Lingue
+
+Le lingue stanno in `LINGUE` (`lib/base.php`). Il selettore nel menù compare da solo quando ce n'è più di una.
+
+## Allineamento (con il pannello)
+
+Il database MySQL è il catalogo ufficiale. Lo zip porta `dati/catalogo.json`; il pannello lo confronta con il database e con l'ultima versione allineata, poi mostra articoli nuovi, modificati e in conflitto. Decide chi usa il pannello: niente si sovrascrive da solo. Il pannello esporta anche il catalogo nello stesso formato, così le modifiche successive partono da lì.

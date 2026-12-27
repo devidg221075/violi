@@ -1,0 +1,82 @@
+[
+ {
+  "paese": {
+   "it": "Italia"
+  },
+  "lat": 42.8,
+  "lon": 12.5,
+  "clienti": 120
+ },
+ {
+  "paese": {
+   "it": "Turchia"
+  },
+  "lat": 39,
+  "lon": 35,
+  "clienti": 48
+ },
+ {
+  "paese": {
+   "it": "India"
+  },
+  "lat": 22,
+  "lon": 79,
+  "clienti": 42
+ },
+ {
+  "paese": {
+   "it": "Stati Uniti"
+  },
+  "lat": 39,
+  "lon": -98,
+  "clienti": 30
+ },
+ {
+  "paese": {
+   "it": "Emirati Arabi Uniti"
+  },
+  "lat": 24,
+  "lon": 54,
+  "clienti": 26
+ },
+ {
+  "paese": {
+   "it": "Spagna"
+  },
+  "lat": 40,
+  "lon": -3.7,
+  "clienti": 18
+ },
+ {
+  "paese": {
+   "it": "Messico"
+  },
+  "lat": 23,
+  "lon": -102,
+  "clienti": 12
+ },
+ {
+  "paese": {
+   "it": "Brasile"
+  },
+  "lat": -10,
+  "lon": -52,
+  "clienti": 10
+ },
+ {
+  "paese": {
+   "it": "Thailandia"
+  },
+  "lat": 15,
+  "lon": 101,
+  "clienti": 9
+ },
+ {
+  "paese": {
+   "it": "Sudafrica"
+  },
+  "lat": -29,
+  "lon": 24,
+  "clienti": 5
+ }
+]

@@ -1,0 +1,23 @@
+# Tutto passa da index.php, tranne i file veri (foto, stile, caratteri)
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_mime.c>
+AddType application/manifest+json .webmanifest
+</IfModule>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(lib|dati|strumenti|docs|\.git)(/|$) - [F,L]
+RewriteRule \.(md|json)$ - [F,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+<FilesMatch "\.(webp|woff2|svg|png|css|js)$">
+Header set Cache-Control "public, max-age=31536000"
+</FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
