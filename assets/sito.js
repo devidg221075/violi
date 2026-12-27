@@ -90,7 +90,17 @@ for (const scelta of tutti('.scelta')) {
   const opzioni = tutti('[data-opzione]', scelta).map(x => ({ nome: x.dataset.opzione, misura: x.dataset.misura, separa: 'separa' in x.dataset, obbligatoria: 'obbligatoria' in x.dataset, spunte: tutti('input[type=checkbox],input[type=radio]', x), altra: uno('[data-altra]', x), campo: uno('select,input[type=number],input[type=text]:not([data-altra])', x) }));
   const valori = o => o.campo ? (o.campo.value ? [o.campo.value.replace('.', ',') + (o.misura ? ' ' + o.misura : '')] : []) : [...o.spunte.filter(c => c.checked).map(c => c.value), ...(o.altra?.value.trim() ? ['altro: ' + o.altra.value.trim()] : [])];
   const controlla = () => { for (const o of opzioni) if (o.spunte[0]?.type === 'checkbox') o.spunte[0].setCustomValidity(o.obbligatoria && !valori(o).length ? 'Scegli almeno una voce.' : ''); };
-  scelta.addEventListener('input', controlla); controlla();
+  /* La misura scelta, in grande sotto la foto e nella barra del telefono */
+  const display = uno('[data-display]'), riepilogo = uno('[data-riepilogo]', scelta);
+  const mostra = () => {
+    const v = opzioni.map(o => [o.nome, valori(o).join(', ')]);
+    if (riepilogo) riepilogo.textContent = v.map(x => x[1]).filter(Boolean).join(', ') || 'Scegli le misure';
+    if (!display) return;
+    display.classList.toggle('piu', v.length > 1); display.hidden = false;
+    display.replaceChildren(...v.map(([nome, x]) => { const d = crea('div'); d.append(crea('dt', '', nome), crea('dd', !x ? 'manca' : x.length > 14 ? 'lungo' : '', x || 'da scegliere')); return d; }));
+  };
+  scelta.addEventListener('input', () => { controlla(); mostra(); }); controlla(); mostra();
+  for (const b of tutti('[data-passo]', scelta)) b.addEventListener('click', () => { const q = scelta.elements.quantita; q.value = Math.max(1, (Number(q.value) || 0) + Number(b.dataset.passo)); });
   scelta.addEventListener('submit', e => {
     e.preventDefault();
     const d = scelta.dataset, quantita = Number(scelta.elements.quantita.value) || 1, sep = opzioni.find(o => o.separa && valori(o).length > 1);

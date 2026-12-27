@@ -18,9 +18,9 @@ Categorie come foto con titolo e sottocategorie sopra, 8 ricambi in griglia, tre
 
 Ogni lavorazione è una fascia con foto che si apre e si chiude, la prima già aperta; la ricerca apre tutte quelle con risultati. I 49 articoli restano separati, le categorie vuote mostrano lo 0.
 
-## Da decidere adesso: la scheda articolo
+## Scheda articolo: scelta fatta
 
-Bozze in `docs/bozze-articolo/`: A luminosa, B fascia verde, C misura in grande e **D, l'unione chiesta dall'utente** (foto grande della A, titolo bianco su fascia verde della B, misura nel riquadro verde della C, barra fissa solo sul telefono; titolo 56 px, descrizione 17). Per vederli: `php strumenti/esporta.php CARTELLA && php docs/bozze-articolo/fai.php CARTELLA`.
+Titolo e descrizione in bianco sulla fascia verde, foto grande, misura scelta nel riquadro verde, barra fissa in basso solo su telefono e tablet. Provata con i motori di Chrome, Safari e Firefox (`strumenti/prove/`).
 
 Modelli per tipo, oggi ricavati dai dati (poi campo `modello_scheda`, modificabile dal pannello):
 
@@ -35,7 +35,6 @@ Per tutti: categorie, unità, condizioni di fornitura.
 
 ## Dopo, un passo alla volta
 
-1. Presentazione della scheda articolo.
 2. Percorso del preventivo e invio di preventivo e modulo contatti (oggi non attivi). Proposta: al posto dei tre passi in home, «Non sai come si chiama il pezzo?», che guida da lavorazione e macchina ai ricambi, o alla richiesta con modello e foto.
 3. News ed eventi: decidere se rimandare al sito ufficiale o riportarle.
 4. Cosa prendere da mechanicalparts: `docs/confronto-mechanicalparts.md`.

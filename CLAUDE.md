@@ -18,7 +18,7 @@
 - **PHP 8.3 come minimo**, codice pronto anche per 8.5, e **MySQL**.
 - Priorità: grafica il più possibile allineata al sito ufficiale, velocità, scelta semplice di prodotto e parametri, pannello facile.
 - Il sito si carica con file zip: password e dati del server non vanno mai nello zip né su GitHub (il repository è pubblico).
-- **A ogni fermata con una domanda** consegna lo zip aggiornato (`php strumenti/pacchetto.php`) da caricare su https://nuovoviolistore.keyidea.it/. Lo zip non contiene il `.htaccess` principale, altrimenti si perde la versione di PHP scelta (8.5): se cambia, va detto a parte.
+- **A ogni passo mostra le anteprime** di ciò che cambia; lo **zip si consegna solo alla fine** del giro di lavoro o quando lo chiede l'utente (`php strumenti/pacchetto.php`) da caricare su https://nuovoviolistore.keyidea.it/. Lo zip non contiene il `.htaccess` principale, altrimenti si perde la versione di PHP scelta (8.5): se cambia, va detto a parte.
 - **Modelli di scheda per tipo di articolo** (a misure, su misura, a modelli, pezzo unico): proposti in base ai dati e selezionabili dal pannello. Quando si crea un articolo, un assistente chiede i dati previsti dal suo modello, partendo da quelli che ci sono oggi.
 - **Lettura corretta ovunque: importantissimo.** Ogni pagina va provata su telefono, tablet, computer e schermi grandi, e con i motori di Chrome, Safari e Firefox. Dire sempre cosa non si è potuto provare.
 - La scheda articolo deve essere pulita, moderna e giovane, non solo riordinata.

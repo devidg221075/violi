@@ -89,6 +89,18 @@ function gruppo(array $a): array
     });
 }
 
+// Il modello di scheda: quello scelto nell'articolo (campo modello_scheda, dal pannello) o quello ricavato dai suoi dati.
+function modello_scheda(array $a): string
+{
+    $tipi = array_column($a['opzioni'], 'tipo');
+    return $a['modello_scheda'] ?? match (true) {
+        (bool) array_intersect($tipi, ['numero', 'elenco', 'testo']) => 'su-misura',
+        $tipi !== [] => 'misure',
+        (bool) $a['gruppo'] => 'modelli',
+        default => 'unico',
+    };
+}
+
 // I ricambi mostrati in home, nell'ordine scelto. Chi non esiste più o è nascosto salta da solo.
 function in_evidenza(int $quanti = 8): array
 {
