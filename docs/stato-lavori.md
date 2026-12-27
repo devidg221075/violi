@@ -8,28 +8,15 @@ Le decisioni sono in `CLAUDE.md`, il funzionamento in `README.md`.
 - Barra in alto, menù, piè di pagina, Azienda e Contatti come violimacchine.it.
 - Ricerca con suggerimenti, scheda articolo con opzioni, lista del preventivo.
 
-## Da decidere adesso: la home
+## Home: scelta fatta
 
-Le bozze stanno in `docs/proposte-home/`. In linea c'è ancora la prima versione, giudicata troppo ampia e dispersiva. Tutte e tre hanno testata più bassa e «I ricambi più richiesti» sotto le categorie:
+Categorie come foto con titolo e sottocategorie sopra, 8 ricambi in griglia, tre passi in una fascia bassa. Le bozze scartate restano nella storia Git, in `docs/proposte-home/`.
 
-- **1**: riquadri orizzontali con foto piccola e numero di articoli.
-- **2**: foto con titolo e sottocategorie sopra, prodotti in una riga che scorre. **Consigliata.**
-- **3**: categorie a fisarmonica di lato, prodotti accanto.
-
-`b.php` e `c.php` sono le proposte precedenti, non più in anteprima.
-
-I «più richiesti» sono per ora scelti a mano (`RICHIESTI` in `comune.php`): non ci sono ancora dati di visite o richieste. Il pannello li ordinerà da solo, con possibilità di fissarne alcuni.
-
-Per rivederle, dalla cartella del progetto:
-
-```
-php strumenti/esporta.php CARTELLA
-php docs/proposte-home/fai.php CARTELLA
-```
+«I ricambi più richiesti» legge `in_evidenza` in `dati/catalogo.json`. L'elenco è **provvisorio, scelto a mano**: non ci sono ancora dati di visite o richieste. Prima della messa online va confermato dal cliente, oppure va cambiato il titolo. Il pannello lo ordinerà da solo, con possibilità di fissare gli articoli.
 
 ## Dopo, un passo alla volta
 
-1. Presentazione dei prodotti in home, poi nello shop e nella scheda.
+1. Presentazione dei prodotti nello shop e nella scheda.
 2. Percorso del preventivo e invio di preventivo e modulo contatti (oggi non attivi).
 3. News ed eventi: decidere se rimandare al sito ufficiale o riportarle.
 4. Cosa prendere da mechanicalparts: `docs/confronto-mechanicalparts.md`.
@@ -48,5 +35,5 @@ php docs/proposte-home/fai.php CARTELLA
 
 ## Prove
 
-Con Playwright installato e due server avviati (`php -S 127.0.0.1:8123 index.php` e, nella cartella dell'anteprima, `python3 -m http.server 8124`):
-`node strumenti/prove/sito.js` e `node strumenti/prove/proposte.js`. Le schermate finiscono in `./s/`.
+Con Playwright installato e il server avviato (`php -S 127.0.0.1:8123 index.php`): `node strumenti/prove/sito.js`. Le schermate finiscono in `./s/`.
+Per l'anteprima a pagine ferme: `php strumenti/esporta.php CARTELLA`.

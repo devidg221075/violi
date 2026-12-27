@@ -4797,5 +4797,47 @@
     "È anche in «Miscelatori per ceneri», ma serve allo sgrappolatore."
    ]
   }
+ ],
+ "in_evidenza": [
+  {
+   "articolo": "barre-temperate-e-rettificate-da-metri-1_5",
+   "nome": {
+    "it": "Barre temperate e rettificate"
+   }
+  },
+  {
+   "articolo": "filiere-in-diamante",
+   "nome": null
+  },
+  {
+   "articolo": "spine-filettate-dx-e-sx",
+   "nome": null
+  },
+  {
+   "articolo": "sfera-in-ghisa-diam-60",
+   "nome": {
+    "it": "Sfera in ghisa"
+   }
+  },
+  {
+   "articolo": "trafile-di-widia",
+   "nome": null
+  },
+  {
+   "articolo": "filtro-a-cartuccia-h-1000-mm",
+   "nome": null
+  },
+  {
+   "articolo": "cesoia-vmc10",
+   "nome": {
+    "it": "Cesoia"
+   }
+  },
+  {
+   "articolo": "aspo-6-gole-trafila-6-passaggi",
+   "nome": {
+    "it": "Aspo per trafila"
+   }
+  }
  ]
 }
