@@ -163,5 +163,7 @@ input,select,textarea{font:inherit;color:var(--scuro);background:#fff;border:1px
 .reparto summary{grid-template-columns:88px minmax(0,1fr) auto;gap:12px;padding-right:12px}.reparto summary img{width:88px;height:76px}.reparto summary h2{font-size:17px}.reparto .dentro{padding:0 10px 14px}.sotto{padding:12px 8px 14px}.sotto strong{font-size:17px}.parte .largo,.vetro .largo,.doppio,.tendina>ul,.macchina{grid-template-columns:minmax(0,1fr)}.parte{padding-block:36px}.parte:nth-of-type(odd) img{order:0}.vetro .largo{padding-block:36px;gap:20px}.vetro section,.vetro section:last-child{padding:28px 22px}.vetro h2{font-size:31px}
 .grande{aspect-ratio:4/3}.righe li{grid-template-columns:64px minmax(0,1fr)}.righe img{width:64px;height:64px}.righe .campo{grid-column:2}.versioni{grid-template-columns:1fr 1fr}.modulo{grid-template-columns:1fr}.blocco{padding-block:24px 48px}.mappa{height:220px}.lista{padding:10px 14px}}
 @media(min-width:701px) and (max-width:1000px){.vetro .doppio{grid-template-columns:minmax(0,1fr)}}
+/* Sul telefono il numero sta sull'angolo del pulsante, così la testata non va a capo */
+@media(max-width:700px){.lista{position:relative}.lista b{position:absolute;top:-13px;right:-9px;margin:0;background:var(--oro);color:#1b1300}}
 @media(max-width:380px){.logo img{height:36px}.tondo{width:40px}.testa>.largo{gap:0 6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
