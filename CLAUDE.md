@@ -37,5 +37,6 @@
 - **In cima alla home** si alternano foto, macchina 3D e marchio 3D.
 - **Email**: testata con la trafila stilizzata. Alle richieste si potrà rispondere dal pannello.
 - **I prezzi non ci sono e non ci saranno mai**, né nello store né nel pannello né nelle email: il preventivo si manda come file allegato.
+- **Prima si finisce il sito pubblico, poi il pannello**: quando il sito è finito, avvisare l'utente e cominciare il pannello insieme.
 - **Privacy e cookie, alla fine dei lavori**: banner e informative in linea con il GDPR e con le regole europee in vigore al momento, partendo da quelli di violimacchine.it (iubenda), che il cliente ha già accettato, e aggiungendo i dati che lo store raccoglie.
 - Stato dei lavori e prossimi passi: `docs/stato-lavori.md`.

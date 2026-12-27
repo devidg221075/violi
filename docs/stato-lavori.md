@@ -58,7 +58,7 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 
 ## Bozze da valutare (`docs/bozze/`)
 
-- **Pannello**, risposta a una richiesta: contatti del cliente in alto, articoli chiesti, risposte pronte, messaggio e preventivo in allegato, con l’email dal vivo di lato. Niente prezzi.
+- **Pannello**, risposta a una richiesta: contatti del cliente in alto, articoli chiesti, risposte pronte, messaggio e preventivo in allegato (file preparato con il programma del cliente, salvato con la richiesta), con l’email dal vivo di lato. Niente prezzi.
 
 ## Privacy e cookie: cosa c'è su violimacchine.it (letto il 27 dicembre 2026)
 
@@ -68,12 +68,16 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 
 ## Dopo, un passo alla volta
 
-2. Home: al posto dei tre passi, «Non sai come si chiama il pezzo?», che guida da lavorazione e macchina ai ricambi, o alla richiesta con modello e foto.
-3. News ed eventi: decidere se rimandare al sito ufficiale o riportarle.
-4. Cosa prendere da mechanicalparts: `docs/confronto-mechanicalparts.md`.
-5. Pannello con MySQL e «Allinea».
-6. Mappa 3D dei clienti nel mondo: servono i numeri per Paese.
-7. Controlli e messa online: provare il codice su PHP 8.5; togliere `SITO_DI_PROVA` o aggiornarlo. `.htaccess` e zip sono già provati su Apache con PHP 8.3.
+Prima si finisce il sito pubblico; il pannello si comincia dopo, insieme all'utente e avvisandolo.
+
+Sito pubblico:
+1. Home: al posto dei tre passi, «Non sai come si chiama il pezzo?», che guida da lavorazione e macchina ai ricambi, o alla richiesta con modello e foto.
+2. News ed eventi: decidere se rimandare al sito ufficiale o riportarle.
+3. Cosa prendere da mechanicalparts: `docs/confronto-mechanicalparts.md`.
+4. Mappa 3D dei clienti nel mondo: servono i numeri per Paese.
+5. Zip, prova sul server (invio vero, PHP 8.5) e su telefoni veri.
+
+Poi: pannello con MySQL e «Allinea». Alla fine: privacy e cookie, controlli e messa online (togliere o aggiornare `SITO_DI_PROVA`).
 
 ## Da chiedere al cliente
 
