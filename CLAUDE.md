@@ -20,6 +20,7 @@
 - Il sito si carica con file zip: password e dati del server non vanno mai nello zip né su GitHub (il repository è pubblico).
 - **A ogni fermata con una domanda** consegna lo zip aggiornato (`php strumenti/pacchetto.php`) da caricare su https://nuovoviolistore.keyidea.it/. Lo zip non contiene il `.htaccess` principale, altrimenti si perde la versione di PHP scelta (8.5): se cambia, va detto a parte.
 - **Modelli di scheda per tipo di articolo** (a misure, su misura, a modelli, pezzo unico): proposti in base ai dati e selezionabili dal pannello. Quando si crea un articolo, un assistente chiede i dati previsti dal suo modello, partendo da quelli che ci sono oggi.
+- **Lettura corretta ovunque: importantissimo.** Ogni pagina va provata su telefono, tablet, computer e schermi grandi, e con i motori di Chrome, Safari e Firefox. Dire sempre cosa non si è potuto provare.
 - La scheda articolo deve essere pulita, moderna e giovane, non solo riordinata.
 - I dati dubbi degli articoli non si inventano: si tolgono dalla pagina e si scrivono in `da_verificare`.
 - L'abbinamento ricambio-macchina è facoltativo e vale per tipo di macchina: i dati per modello potrebbero non esserci. Mai scrivere «compatibile»; il cliente può indicare modello o matricola nella richiesta.
