@@ -28,3 +28,4 @@
 - **Pagine istituzionali (Azienda, Contatti, eventuali News) identiche all'originale**: non si rielaborano.
 - Cambi di struttura o grafica di home, prodotti e preventivo: prima 2 o 3 varianti da valutare, un passo alla volta, partendo dalla home.
 - Più avanti: mappa «Violi Macchine nel mondo» in 3D, con stelle proporzionate ai clienti per Paese.
+- Stato dei lavori e prossimi passi: `docs/stato-lavori.md`.
