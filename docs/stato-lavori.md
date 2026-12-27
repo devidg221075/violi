@@ -16,7 +16,7 @@ Categorie come foto con titolo e sottocategorie sopra, 8 ricambi in griglia, tre
 
 ## Da decidere adesso: lo shop
 
-Tre bozze in `docs/bozze-shop/`, tutte con i 49 articoli separati e i nomi del cliente. Le sottocategorie vuote diventano una riga «Su richiesta».
+Tre bozze in `docs/bozze-shop/`, tutte con i 49 articoli separati e i nomi del cliente. Le categorie vuote restano visibili con lo 0.
 
 - **1**: griglia più fitta, 4 per riga.
 - **2**: lavorazioni che si aprono e si chiudono, la prima già aperta. **Consigliata.**

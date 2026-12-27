@@ -5,7 +5,7 @@ foreach (sottocategorie() as $c) {
     $figlie = sottocategorie($c['codice']);
     $aperta = $attiva === $c['codice'] || isset($figlie[$attiva]);
     $n = count(articoli_in($c['codice'])); ?>
-  <li class="ramo<?= $aperta ? ' aperto' : '' ?><?= $n ? '' : ' senza-articoli' ?>"><div><a class="capo" href="<?= url(indirizzo_categoria($c)) ?>"<?= $attiva === $c['codice'] ? ' aria-current="page"' : '' ?>><?= e(tr($c['nome'])) ?> <?php if ($n) { ?><small><?= $n ?></small><?php } ?></a><?php if ($figlie) { ?><button type="button" data-ramo aria-expanded="<?= $aperta ? 'true' : 'false' ?>" aria-label="Sottocategorie: <?= e(tr($c['nome'])) ?>"><?= vista('icona', ['quale' => 'giu']) ?></button><?php } ?></div>
-  <ul><?php foreach ($figlie as $s) { $m = count(articoli_di($s['codice'])); ?><li<?= $m ? '' : ' class="senza-articoli"' ?>><a href="<?= url(indirizzo_categoria($s)) ?>"<?= $attiva === $s['codice'] ? ' aria-current="page"' : '' ?>><?= e(tr($s['nome'])) ?> <?php if ($m) { ?><small><?= $m ?></small><?php } ?></a></li><?php } ?></ul></li>
+  <li class="ramo<?= $aperta ? ' aperto' : '' ?>"><div><a class="capo" href="<?= url(indirizzo_categoria($c)) ?>"<?= $attiva === $c['codice'] ? ' aria-current="page"' : '' ?>><?= e(tr($c['nome'])) ?> <small><?= $n ?></small></a><?php if ($figlie) { ?><button type="button" data-ramo aria-expanded="<?= $aperta ? 'true' : 'false' ?>" aria-label="Sottocategorie: <?= e(tr($c['nome'])) ?>"><?= vista('icona', ['quale' => 'giu']) ?></button><?php } ?></div>
+  <ul><?php foreach ($figlie as $s) { $m = count(articoli_di($s['codice'])); ?><li><a href="<?= url(indirizzo_categoria($s)) ?>"<?= $attiva === $s['codice'] ? ' aria-current="page"' : '' ?>><?= e(tr($s['nome'])) ?> <small><?= $m ?></small></a></li><?php } ?></ul></li>
 <?php } ?>
 </ul></nav></aside>

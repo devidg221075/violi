@@ -1,13 +1,13 @@
 <?php /* Bozze dello shop: $tipo 1 griglia fitta, 2 lavorazioni da aprire, 3 elenco a righe. Ogni articolo resta separato, con il suo nome. */
 $piene = array_filter(sottocategorie(), fn($c) => articoli_in($c['codice']));
 $vuote = array_diff_key(sottocategorie(), $piene);
-$nomi = fn(array $cc) => implode(', ', array_map(fn($c) => '<a href="' . url(indirizzo_categoria($c)) . '">' . e(tr($c['nome'])) . '</a>', $cc));
+$nomi = fn(array $cc) => implode(', ', array_map(fn($c) => '<a href="' . url(indirizzo_categoria($c)) . '">' . e(tr($c['nome'])) . '</a> (0)', $cc));
 $gruppi = function (array $c) use ($nomi) {
     $figlie = sottocategorie($c['codice']);
     $con = array_filter($figlie, fn($s) => articoli_di($s['codice']));
     if ($sue = articoli_di($c['codice'])) { ?><ul class="griglia"><?php foreach ($sue as $x) { echo vista('scheda-articolo', ['a' => $x]); } ?></ul><?php }
     foreach ($con as $s) { ?><section class="gruppo"><h3><a href="<?= url(indirizzo_categoria($s)) ?>"><?= e(tr($s['nome'])) ?></a></h3><ul class="griglia"><?php foreach (articoli_di($s['codice']) as $a) { echo vista('scheda-articolo', ['a' => $a]); } ?></ul></section><?php }
-    if ($senza = array_diff_key($figlie, $con)) { ?><p class="altre">Su richiesta: <?= $nomi($senza) ?></p><?php }
+    if ($senza = array_diff_key($figlie, $con)) { ?><p class="altre">Senza articoli in catalogo: <?= $nomi($senza) ?></p><?php }
 }; ?>
 <style>
 .altre{margin:18px 0 0;font-size:16px}.reparto+.reparto{margin-top:38px}.gruppo{margin-top:20px}.dentro>.griglia{margin-top:16px}.gruppo h3{margin-bottom:10px}
@@ -25,8 +25,8 @@ $gruppi = function (array $c) use ($nomi) {
   <div data-catalogo>
     <form class="filtri" role="search" hidden><label for="f-q">Cerca nel catalogo</label><input id="f-q" name="q" type="search" placeholder="Pezzo, misura o modello" autocomplete="off"><button type="reset" class="testo">Azzera</button></form>
     <p class="quanti" role="status"><?= quanti(count(articoli())) ?></p>
-    <?php $primo = true; foreach ($piene as $c) { if ($tipo === 2) { ?><section class="reparto"><details<?= $primo ? ' open' : '' ?>><summary><?= immagine($c['foto'], '', true) ?><span><h2><?= e(tr($c['nome'])) ?></h2><small><?= quanti(count(articoli_in($c['codice']))) ?></small></span><?= vista('icona', ['quale' => 'giu']) ?></summary><div class="dentro"><?php $gruppi($c); ?></div></details></section><?php } else { ?><section class="reparto"><h2><a href="<?= url(indirizzo_categoria($c)) ?>"><?= e(tr($c['nome'])) ?></a></h2><?php $gruppi($c); ?></section><?php } $primo = false; }
-    if ($vuote) { ?><p class="altre">Su richiesta: <?= $nomi($vuote) ?>. <a href="<?= url('contatti') ?>">Chiedici il ricambio</a></p><?php } ?>
+    <?php $primo = true; foreach ($tipo === 2 ? sottocategorie() : $piene as $c) { if ($tipo === 2) { ?><section class="reparto"><details<?= $primo ? ' open' : '' ?>><summary><?= immagine($c['foto'], '', true) ?><span><h2><?= e(tr($c['nome'])) ?></h2><small><?= quanti(count(articoli_in($c['codice']))) ?></small></span><?= vista('icona', ['quale' => 'giu']) ?></summary><div class="dentro"><?php if (isset($vuote[$c['codice']])) { ?><p class="altre">Nessun articolo in catalogo. <a href="<?= url('contatti') ?>">Chiedici il ricambio</a>.</p><?php } else { $gruppi($c); } ?></div></details></section><?php } else { ?><section class="reparto"><h2><a href="<?= url(indirizzo_categoria($c)) ?>"><?= e(tr($c['nome'])) ?></a></h2><?php $gruppi($c); ?></section><?php } $primo = false; }
+    if ($vuote && $tipo !== 2) { ?><p class="altre">Senza articoli in catalogo: <?= $nomi($vuote) ?>. <a href="<?= url('contatti') ?>">Chiedici il ricambio</a></p><?php } ?>
     <div class="vuoto" hidden><p><strong>Nessun ricambio trovato.</strong><br>Prova con meno parole, oppure <a href="<?= url('contatti') ?>">chiedi a noi</a>.</p></div>
   </div></div>
 </div></div>
