@@ -1,4 +1,2 @@
-<h1>Pannello spento</h1>
-<?php if (!empty($db)) { ?><p>Il database non risponde. Controlla nome, utente e password del database nel file <strong>dati/impostazioni.php</strong> sul server.</p>
-<?php } else { ?><p>Per accenderlo servono, nel file <strong>dati/impostazioni.php</strong> sul server, l’indirizzo del destinatario, la chiave e i dati del database.</p><?php } ?>
-<p>Il sito continua a funzionare.</p>
+<?php if (!empty($db)) { ?><h1>Database non raggiungibile</h1><p>Il sito continua a funzionare. Riprova tra poco: se non torna, controlla con l’hosting che il database sia acceso e che la password non sia cambiata.</p>
+<?php } else { ?><h1>Pannello da installare</h1><p>Apri il link di installazione ricevuto insieme allo zip: è l’unico che fa partire l’assistente.</p><p>Il sito intanto funziona.</p><?php } ?>

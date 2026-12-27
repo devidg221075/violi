@@ -1,5 +1,5 @@
 <?php
-/* Copiare in impostazioni.php, solo sul server: non va su GitHub né nello zip. Senza, moduli e pannello restano spenti. */
+/* Di norma lo scrive l'installazione guidata del pannello. A mano: copiare in impostazioni.php, solo sul server: non va su GitHub né nello zip. Senza, moduli e pannello restano spenti. */
 return [
     'destinatario' => '',   // chi riceve preventivi e messaggi
     'copia' => '',          // un secondo indirizzo, facoltativo

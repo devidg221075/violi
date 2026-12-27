@@ -27,7 +27,7 @@ $attiva = in_array($vista, ['articolo', 'categoria'], true) ? 'negozio' : $qui;
 <script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="<?= risorsa('sito.css') ?>">
 </head>
-<body<?= ($vista ?? '') === 'articolo' ? ' class="vista-articolo"' : '' ?> data-radice="<?= e(Contesto::$radice) ?>" data-file="<?= e(Contesto::$file) ?>">
+<body<?= ($vista ?? '') === 'articolo' ? ' class="vista-articolo"' : '' ?><?= $stato === 200 && (impostazioni()['db']['nome'] ?? '') !== '' ? ' data-visite' : '' ?> data-radice="<?= e(Contesto::$radice) ?>" data-file="<?= e(Contesto::$file) ?>">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <div class="barra"><div class="largo">
   <a class="tel" href="tel:+390575810487"><?= vista('icona', ['quale' => 'telefono']) ?>(+39) 0575 810487</a>

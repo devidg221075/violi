@@ -42,4 +42,6 @@
 - **Niente News** nello store. Da mechanicalparts per ora non si porta nulla; nel pannello si evidenziano gli articoli che mancano rispetto a quel sito.
 - **Ricambi in evidenza** scelti dal pannello, con suggerimenti dalle statistiche. Le schede possono avere documenti allegati.
 - **Pannello**: un accesso per persona con gli stessi permessi, password più codice via email da un dispositivo nuovo. Si comincia dal catalogo.
+- **Installazione guidata**: nome del database, utente e password e basta, senza codice via email; stessa grafica del pannello. Insieme allo zip va dato in chat il link di installazione stampato da `strumenti/pacchetto.php`, mai scritto nel repository.
+- Nel pannello: richieste con il loro stato, catalogo, statistiche di visita, impostazioni, e un assistente per creare articoli semplici o con varianti.
 - Stato dei lavori e prossimi passi: `docs/stato-lavori.md`.

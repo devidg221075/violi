@@ -45,7 +45,7 @@ Due colonne: articoli con quantità e nota a sinistra, dati a destra.
 
 ## Invio di preventivo e contatti
 
-`lib/invio.php`, acceso solo se sul server c'è `dati/impostazioni.php` (modello: `dati/impostazioni.esempio.php`). Manda la richiesta al destinatario e, per i preventivi, un riepilogo al cliente. Le richieste non si salvano sul server: lo farà il pannello. Usa `mail()` di PHP: da provare sull'hosting.
+`lib/invio.php`, acceso solo se sul server c'è `dati/impostazioni.php` (modello: `dati/impostazioni.esempio.php`). Manda la richiesta al destinatario e, per i preventivi, un riepilogo al cliente. A pannello installato la richiesta si salva prima di spedire: se l'email non parte non va persa. Usa `mail()` di PHP: da provare sull'hosting.
 
 Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un piccolo calcolo su un codice firmato e usabile una volta; poi campo nascosto, 5 richieste in 10 minuti per indirizzo, 60 all'ora in tutto, al massimo 2 collegamenti nel testo. Un robot che usa un vero browser potrebbe passare: se succede, si aggiunge una domanda con le foto.
 
@@ -74,7 +74,12 @@ Fatto: ingresso, accessi, catalogo (elenco, in evidenza, sospesi, mancanti, modi
 - Primo accesso: solo l'indirizzo del destinatario, da «Prima volta o password dimenticata». Poi si invitano gli altri.
 - Il sito non legge mai il database: a ogni salvataggio il pannello scrive `dati/pubblicato.json`. La cartella `dati`, `assets/foto` e `assets/allegati` devono essere scrivibili.
 - Allinea: per ogni campo confronta file dell'ultima volta, pannello e file nuovo. Chiede solo se sono cambiati tutti e due. Un articolo tolto dal file resta nel pannello.
-- Prove: `strumenti/prove/pannello.py`, su una copia con database vuoto.
+- **Installazione guidata**: finché mancano database e chiave, `/pannello?k=…` apre l'assistente (dati del database, poi nome, email e password, senza codice via email). Il link lo stampa `strumenti/pacchetto.php`; nello zip c'è solo la sua impronta (`dati/installa.php`). Scrive da solo `dati/impostazioni.php`, poi si chiude per sempre. Senza link nessuno può installare al posto nostro.
+- **Bacheca, richieste e risposte** (`lib/richieste.php`): stati Da rispondere, Risposta mandata, Confermata, Chiusa; appunti interni; risposte pronte; allegato fino a 10 MB. I file stanno in `dati/richieste/`.
+- **Statistiche** (`lib/statistiche.php`): senza cookie; solo totali per giorno, con un'impronta giornaliera cancellata il giorno dopo. Consigliano gli articoli per la home. Da citare nell'informativa.
+- **Impostazioni**: destinatario, copia, mittente ed email di prova; accessi, con il codice via email che si può spegnere; clienti nel mondo. **Categorie**: nome, descrizione, visibilità.
+- **Nuovo articolo**: assistente in 5 passi, semplice o con varianti (misure da elenco, misura scritta, versione di un altro articolo).
+- Prove: `strumenti/prove/pannello.py`, su una copia non installata con database vuoto.
 
 Mancano: richieste e risposte con allegato, statistiche e suggerimenti, impostazioni (destinatario e copia), modifica delle categorie, ordine degli articoli nel catalogo.
 

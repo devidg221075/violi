@@ -26,7 +26,7 @@ foreach (glob("$radice/assets/caratteri/*") as $c) { $usati[] = 'caratteri/' . b
 foreach (glob("$radice/assets/icone/*") as $i) { $usati[] = 'icone/' . basename($i); }
 $file = array_map(fn($f) => 'assets/' . $f, array_unique($usati));
 if (in_array('--primo', $argv, true)) { $file[] = '.htaccess'; }
-array_push($file, 'index.php', 'favicon.ico', 'dati/.htaccess', 'dati/catalogo.json', 'dati/mancanti.json', 'dati/clienti-prova.json', 'assets/pannello.css', 'assets/pannello.js', 'assets/mondo.js', 'assets/violi-logo-web-bianco.svg', 'dati/impostazioni.esempio.php', 'lib/.htaccess', 'assets/email/testata.jpg', 'assets/caratteri/.htaccess');
+array_push($file, 'index.php', 'favicon.ico', 'dati/.htaccess', 'dati/catalogo.json', 'dati/mancanti.json', 'dati/clienti-prova.json', 'assets/pannello.css', 'assets/pannello.js', 'assets/installa.js', 'assets/gestione.js', 'assets/mondo.js', 'assets/violi-logo-web-bianco.svg', 'dati/impostazioni.esempio.php', 'lib/.htaccess', 'assets/email/testata.jpg', 'assets/caratteri/.htaccess');
 foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$radice/lib", FilesystemIterator::SKIP_DOTS)) as $f) {
     if ($f->getExtension() === 'php') { $file[] = substr($f->getPathname(), strlen($radice) + 1); }
 }
@@ -39,5 +39,9 @@ foreach (array_unique($file) as $f) {
     if (!is_file("$radice/$f")) { exit("Manca il file $f\n"); }
     $z->addFile("$radice/$f", $f);
 }
+// Il link segreto dell'installazione guidata: nello zip c'è solo la sua impronta. A pannello installato non serve più
+$k = bin2hex(random_bytes(16));
+$z->addFromString('dati/installa.php', "<?php return '" . hash('sha256', $k) . "';\n");
 $z->close();
+echo 'Installazione: https://', SITO_DI_PROVA, "/pannello?k=$k\n";
 echo count(array_unique($file)), ' file, ', round(filesize($zip) / 1048576, 1), " MB\n";

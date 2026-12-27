@@ -32,13 +32,6 @@ if (elenco) {
 $$('[data-esito]').forEach(s => { let era = s.value; s.addEventListener('change', async () => { try { await manda('esito', { nome: s.dataset.esito, esito: +s.value }); const c = $('[data-conta=mancanti]'); c.textContent = +c.textContent + (s.value === '0') - (era === '0'); era = s.value; s.closest('li').classList.toggle('fatto', era !== '0'); dice('Salvato'); } catch (x) { s.value = era; dice(x.message); } }); });
 $$('[data-chiedi]').forEach(f => f.addEventListener('submit', e => { if (!confirm(f.dataset.chiedi)) e.preventDefault(); }));
 
-/* ---------- Nuovo articolo ---------- */
-const nuovo = $('#nuovo');
-if (nuovo) {
-  const mostra = () => { const m = nuovo.elements.modello.value; $$('[data-per]', nuovo).forEach(x => { x.hidden = !x.dataset.per.split(' ').includes(m); }); nuovo.elements.misure.required = m === 'misure'; nuovo.elements.gemello.required = nuovo.elements.voce.required = m === 'modelli'; };
-  nuovo.addEventListener('change', mostra); mostra();
-}
-
 /* ---------- Modifica dell'articolo ----------
    «a» è l'articolo com'è nel catalogo. Ogni campo dice con data-p dove scrive; i pulsanti con data-az che cosa fanno. */
 if ($('#dati')) {

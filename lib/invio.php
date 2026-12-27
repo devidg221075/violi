@@ -2,10 +2,11 @@
 /* Riceve preventivi e messaggi dai moduli e li spedisce per email.
    Destinatario e mittente stanno in dati/impostazioni.php, solo sul server: senza quel file i moduli restano spenti. */
 
-function impostazioni(): array
+function impostazioni(bool $rileggi = false): array
 {
     static $i = null;
     $file = dirname(__DIR__) . '/dati/impostazioni.php';
+    if ($rileggi) { $i = null; if (function_exists('opcache_invalidate')) { @opcache_invalidate($file, true); } }
     return $i ??= (is_file($file) ? (array) require $file : []) + ['destinatario' => '', 'copia' => '', 'mittente' => '', 'chiave' => '', 'db' => []];
 }
 
@@ -75,12 +76,12 @@ function righe_preventivo($arrivate, array &$foto = []): array
             if (is_array($s) && in_array($s[0] ?? null, $nomi, true) && ($v = pulito($s[1] ?? '', 200)) !== '') { $scelte[] = [$s[0], $v]; }
         }
         if (!isset($foto[$a['codice']]) && count($foto) < 30 && ($f = foto_email($a)) !== '') { $foto[$a['codice']] = $f; }
-        $righe[] = ['nome' => tr($a['nome']), 'indirizzo' => assoluto(indirizzo_articolo($a)), 'scelte' => $scelte, 'nota' => pulito($r['nota'] ?? '', 500), 'quantita' => rtrim(rtrim(number_format($q, 2, ',', ''), '0'), ','), 'unita' => $a['unita'], 'foto' => isset($foto[$a['codice']]) ? $a['codice'] . '@violi' : ''];
+        $righe[] = ['articolo' => $a['codice'], 'nome' => tr($a['nome']), 'indirizzo' => assoluto(indirizzo_articolo($a)), 'scelte' => $scelte, 'nota' => pulito($r['nota'] ?? '', 500), 'quantita' => rtrim(rtrim(number_format($q, 2, ',', ''), '0'), ','), 'unita' => $a['unita'], 'foto' => isset($foto[$a['codice']]) ? $a['codice'] . '@violi' : ''];
     }
     return $righe;
 }
 
-function spedisci(string $a, string $oggetto, string $html, string $rispondi = '', string $copia = '', array $foto = []): bool
+function spedisci(string $a, string $oggetto, string $html, string $rispondi = '', string $copia = '', array $foto = [], array $allegati = []): bool
 {
     $mittente = filter_var(impostazioni()['mittente'], FILTER_VALIDATE_EMAIL) ?: impostazioni()['destinatario'];
     $testo = html_entity_decode(strip_tags(preg_replace(['#<(style|title).*?</\1>|<!--.*?-->|<a [^>]*border-radius.*?</a>#s', '#</(p|tr|h1|h2|div)>|<br>#', '#</t[dh]>#'], ['', "\n", ' '], $html)), ENT_QUOTES, 'UTF-8');
@@ -93,7 +94,14 @@ function spedisci(string $a, string $oggetto, string $html, string $rispondi = '
     $insieme = "--r$limite\r\n" . $parte('text/html; charset=UTF-8', $html);
     foreach (['testata' => (string) @file_get_contents(dirname(__DIR__) . '/assets/email/testata.jpg')] + $foto as $k => $f) { $insieme .= "--r$limite\r\n" . $parte('image/jpeg', $f, "Content-ID: <$k@violi>\r\nContent-Disposition: inline; filename=\"$k.jpg\"\r\n"); }
     $corpo = "--$limite\r\n" . $parte('text/plain; charset=UTF-8', trim(preg_replace(["/[ \t]*\n[ \t]*/", "/\n{3,}/"], ["\n", "\n\n"], $testo))) . "--$limite\r\nContent-Type: multipart/related; type=\"text/html\"; boundary=\"r$limite\"\r\n\r\n$insieme--r$limite--\r\n";
-    return @mail($a, mb_encode_mimeheader($oggetto, 'UTF-8', 'B', "\r\n"), $corpo . "--$limite--\r\n", $capo);
+    $corpo .= "--$limite--\r\n";
+    if ($allegati) {   // ogni allegato: [nome, tipo, contenuto]
+        $corpo = "--a$limite\r\nContent-Type: {$capo['Content-Type']}\r\n\r\n$corpo";
+        foreach ($allegati as [$n, $tipo, $f]) { $corpo .= "--a$limite\r\n" . $parte($tipo, $f, 'Content-Disposition: attachment; filename="' . preg_replace('/[^\w. -]/u', '_', iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $n) ?: 'allegato') . "\"; filename*=UTF-8''" . rawurlencode($n) . "\r\n"); }
+        $corpo .= "--a$limite--\r\n";
+        $capo['Content-Type'] = "multipart/mixed; boundary=\"a$limite\"";
+    }
+    return @mail($a, mb_encode_mimeheader($oggetto, 'UTF-8', 'B', "\r\n"), $corpo, $capo);
 }
 
 // Nella ricevuta i testi di chi compila restano leggibili ma non diventano collegamenti: l'indirizzo lo scrive lui, e nessuno deve usarla per spedire altro
@@ -206,13 +214,20 @@ function ricevi(string $corpo): array
     $quanti = count($righe) === 1 ? '1 articolo' : count($righe) . ' articoli';
     $oggetto = $preventivo ? "Preventivo $numero: {$dati['azienda']}, $quanti" : ($pezzo ? "Foto $numero: che pezzo è?" : "Messaggio $numero: {$dati['azienda']}");
     $quando = new DateTime('now', new DateTimeZone('Europe/Rome'));
+    // Prima si salva nel pannello: se poi l'email non parte, la richiesta non va persa
+    $salvata = false;
+    try {
+        require_once __DIR__ . '/pannello.php';
+        if ($salvata = installato()) { salva_richiesta($numero, $preventivo ? 'preventivo' : ($pezzo ? 'foto' : 'messaggio'), $dati, $testo, $righe, $foto['pezzo'] ?? ''); }
+    } catch (Throwable $e) { $salvata = false; error_log("Store Violi: richiesta $numero non salvata nel pannello: " . $e->getMessage()); }
     $corpo = email_testo("Numero $numero, " . $quando->format('d/m/Y') . ' alle ' . $quando->format('H:i') . '.') . email_dati($dati) . '<div style="height:20px"></div>'
-        . email_pulsante('Rispondi', 'mailto:' . rawurlencode($email) . '?subject=' . rawurlencode($preventivo ? "Violi Macchine: preventivo $numero" : ($pezzo ? "Violi Macchine: il tuo pezzo, $numero" : "Violi Macchine: messaggio $numero")), true) . ($dati['telefono'] !== '' ? email_pulsante('Chiama', 'tel:' . preg_replace('/[^\d+]/', '', $dati['telefono'])) : '')
+        . ($salvata ? email_pulsante('Rispondi dal pannello', assoluto("pannello/richiesta/$numero"), true) : '') . email_pulsante($salvata ? 'Rispondi via email' : 'Rispondi', 'mailto:' . rawurlencode($email) . '?subject=' . rawurlencode($preventivo ? "Violi Macchine: preventivo $numero" : ($pezzo ? "Violi Macchine: il tuo pezzo, $numero" : "Violi Macchine: messaggio $numero")), !$salvata) . ($dati['telefono'] !== '' ? email_pulsante('Chiama', 'tel:' . preg_replace('/[^\d+]/', '', $dati['telefono'])) : '')
         . ($pezzo ? email_titolo('Il pezzo da riconoscere') . '<img src="cid:pezzo@violi" alt="Foto mandata dal cliente" width="520" style="display:block;width:100%;height:auto;border-radius:16px">' : '')
         . ($righe ? email_titolo(count($righe) === 1 ? '1 articolo richiesto' : "$quanti richiesti") . email_articoli($righe) : '') . ($testo !== '' ? email_titolo('Messaggio') . email_testo(nl2br(e($testo), false)) : '');
     if (!spedisci($i['destinatario'], $oggetto, email_html($pezzo ? 'Che pezzo è?' : ($preventivo ? 'Richiesta da ' : 'Messaggio da ') . $dati['azienda'], $corpo, 'Avviso interno: non va al cliente.'), $email, (string) $i['copia'], $foto)) {
         error_log("Store Violi: email non accettata dal server per la richiesta $numero");
-        return [502, $errore];
+        if (!$salvata) { return [502, $errore]; }
+        sql('UPDATE violi_richieste SET avvisato=0 WHERE numero=?', [$numero]);
     }
     if ($preventivo) {
         foreach ($righe as &$r) { $r['nota'] = senza_collegamenti($r['nota']); foreach ($r['scelte'] as &$s) { $s[1] = senza_collegamenti($s[1]); } unset($s); }

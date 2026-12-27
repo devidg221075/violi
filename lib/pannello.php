@@ -4,21 +4,31 @@
 
 const DURATA_ACCESSO = 43200;        // 12 ore
 const DURATA_DISPOSITIVO = 7776000;  // 90 giorni senza codice via email
+const STATI = ['nuova' => 'Da rispondere', 'risposta' => 'Risposta mandata', 'confermata' => 'Confermata', 'chiusa' => 'Chiusa'];
+const TIPI_RICHIESTA = ['preventivo' => 'Preventivo', 'messaggio' => 'Messaggio', 'foto' => 'Foto del pezzo'];
 const ESITI = ['Da chiedere al cliente', 'Ha cambiato nome', 'Non si usa più', 'Da aggiungere allo store'];
 const MODELLI = ['misure' => ['A misure', 'Si sceglie da un elenco'], 'su-misura' => ['Su misura', 'Il cliente scrive o seleziona la misura'], 'modelli' => ['A modelli', 'Articoli gemelli, separati'], 'unico' => ['Pezzo unico', 'Nessuna scelta']];
 const CAMPI = ['nome' => 'Nome', 'descrizione' => 'Descrizione', 'categorie' => 'Categorie', 'dati' => 'Dati tecnici', 'condizioni' => 'Condizioni', 'unita' => 'Unità', 'opzioni' => 'Misure e scelte', 'gruppo' => 'Articoli gemelli', 'foto' => 'Foto', 'visibile' => 'Pubblicato', 'da_verificare' => 'Da verificare', 'allegati' => 'Documenti', 'modello_scheda' => 'Modello di scheda'];
 
 final class Avviso extends RuntimeException {}   // errore da mostrare a chi usa il pannello
 
+require __DIR__ . '/richieste.php';
+require __DIR__ . '/statistiche.php';
+
 /* ---------- Database ---------- */
+
+function collega(array $i): PDO
+{
+    [$server, $porta] = explode(':', ($i['server'] ?? '') ?: 'localhost') + [1 => ''];
+    return new PDO("mysql:host=$server;" . ($porta !== '' ? 'port=' . (int) $porta . ';' : '') . "dbname={$i['nome']};charset=utf8mb4", $i['utente'] ?? '', $i['password'] ?? '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_TIMEOUT => 6]);
+}
 
 function db(): PDO
 {
     static $db = null;
     if ($db) { return $db; }
-    $i = impostazioni()['db'];
-    $db = new PDO('mysql:host=' . ($i['server'] ?? 'localhost') . ';dbname=' . $i['nome'] . ';charset=utf8mb4', $i['utente'] ?? '', $i['password'] ?? '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false]);
-    try { $db->query('SELECT 1 FROM violi_storia LIMIT 1'); $pronto = true; } catch (PDOException) { $pronto = false; }
+    $db = collega(impostazioni()['db']);
+    try { $db->query('SELECT 1 FROM violi_visitatori LIMIT 1'); $pronto = true; } catch (PDOException) { $pronto = false; }
     foreach ($pronto ? [] : [
         'utenti (id INT AUTO_INCREMENT PRIMARY KEY, nome VARCHAR(120) NOT NULL, email VARCHAR(190) NOT NULL UNIQUE, password VARCHAR(255) NOT NULL DEFAULT "")',
         'sessioni (chiave CHAR(64) PRIMARY KEY, tipo VARCHAR(12) NOT NULL, utente INT NOT NULL, scade INT UNSIGNED NOT NULL, KEY (utente))',
@@ -26,6 +36,10 @@ function db(): PDO
         'voci (tipo VARCHAR(10) NOT NULL, codice VARCHAR(190) NOT NULL, posizione INT NOT NULL, dati LONGTEXT NOT NULL, origine LONGTEXT NULL, versione INT NOT NULL DEFAULT 1, PRIMARY KEY (tipo, codice))',
         'valori (chiave VARCHAR(40) PRIMARY KEY, valore LONGTEXT NOT NULL)',
         'storia (id INT AUTO_INCREMENT PRIMARY KEY, codice VARCHAR(190) NOT NULL, dati LONGTEXT NOT NULL, chi VARCHAR(120) NOT NULL, quando INT UNSIGNED NOT NULL, KEY (codice))',
+        'richieste (numero VARCHAR(20) PRIMARY KEY, tipo VARCHAR(12) NOT NULL, stato VARCHAR(12) NOT NULL DEFAULT "nuova", nome VARCHAR(200) NOT NULL, azienda VARCHAR(200) NOT NULL, email VARCHAR(200) NOT NULL, dati LONGTEXT NOT NULL, nota TEXT NOT NULL, avvisato TINYINT NOT NULL DEFAULT 1, quando INT UNSIGNED NOT NULL, KEY (stato, quando), KEY (quando))',
+        'risposte (id INT AUTO_INCREMENT PRIMARY KEY, numero VARCHAR(20) NOT NULL, titolo VARCHAR(200) NOT NULL, testo TEXT NOT NULL, allegato VARCHAR(200) NOT NULL DEFAULT "", file VARCHAR(80) NOT NULL DEFAULT "", chi VARCHAR(120) NOT NULL, quando INT UNSIGNED NOT NULL, KEY (numero))',
+        'conteggi (giorno DATE NOT NULL, tipo VARCHAR(10) NOT NULL, voce VARCHAR(190) NOT NULL, quanti INT UNSIGNED NOT NULL, PRIMARY KEY (giorno, tipo, voce), KEY (tipo, giorno))',
+        'visitatori (giorno DATE NOT NULL, chi CHAR(32) NOT NULL, viste INT UNSIGNED NOT NULL, PRIMARY KEY (giorno, chi))',
     ] as $t) { $db->exec("CREATE TABLE IF NOT EXISTS violi_$t ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"); }
     if (!$db->query('SELECT 1 FROM violi_voci LIMIT 1')->fetch()) { allinea([]); }
     return $db;
@@ -152,25 +166,32 @@ function indirizzo_da(string $t): string
     return trim(substr(preg_replace('/[^a-z0-9_]+/', '-', $t), 0, 120), '-');
 }
 
+// Semplice (pezzo unico) o con varianti: misure da scegliere, misura scritta dal cliente, versione di un articolo che c'è già
 function nuovo_articolo(array $p, string $chi): string
 {
-    $nome = pulito($p['nome'] ?? '', 200);
-    $modello = isset(MODELLI[$p['modello'] ?? '']) ? $p['modello'] : throw new Avviso('Scegli il tipo di articolo.');
-    $n = ['nome' => $nome, 'categorie' => [$p['categoria'] ?? ''], 'unita' => 'pezzi', 'visibile' => false];
-    if ($modello === 'misure') { $n['opzioni'] = [['nome' => pulito($p['scelta'] ?? '', 100) ?: 'Misura', 'tipo' => 'scelta', 'voci' => array_map(fn($v) => ['it' => $v], explode("\n", pulito($p['misure'] ?? '', 5000, true)))]]; }
-    if ($modello === 'su-misura') { $n['opzioni'] = [['nome' => pulito($p['scelta'] ?? '', 100) ?: 'Misura', 'tipo' => 'numero', 'unita' => pulito($p['unita'] ?? '', 20)]]; }
-    $codice = $b = indirizzo_da($nome);
+    $modello = ($p['tipo'] ?? '') === 'semplice' ? 'unico' : ($p['modello'] ?? '');
+    if (!isset(MODELLI[$modello])) { throw new Avviso('Scegli il tipo di articolo.'); }
+    $scelta = pulito($p['scelta'] ?? '', 100) ?: 'Misura';
+    $foto = array_map(fn($f) => ['file' => is_string($f) ? $f : ''], is_array($p['foto'] ?? null) ? $p['foto'] : []);
+    $n = ['nome' => pulito($p['nome'] ?? '', 200), 'descrizione' => $p['descrizione'] ?? '', 'categorie' => [$p['categoria'] ?? ''], 'unita' => $p['unita_vendita'] ?? 'pezzi', 'foto' => $foto, 'visibile' => ($p['pubblica'] ?? '') === '1'];
+    if ($modello === 'misure') { $n['opzioni'] = [['nome' => $scelta, 'tipo' => 'scelta', 'multipla' => ($p['multipla'] ?? '') === '1', 'separa' => ($p['multipla'] ?? '') === '1', 'voci' => array_map(fn($v) => ['it' => $v], array_values(array_unique(explode("\n", pulito($p['misure'] ?? '', 5000, true)))))]]; }
+    if ($modello === 'su-misura') { $n['opzioni'] = [['nome' => $scelta, 'tipo' => 'numero', 'unita' => pulito($p['unita'] ?? '', 20)]]; }
+    $codice = $b = indirizzo_da($n['nome']);
+    if ($codice === '') { throw new Avviso('Il nome deve contenere lettere o numeri.'); }
     return insieme(function () use ($p, $n, $modello, $codice, $b, $chi) {
         $tutti = voci('articolo');
         for ($i = 2; isset($tutti[$codice]); $i++) { $codice = "$b-$i"; }
         if ($modello === 'modelli') {
-            $g = $tutti[$p['gemello'] ?? '']['dati'] ?? throw new Avviso('Scegli l’articolo a cui somiglia.');
-            $gruppo = $g['gruppo'] ?? null;
-            if (!$gruppo) { throw new Avviso("«{$g['nome']['it']}» non fa ancora parte di un gruppo: aprilo e compila «Articoli gemelli», poi torna qui."); }
-            $n['gruppo'] = ['voce' => ['it' => pulito($p['voce'] ?? '', 80)]] + $gruppo;
+            $g = $tutti[$p['gemello'] ?? '']['dati'] ?? throw new Avviso('Scegli l’articolo di cui è una versione.');
+            if (pulito($p['voce'] ?? '', 80) === '') { throw new Avviso('Scrivi che cosa cambia in questa versione.'); }
+            if (!$g['gruppo']) {
+                if (($v = pulito($p['voce_altro'] ?? '', 80)) === '') { throw new Avviso("Scrivi anche come si distingue «{$g['nome']['it']}»."); }
+                $g['gruppo'] = ['codice' => $g['codice'], 'etichetta' => ['it' => 'Versione'], 'voce' => ['it' => $v]];
+                salva_articolo($g['codice'], $g, $chi);
+            }
+            $n['gruppo'] = ['voce' => ['it' => pulito($p['voce'], 80)]] + $g['gruppo'];
         }
         $a = articolo_pulito($n, ['id' => null, 'codice' => $codice, 'nome' => []]);
-        if ($codice === '') { throw new Avviso('Il nome deve contenere lettere o numeri.'); }
         sql('INSERT INTO violi_voci (tipo, codice, posizione, dati) SELECT "articolo", ?, COALESCE(MAX(posizione), 0) + 1, ? FROM violi_voci WHERE tipo="articolo"', [$codice, j($a)]);
         pubblica();
         return $codice;
@@ -338,7 +359,7 @@ function ingresso(string $dove): array
             $u = utente_da($t('email'));
             $giusta = password_verify((string) (is_string($_POST['password'] ?? null) ? $_POST['password'] : ''), $u && $u['password'] !== '' ? $u['password'] : '$2y$12$gGK.AjUwWfIE6J7TVSon7OkQaJQpnkBHg9VB6WgGxC6HgE..RxMZa');
             if (!$u || !$giusta || $u['password'] === '') { throw new Avviso('Email o password non giuste.'); }
-            if ((sessione('violi_dispositivo')['id'] ?? 0) === $u['id']) { apri_sessione('dentro', $u['id'], DURATA_ACCESSO); vai(''); }
+            if (!valore('codice', true) || (sessione('violi_dispositivo')['id'] ?? 0) === $u['id']) { apri_sessione('dentro', $u['id'], DURATA_ACCESSO); vai(''); }
             manda_codice($u);
             apri_sessione('attesa', $u['id'], 900);
             vai('codice');
@@ -378,9 +399,106 @@ function ingresso(string $dove): array
     return [in_array($dove, ['entra', 'codice', 'password'], true) ? $dove : 'entra', []];
 }
 
+/* ---------- Installazione guidata ----------
+   Si apre solo col link segreto preparato insieme allo zip (dati/installa.php ne tiene l'impronta) e solo finché il pannello non è installato:
+   senza, chi arrivasse per primo potrebbe collegare il sito a un database suo. */
+
+function installato(): bool
+{
+    $i = impostazioni();
+    return strlen($i['chiave']) >= 32 && filter_var($i['destinatario'], FILTER_VALIDATE_EMAIL) && ($i['db']['nome'] ?? '') !== '';
+}
+
+function prova_database(array $d): array
+{
+    $i = ['server' => pulito($d['server'] ?? '', 190) ?: 'localhost', 'nome' => pulito($d['nome'] ?? '', 64), 'utente' => pulito($d['utente'] ?? '', 80), 'password' => is_string($d['password'] ?? null) ? $d['password'] : ''];
+    if ($i['nome'] === '' || $i['utente'] === '') { throw new Avviso('Scrivi il nome del database e l’utente.'); }
+    if (!preg_match('/^[\w.-]+(:\d{1,5})?$/', $i['server']) || !preg_match('/^[\w$-]+$/', $i['nome'])) { throw new Avviso('Controlla server e nome del database: ci sono caratteri che non vanno, per esempio spazi.'); }
+    if (!extension_loaded('pdo_mysql')) { throw new Avviso('Su questo server manca l’estensione PHP «pdo_mysql»: si attiva dal pannello dell’hosting.'); }
+    try {
+        $db = collega($i);
+        $db->exec('CREATE TABLE IF NOT EXISTS violi_prova (id INT) ENGINE=InnoDB');
+        $db->exec('DROP TABLE violi_prova');
+    } catch (PDOException $e) {
+        throw new Avviso(match ((int) ($e->errorInfo[1] ?? $e->getCode())) {
+            1045, 1698 => 'Utente o password del database non giusti.',
+            1049 => 'Il database «' . $i['nome'] . '» non esiste. Spesso l’hosting aggiunge un prefisso al nome: copialo per intero.',
+            1044 => 'Questo utente non può usare il database «' . $i['nome'] . '». Controlla il nome, oppure assegna l’utente al database dal pannello dell’hosting.',
+            1142 => 'Questo utente non può creare tabelle. Dagli tutti i permessi sul database.',
+            2002, 2003, 2005 => 'Il server «' . $i['server'] . '» non risponde. Di solito è localhost; se non va, copia quello indicato dall’hosting.',
+            default => 'Il database non accetta il collegamento (errore ' . (int) ($e->errorInfo[1] ?? 0) . ').',
+        });
+    }
+    return $i;
+}
+
+function scrivi_impostazioni(array $n): bool
+{
+    $f = dirname(__DIR__) . '/dati/impostazioni.php';
+    return @file_put_contents("$f.nuovo", "<?php\n/* Scritto dal pannello. Non condividere questo file. */\nreturn " . var_export($n, true) . ";\n", LOCK_EX) !== false && @chmod("$f.nuovo", 0600) && @rename("$f.nuovo", $f);
+}
+
+function installazione(bool $post, bool $json): never
+{
+    $file = dirname(__DIR__) . '/dati/installa.php';
+    $k = $_POST['k'] ?? $_GET['k'] ?? '';
+    if (!is_string($k) || $k === '' || !is_file($file) || !hash_equals((string) require $file, hash('sha256', $k))) {
+        if ($json) { rispondi(['errore' => 'Il link di installazione non è valido.'], 403); }
+        http_response_code(503);
+        mostra('spento', [], 'Pannello da installare');
+    }
+    $radice = dirname(__DIR__);
+    $manca = array_keys(array_filter(['PHP: manca l’estensione pdo_mysql' => !extension_loaded('pdo_mysql'), 'PHP: manca l’estensione gd con WebP' => !function_exists('imagewebp'), 'La cartella «dati» non è scrivibile' => !is_writable("$radice/dati"), 'La cartella «assets» non è scrivibile' => !is_writable("$radice/assets"), 'La cartella «assets/foto» non è scrivibile' => !is_writable("$radice/assets/foto")]));
+    $dati = ['k' => $k, 'manca' => $manca, 'email' => pulito($_POST['email'] ?? '', 190) ?: impostazioni()['destinatario']];
+    if (!$post) { mostra('installa', $dati, 'Installazione'); }
+    try {
+        $i = prova_database(['server' => $_POST['server'] ?? '', 'nome' => $_POST['db'] ?? '', 'utente' => $_POST['utente'] ?? '', 'password' => $_POST['db_password'] ?? '']);
+        if ($json) { rispondi(['ok' => true]); }
+        $nome = pulito($_POST['nome'] ?? '', 120);
+        $email = mb_strtolower(pulito($_POST['email'] ?? '', 190));
+        $pw = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+        if ($nome === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) { throw new Avviso('Scrivi il tuo nome e un’email giusta.'); }
+        if (mb_strlen($pw) < 10 || strlen($pw) > 72) { throw new Avviso('La tua password deve avere almeno 10 caratteri.'); }
+        $dove = "$radice/dati/impostazioni.php";
+        $prima = is_file($dove) ? (string) file_get_contents($dove) : null;
+        $v = impostazioni();
+        $n = ['destinatario' => filter_var($v['destinatario'], FILTER_VALIDATE_EMAIL) ?: $email, 'copia' => $v['copia'], 'mittente' => $v['mittente'], 'chiave' => strlen($v['chiave']) >= 32 ? $v['chiave'] : bin2hex(random_bytes(24)), 'db' => $i];
+        if (!scrivi_impostazioni($n)) { throw new Avviso('Il server non lascia scrivere nella cartella «dati»: dalle i permessi di scrittura (755 o 775) e riprova.'); }
+        try {
+            impostazioni(true);
+            db();
+            sql('INSERT INTO violi_utenti (nome, email, password) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE nome=VALUES(nome), password=VALUES(password)', [$nome, $email, password_hash($pw, PASSWORD_BCRYPT, ['cost' => 12])]);
+            $u = utente_da($email);
+            sql('DELETE FROM violi_sessioni WHERE utente=?', [$u['id']]);
+            apri_sessione('dentro', $u['id'], DURATA_ACCESSO);
+            apri_sessione('dispositivo', $u['id'], DURATA_DISPOSITIVO);
+        } catch (Throwable $e) {   // niente installazioni a metà: si torna com'era e si può riprovare
+            if ($prima === null) { @unlink($dove); } else { file_put_contents($dove, $prima, LOCK_EX); }
+            impostazioni(true);
+            throw $e;
+        }
+        @unlink($file);
+        $posta = spedisci($n['destinatario'], 'Il pannello Violi è pronto', email_html('Il pannello è pronto', email_testo('L’installazione è finita. Se leggi questa email, anche la posta del sito funziona.') . email_pulsante('Apri il pannello', assoluto('pannello'), true), 'Pannello dello store ricambi Violi Macchine'));
+        vai('?installato=' . ($posta ? 'si' : 'senza-posta'));
+    } catch (Avviso $e) {
+        if ($json) { rispondi(['errore' => $e->getMessage()], 422); }
+        mostra('installa', ['errore' => $e->getMessage()] + $dati, 'Installazione');
+    } catch (Throwable $e) {
+        error_log('Pannello Violi: ' . $e->getMessage());
+        if ($json) { rispondi(['errore' => 'Qualcosa non ha funzionato. Riprova.'], 500); }
+        mostra('installa', ['errore' => 'L’installazione non è riuscita e ho rimesso tutto com’era. Riprova; se succede ancora, mandami questa schermata.'] + $dati, 'Installazione');
+    }
+}
+
 /* ---------- Pagine e comandi ---------- */
 
-function vai(string $dove): never { header('Location: ' . Contesto::$base . 'pannello' . ($dove !== '' ? "/$dove" : ''), true, 303); exit; }
+function vai(string $dove): never
+{
+    $u = Contesto::$base . 'pannello' . ($dove === '' || $dove[0] === '?' ? $dove : "/$dove");
+    if (str_starts_with($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) { rispondi(['vai' => $u]); }   // i moduli mandati dal pannello senza ricaricare la pagina
+    header('Location: ' . $u, true, 303);
+    exit;
+}
 
 function link_p(string $dove = ''): string { return e(Contesto::$base . 'pannello' . ($dove !== '' ? "/$dove" : '')); }
 
@@ -389,29 +507,35 @@ function rispondi(array $r, int $stato = 200): never { http_response_code($stato
 function mostra(string $pagina, array $dati = [], string $titolo = 'Pannello', ?array $io = null): never
 {
     header('Content-Type: text/html; charset=utf-8');
-    $contenuto = vista("../pannello/$pagina", $dati + ['io' => $io]);
+    $contenuto = vista("../pannello/$pagina", $dati + ['io' => $io, 'pagina' => $pagina]);
     exit(vista('../pannello/cornice', compact('contenuto', 'titolo', 'io', 'pagina')));
 }
 
 function pannello(string $dove): void
 {
+    date_default_timezone_set('Europe/Rome');
     Contesto::$radice = Contesto::$base;
     header('Cache-Control: no-store');
     header('X-Robots-Tag: noindex, nofollow');
     header("Content-Security-Policy: default-src 'self'; img-src 'self' blob: data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
     header('Referrer-Policy: same-origin');
-    if (strlen(impostazioni()['chiave']) < 32 || ($i = impostazioni()['db']) === [] || ($i['nome'] ?? '') === '' || !filter_var(impostazioni()['destinatario'], FILTER_VALIDATE_EMAIL)) { http_response_code(503); mostra('spento', [], 'Pannello spento'); }
     $post = $_SERVER['REQUEST_METHOD'] === 'POST';
     $json = str_starts_with($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
     // Un altro sito non può mandare comandi al posto di chi è entrato
     if ($post && parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST) !== parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) { http_response_code(403); exit('Richiesta non valida.'); }
+    if (!installato()) { installazione($post, $json); }
     try { db(); } catch (Throwable $e) { error_log('Pannello Violi: ' . $e->getMessage()); http_response_code(503); mostra('spento', ['db' => true], 'Database non raggiungibile'); }
     $io = sessione();
     if (!$io || $io['tipo'] !== 'dentro') {
         if ($json) { rispondi(['errore' => 'Il tuo accesso è scaduto. Entra di nuovo in un’altra scheda, poi torna qui e riprova: le modifiche sono ancora in questa pagina.'], 401); }
+        if (!$post && preg_match('#^richiesta/[\w-]+$#', $dove)) { biscotto('violi_dopo', $dove, 1800); }   // il pulsante dell'email porta alla richiesta anche dopo l'ingresso
+        if (!$post && ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') {   // chi arriva da un'email non porta con sé il cookie: una ricarica dalla nostra pagina lo rimanda
+            exit('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0"><title>Pannello Violi</title>');
+        }
         [$pagina, $dati] = ingresso($dove);
         mostra($pagina, $dati, 'Entra');
     }
+    if (!$post && isset($_COOKIE['violi_dopo'])) { biscotto('violi_dopo', '', 0); if ($dove === '' && preg_match('#^richiesta/[\w-]+$#', (string) $_COOKIE['violi_dopo'])) { vai($_COOKIE['violi_dopo']); } }
     try {
         if ($post) { comando($dove, $io); }
         pagina_pannello($dove, $io);
@@ -430,6 +554,7 @@ function comando(string $dove, array $io): void
 {
     $d = str_starts_with($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') ? json_decode((string) file_get_contents('php://input', false, null, 0, 2000001), true) : $_POST;
     $d = is_array($d) ? $d : [];
+    if (!$d && !$_FILES && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 1000000) { throw new Avviso('Il file è troppo pesante per questo server, che ne accetta al massimo ' . ini_get('post_max_size') . '. Non ho mandato né salvato niente.'); }
     $t = fn(string $k, int $m = 200) => pulito($d[$k] ?? '', $m);
     $articolo = fn(string $k) => json_decode(sql('SELECT dati FROM violi_voci WHERE tipo="articolo" AND codice=?', [$k])->fetchColumn() ?: throw new Avviso('Questo articolo non c’è più.'), true);
     switch ($dove) {
@@ -469,8 +594,43 @@ function comando(string $dove, array $io): void
             salva_articolo($x['codice'], articolo_pulito($era, $era), $io['nome']);
             vai('articolo/' . $x['codice'] . '?ripristinato');
         case 'nuovo': vai('articolo/' . nuovo_articolo($d, $io['nome']) . '?nuovo');
-        case 'allinea': allinea(is_array($d['scelta'] ?? null) ? $d['scelta'] : [], $io['nome']); vai('?allineato');
+        case 'rispondi': rispondi_cliente($d, $io); vai('richiesta/' . $t('numero') . '?mandata');
+        case 'richiesta':
+            $r = richiesta($t('numero'));
+            if ($t('azione') === 'cancella') { cancella_richiesta($r['numero']); vai('richieste?cancellata'); }
+            sql('UPDATE violi_richieste SET stato=?, nota=? WHERE numero=?', [isset(STATI[$t('stato')]) ? $t('stato') : $r['stato'], pulito($d['nota'] ?? '', 3000, true), $r['numero']]);
+            vai("richiesta/{$r['numero']}?salvata");
+        case 'evidenza':
+            $a = $articolo($t('codice'));
+            insieme(function () use ($a) { $e = valore('in_evidenza', []); if (!in_array($a['codice'], $e, true)) { array_unshift($e, $a['codice']); scrivi_valore('in_evidenza', $e); pubblica(); } });
+            vai('statistiche?messo');
+        case 'impostazioni':
+            $n = ['destinatario' => mb_strtolower($t('destinatario')), 'copia' => mb_strtolower($t('copia')), 'mittente' => mb_strtolower($t('mittente'))];
+            foreach ($n as $k => $v) { if (($v !== '' || $k === 'destinatario') && !filter_var($v, FILTER_VALIDATE_EMAIL)) { throw new Avviso("Controlla l’indirizzo «{$v}»: non sembra giusto."); } }
+            if (!scrivi_impostazioni($n + impostazioni())) { throw new Avviso('Il server non lascia scrivere nella cartella «dati».'); }
+            impostazioni(true);
+            if ($t('prova') === '') { vai('impostazioni?salvate'); }
+            $ok = spedisci($n['destinatario'], 'Prova dal pannello Violi', email_html('Funziona', email_testo('Se leggi questa email, le richieste del sito arrivano qui.'), 'Email di prova'), '', $n['copia']);
+            vai('impostazioni?' . ($ok ? 'spedita' : 'non-spedita'));
+        case 'clienti': salva_clienti($d); vai('clienti?salvati');
+        case 'categorie':
+            insieme(function () use ($d) {
+                foreach (voci('categoria') as $k => $x) {
+                    $c = $x['dati'];
+                    $n = is_array($d['c'][$k] ?? null) ? $d['c'][$k] : null;
+                    if (!$n) { continue; }
+                    if (($nome = pulito($n['nome'] ?? '', 120)) === '') { throw new Avviso('Il nome di una categoria non può restare vuoto.'); }
+                    $c['nome']['it'] = $nome;
+                    if (isset($c['descrizione']) || pulito($n['descrizione'] ?? '', 500) !== '') { $c['descrizione'] = ['it' => pulito($n['descrizione'] ?? '', 500)] + (is_array($c['descrizione'] ?? null) ? $c['descrizione'] : []); }
+                    $c['visibile'] = ($n['visibile'] ?? '') === '1';
+                    if ($c != $x['dati']) { sql('UPDATE violi_voci SET dati=?, versione=versione+1 WHERE tipo="categoria" AND codice=?', [j($c), $k]); }
+                }
+                pubblica();
+            });
+            vai('categorie?salvate');
+        case 'allinea': allinea(is_array($d['scelta'] ?? null) ? $d['scelta'] : [], $io['nome']); vai('catalogo?allineato');
         case 'accessi':
+            if ($t('azione') === 'codice') { scrivi_valore('codice', $t('codice') === '1'); vai('accessi?salvato'); }
             if ($t('azione') === 'togli') {
                 $id = (int) ($d['id'] ?? 0);
                 if ($id === (int) $io['id']) { throw new Avviso('Non puoi togliere il tuo stesso accesso.'); }
@@ -489,13 +649,22 @@ function comando(string $dove, array $io): void
 
 function pagina_pannello(string $dove, array $io): never
 {
-    if ($dove === '' || $dove === 'evidenza' || $dove === 'sospesi') {
-        mostra('catalogo', ['vista' => $dove, 'articoli' => array_column(voci('articolo'), 'dati', null), 'evidenza' => valore('in_evidenza', []), 'mancanti' => mancanti(), 'nuovo' => file_nuovo()], 'Catalogo', $io);
+    if ($dove === '') { mostra('bacheca', [], 'Bacheca', $io); }
+    if ($dove === 'richieste') { mostra('richieste', ['richieste' => richieste(isset(STATI[$_GET['stato'] ?? '']) ? $_GET['stato'] : '')], 'Richieste', $io); }
+    if (preg_match('#^richiesta/([\w-]+)$#', $dove, $m)) { mostra('richiesta', ['r' => richiesta($m[1]), 'risposte' => sql('SELECT * FROM violi_risposte WHERE numero=? ORDER BY id', [$m[1]])->fetchAll()], "Richiesta {$m[1]}", $io); }
+    if (preg_match('#^foto-richiesta/([\w-]+)$#', $dove, $m)) { consegna(richiesta($m[1])['numero'] . '-pezzo.jpg', 'pezzo.jpg', 'image/jpeg'); }
+    if (preg_match('#^scarica/(\d+)$#', $dove, $m) && ($x = sql('SELECT allegato, file FROM violi_risposte WHERE id=? AND file<>""', [$m[1]])->fetch())) { consegna($x['file'], $x['allegato'], ''); }
+    if ($dove === 'statistiche') { mostra('statistiche', statistiche((int) ($_GET['giorni'] ?? 30)), 'Statistiche', $io); }
+    if ($dove === 'impostazioni') { mostra('impostazioni', ['i' => impostazioni()], 'Impostazioni', $io); }
+    if ($dove === 'clienti') { $f = dirname(__DIR__) . '/dati/clienti.json'; mostra('clienti', ['clienti' => is_file($f) ? json_decode((string) file_get_contents($f), true) : [], 'paesi' => array_keys(require __DIR__ . '/paesi.php')], 'Clienti nel mondo', $io); }
+    if ($dove === 'categorie') { mostra('categorie', [], 'Categorie', $io); }
+    if ($dove === 'catalogo' || $dove === 'evidenza' || $dove === 'sospesi') {
+        mostra('catalogo', ['vista' => $dove === 'catalogo' ? '' : $dove, 'articoli' => array_column(voci('articolo'), 'dati', null), 'evidenza' => valore('in_evidenza', []), 'mancanti' => mancanti(), 'nuovo' => file_nuovo()], 'Catalogo', $io);
     }
     if ($dove === 'mancanti') { mostra('mancanti', ['articoli' => voci('articolo'), 'mancanti' => mancanti()], 'Articoli mancanti', $io); }
     if ($dove === 'nuovo') { mostra('nuovo', ['articoli' => voci('articolo')], 'Nuovo articolo', $io); }
-    if ($dove === 'accessi') { mostra('accessi', ['utenti' => sql('SELECT id, nome, email, password<>"" AS entrato FROM violi_utenti ORDER BY nome')->fetchAll()], 'Accessi', $io); }
-    if ($dove === 'allinea') { if (!file_nuovo()) { vai(''); } mostra('allinea', confronto(), 'Allinea', $io); }
+    if ($dove === 'accessi') { mostra('accessi', ['utenti' => sql('SELECT id, nome, email, password<>"" AS entrato FROM violi_utenti ORDER BY nome')->fetchAll(), 'codice' => valore('codice', true)], 'Accessi', $io); }
+    if ($dove === 'allinea') { if (!file_nuovo()) { vai('catalogo'); } mostra('allinea', confronto(), 'Allinea', $io); }
     if (str_starts_with($dove, 'articolo/')) {
         $k = substr($dove, 9);
         $x = voci('articolo')[$k] ?? null;

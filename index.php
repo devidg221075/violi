@@ -26,6 +26,12 @@ if ($percorso === 'pannello' || strncmp($percorso, 'pannello/', 9) === 0) {
     pannello(substr($percorso, 9));
     exit;
 }
+if ($percorso === 'visita') {   // conteggio delle visite: parte dopo che la pagina è già aperta e non la rallenta
+    require __DIR__ . '/lib/pannello.php';
+    conta_visita((string) file_get_contents('php://input', false, null, 0, 2000));
+    http_response_code(204);
+    exit;
+}
 if ($percorso === 'invia' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && invio_attivo()) {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
