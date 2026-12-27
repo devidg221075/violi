@@ -20,7 +20,7 @@ Ogni lavorazione è una fascia con foto che si apre e si chiude, la prima già a
 
 ## Da decidere adesso: la scheda articolo
 
-Tre stili in `docs/bozze-articolo/` (A luminosa, B fascia verde, C misura in grande). Per vederli: `php strumenti/esporta.php CARTELLA && php docs/bozze-articolo/fai.php CARTELLA`.
+Bozze in `docs/bozze-articolo/`: A luminosa, B fascia verde, C misura in grande e **D, l'unione chiesta dall'utente** (foto grande della A, titolo bianco su fascia verde della B, misura nel riquadro verde della C, barra fissa solo sul telefono; titolo 56 px, descrizione 17). Per vederli: `php strumenti/esporta.php CARTELLA && php docs/bozze-articolo/fai.php CARTELLA`.
 
 Modelli per tipo, oggi ricavati dai dati (poi campo `modello_scheda`, modificabile dal pannello):
 
