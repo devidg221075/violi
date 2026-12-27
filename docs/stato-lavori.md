@@ -64,7 +64,7 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 
 ## «Violi Macchine nel mondo» (`assets/mondo.js`)
 
-Globo in fondo alla home, senza librerie. Compare solo se c'è `dati/clienti.json` con i numeri veri per Paese (formato in `clienti()`, `lib/catalogo.php`); si gestirà dal pannello. Nell'anteprima i numeri sono inventati.
+Globo in fondo alla home, senza librerie. Compare solo se c'è `dati/clienti.json` con i numeri veri per Paese (formato in `clienti()`, `lib/catalogo.php`); si gestirà dal pannello. Senza, compare solo su nuovoviolistore.keyidea.it con i numeri inventati di `dati/clienti-prova.json` e la scritta «Numeri di prova».
 
 ## Pannello (`/pannello`, `lib/pannello.php`, `lib/pannello/`, `assets/pannello.*`)
 

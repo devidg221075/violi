@@ -31,7 +31,7 @@
 - Barra in alto, menù e piè di pagina come violimacchine.it. L'anno del copyright si aggiorna da solo.
 - **Pagine istituzionali (Azienda, Contatti, eventuali News) identiche all'originale**: non si rielaborano.
 - Cambi di struttura o grafica di home, prodotti e preventivo: prima 2 o 3 varianti da valutare, un passo alla volta, partendo dalla home.
-- **«Violi Macchine nel mondo»**: globo in fondo alla home, con stelle proporzionate ai clienti per Paese. Solo con numeri veri; quelli inventati restano nell'anteprima.
+- **«Violi Macchine nel mondo»**: globo in fondo alla home, con stelle proporzionate ai clienti per Paese. Sul sito definitivo solo con numeri veri; quelli inventati si vedono nell'anteprima e, per scelta dell'utente, sul sito di prova con la scritta «Numeri di prova».
 - **Invio**: destinatario e copia si sceglieranno dal pannello; durante le prove le richieste arrivano solo all'utente. **Il controllo che ci sia una persona è obbligatorio** su ogni modulo, senza servizi esterni.
 - **Il marchio Violi non si ridisegna mai**: ovunque, anche nelle stilizzazioni e nel 3D, si usano i tracciati e i colori di `assets/violi-logo-web.svg` (o della versione bianca), senza riquadro dietro perché il fondo è trasparente.
 - **In cima alla home** si alternano foto, macchina 3D e marchio 3D.
