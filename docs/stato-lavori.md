@@ -22,7 +22,7 @@ Categorie come foto con titolo e sottocategorie sopra, 8 ricambi in griglia, tre
 4. Cosa prendere da mechanicalparts: `docs/confronto-mechanicalparts.md`.
 5. Pannello con MySQL e «Allinea».
 6. Mappa 3D dei clienti nel mondo: servono i numeri per Paese.
-7. Controlli e messa online: provare `.htaccess` su Apache e il codice su PHP 8.5; preparare lo zip senza foto inutilizzate.
+7. Controlli e messa online: provare il codice su PHP 8.5; togliere `SITO_DI_PROVA` o aggiornarlo. `.htaccess` e zip sono già provati su Apache con PHP 8.3.
 
 ## Da chiedere al cliente
 

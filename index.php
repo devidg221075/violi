@@ -1,6 +1,11 @@
 <?php
 /* Store Violi Macchine: riceve l'indirizzo richiesto e mostra la pagina giusta. Le pagine sono in lib/viste/. */
 
+if (PHP_VERSION_ID < 80300 || !extension_loaded('mbstring')) {
+    http_response_code(503);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Serve PHP 8.3 o superiore con mbstring. Qui è attivo PHP ' . PHP_VERSION . '.');
+}
 require __DIR__ . '/lib/base.php';
 
 $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');

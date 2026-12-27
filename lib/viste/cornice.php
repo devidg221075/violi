@@ -9,7 +9,7 @@ $attiva = in_array($vista, ['articolo', 'categoria'], true) ? 'negozio' : $qui;
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= e($titolo) ?> | Violi Macchine</title>
 <?php if ($descrizione) { ?><meta name="description" content="<?= e($descrizione) ?>">
-<?php } if ($stato !== 200 || $vista === 'preventivo') { ?><meta name="robots" content="noindex">
+<?php } if ($stato !== 200 || $vista === 'preventivo' || di_prova()) { ?><meta name="robots" content="noindex">
 <?php } elseif (Contesto::$base !== '') { ?><link rel="canonical" href="<?= e(assoluto($qui)) ?>">
 <?php } ?>
 <meta name="theme-color" content="#045327">

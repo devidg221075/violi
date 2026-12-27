@@ -1,0 +1,37 @@
+<?php
+/* Prepara lo zip da caricare sul sito, con i soli file che servono: php strumenti/pacchetto.php FILE.zip */
+require dirname(__DIR__) . '/lib/base.php';
+$zip = $argv[1] ?? '';
+if ($zip === '') {
+    exit("Indica il nome dello zip da creare.\n");
+}
+$radice = dirname(__DIR__);
+Contesto::$base = '/';
+$usati = [];
+$testi = [indice(), (string) file_get_contents("$radice/assets/sito.js")];
+foreach (indirizzi() as $p) {
+    $r = pagina($p);
+    if ($r['stato'] !== 200) { exit("Errore nella pagina $p\n"); }
+    $testi[] = $r['html'];
+}
+foreach ($testi as $t) {
+    preg_match_all('#assets/([\w./-]+\.\w+)#', $t, $x);
+    $usati = array_merge($usati, $x[1]);
+}
+foreach (articoli() as $a) { foreach ($a['foto'] as $f) { $usati[] = 'foto/' . $f['file']; } }
+foreach (glob("$radice/assets/caratteri/*") as $c) { $usati[] = 'caratteri/' . basename($c); }
+$file = array_map(fn($f) => 'assets/' . $f, array_unique($usati));
+array_push($file, '.htaccess', 'index.php', 'dati/.htaccess', 'dati/catalogo.json', 'lib/.htaccess');
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$radice/lib", FilesystemIterator::SKIP_DOTS)) as $f) {
+    if ($f->getExtension() === 'php') { $file[] = substr($f->getPathname(), strlen($radice) + 1); }
+}
+@unlink($zip);
+$z = new ZipArchive();
+if ($z->open($zip, ZipArchive::CREATE) !== true) { exit("Non riesco a creare $zip\n"); }
+sort($file);
+foreach (array_unique($file) as $f) {
+    if (!is_file("$radice/$f")) { exit("Manca il file $f\n"); }
+    $z->addFile("$radice/$f", $f);
+}
+$z->close();
+echo count(array_unique($file)), ' file, ', round(filesize($zip) / 1048576, 1), " MB\n";

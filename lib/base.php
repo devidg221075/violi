@@ -2,6 +2,7 @@
 /* Funzioni comuni: lingua, collegamenti, testi e scelta della pagina. */
 
 const LINGUE = ['it' => 'Italiano'];   // la prima è quella principale, senza prefisso; per l'inglese: 'en' => 'English' e lib/testi/en.php
+const SITO_DI_PROVA = 'nuovoviolistore.keyidea.it';
 const SITO_UFFICIALE = 'https://violimacchine.it/it';
 
 require __DIR__ . '/catalogo.php';
@@ -47,6 +48,12 @@ function url(string $percorso = '', string $domanda = ''): string
     return e($u . $domanda);
 }
 
+// Il sito di prova non deve finire su Google al posto dello store vero
+function di_prova(): bool
+{
+    return strncmp($_SERVER['HTTP_HOST'] ?? '', SITO_DI_PROVA, strlen(SITO_DI_PROVA)) === 0;
+}
+
 // Indirizzo completo, per i motori di ricerca
 function assoluto(string $percorso): string
 {
@@ -54,9 +61,10 @@ function assoluto(string $percorso): string
     return ($https ? 'https://' : 'http://') . ($_SERVER['HTTP_HOST'] ?? 'localhost') . Contesto::$base . $percorso;
 }
 
+// L'indirizzo cambia quando cambia il file: chi torna sul sito vede subito stile e foto nuovi
 function risorsa(string $file): string
 {
-    $v = Contesto::$file === '' && preg_match('/\.(css|js)$/', $file) ? '?v=' . filemtime(dirname(__DIR__) . '/assets/' . $file) : '';
+    $v = Contesto::$file === '' && preg_match('/\.(css|js|webp|svg)$/', $file) ? '?v=' . @filemtime(dirname(__DIR__) . '/assets/' . $file) : '';
     return e(Contesto::$radice . 'assets/' . $file . $v);
 }
 

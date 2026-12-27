@@ -3,6 +3,8 @@
 Rifacimento di violistore.keyidea.it senza WordPress. PHP 8.3 o superiore, Apache con `mod_rewrite`; MySQL arriva con il pannello.
 
 - **Prova sul computer:** `php -S localhost:8000 index.php`
+- **Zip da caricare:** `php strumenti/pacchetto.php FILE.zip`. Si estrae nella cartella principale del dominio. Contiene solo ciò che serve al sito.
+- **Sito di prova:** `nuovoviolistore.keyidea.it`, escluso dai motori di ricerca (`SITO_DI_PROVA` in `lib/base.php`)
 - **Anteprima in pagine ferme:** `php strumenti/esporta.php CARTELLA`
 
 | Dove | Cosa |
