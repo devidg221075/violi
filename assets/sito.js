@@ -13,14 +13,14 @@ const compatta = t => pulisci(t).replace(/[^a-z0-9]/g, '');
 
 const catalogo = uno('[data-catalogo]');
 if (catalogo) {
-  const f = uno('.filtri', catalogo), schede = tutti('.griglia > li', catalogo).map(li => ({ li, testo: pulisci(li.dataset.parole), unito: compatta(li.dataset.parole), macchine: li.dataset.macchine.split(' '), categorie: li.dataset.categorie.split(' ') }));
-  const campi = ['q', 'macchina', 'categoria'];
+  const f = uno('.filtri', catalogo), schede = tutti('.griglia > li', catalogo).map(li => ({ li, testo: pulisci(li.dataset.parole), unito: compatta(li.dataset.parole), macchine: li.dataset.macchine.split(' ') }));
+  const campi = ['q', 'macchina'];
   const filtra = () => {
-    const [q, macchina, categoria] = campi.map(c => f.elements[c].value.trim());
+    const [q, macchina] = campi.map(c => f.elements[c].value.trim());
     const parole = pulisci(q).split(/\s+/).filter(Boolean), intero = compatta(q);
     let n = 0;
     for (const s of schede) {
-      const si = (!macchina || s.macchine.includes(macchina)) && (!categoria || s.categorie.includes(categoria)) && (!intero || parole.every(p => s.testo.includes(p)) || (/\d/.test(intero) && s.unito.includes(intero)));
+      const si = (!macchina || s.macchine.includes(macchina)) && (!intero || parole.every(p => s.testo.includes(p)) || (/\d/.test(intero) && s.unito.includes(intero)));
       s.li.hidden = !si; n += si;
     }
     uno('.quanti', catalogo).textContent = n === 1 ? '1 articolo' : n + ' articoli';

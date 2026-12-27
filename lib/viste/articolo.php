@@ -1,6 +1,6 @@
-<?php $v = voci($a); $prima = macchina($a['macchine'][0] ?? ''); ?>
+<?php $v = voci($a); $prima = categoria($a['categorie'][0] ?? ''); ?>
 <div class="largo blocco">
-  <?= vista('briciole', ['passi' => $prima ? ['macchine' => 'Macchine', 'macchine/' . $prima['codice'] => tr($prima['nome'])] : ['ricambi' => 'Ricambi'], 'ora' => tr($a['nome'])]) ?>
+  <?= vista('briciole', ['passi' => ['ricambi' => 'Ricambi'] + ($prima ? ['ricambi/' . $prima['codice'] => tr($prima['nome'])] : []), 'ora' => tr($a['nome'])]) ?>
   <div class="articolo">
     <div class="galleria">
       <div class="grande"><?= immagine($a['foto'][0] ?? null, tr($a['nome']), true) ?></div>
@@ -28,8 +28,9 @@
         <div class="invio"><p class="campo"><label for="quantita">Quantità (<?= e($a['unita']) ?>)</label><input id="quantita" name="quantita" type="number" min="1" step="<?= $a['unita'] === 'm²' ? 'any' : '1' ?>" value="1" inputmode="numeric" required></p>
         <button class="bottone">Aggiungi al preventivo</button></div>
       </form>
-      <h2 class="titoletto">Compatibile con</h2>
-      <ul class="compatibili"><?php foreach ($a['macchine'] as $c) { if ($m = macchina($c)) { ?><li><a class="freccia" href="<?= url('macchine/' . $c) ?>"><?= e(tr($m['nome'])) ?></a></li><?php } } ?></ul>
+      <?php if (array_filter(array_map('macchina', $a['macchine']))) { ?><h2 class="titoletto">Usato su</h2>
+      <ul><?php foreach ($a['macchine'] as $c) { if ($m = macchina($c)) { ?><li><a class="freccia" href="<?= url('macchine/' . $c) ?>"><?= e(tr($m['nome'])) ?></a></li><?php } } ?></ul><?php } ?>
+      <p>Non sai se va bene per la tua macchina? Indica il modello nella richiesta: lo verifichiamo noi.</p>
     </div>
   </div>
 </div>

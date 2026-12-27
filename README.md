@@ -1,6 +1,6 @@
 # Store ricambi Violi Macchine
 
-Rifacimento di violistore.keyidea.it senza WordPress. PHP 8.2 o superiore, Apache con `mod_rewrite`; MySQL arriva con il pannello.
+Rifacimento di violistore.keyidea.it senza WordPress. PHP 8.3 o superiore, Apache con `mod_rewrite`; MySQL arriva con il pannello.
 
 - **Prova sul computer:** `php -S localhost:8000 index.php`
 - **Anteprima in pagine ferme:** `php strumenti/esporta.php CARTELLA`
@@ -23,6 +23,7 @@ I 49 articoli WordPress sono diventati 29, con 11 macchine. Ogni articolo ha:
 - `varianti`: le versioni da scegliere (diametro, modello…), ognuna con il suo codice e i suoi dati.
 - `parametri`: quello che il cliente deve indicare, di tipo `scelta`, `numero` (con minimo e massimo) o `testo`.
 - `condizioni`: frasi mostrate prima della richiesta (coppia, set, quantità minima…).
+- `macchine`: i tipi di macchina su cui si usa. È **facoltativo** e vale per la famiglia, non per il singolo modello: gli abbinamenti vengono dalle categorie dello store WordPress. Senza macchine l'articolo resta nel catalogo, nella ricerca e nelle lavorazioni.
 - `origine`: gli articoli WordPress da cui viene, usati per i reindirizzamenti.
 - `da_verificare`: dubbi da chiarire con il cliente. Non si vedono nel sito.
 

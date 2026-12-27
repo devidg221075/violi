@@ -18,7 +18,6 @@ return [
     $c . 'per-ceneri/miscelatori-per-ceneri' => 'macchine/miscelatori/',
     $c . 'per-ceneri/mulini-a-sfere-per-ceneri' => 'macchine/mulini-a-sfere/',
     $c . 'per-catalizzatori/mulini-a-sfere-per-catalizzatori-ceramici' => 'macchine/mulini-a-sfere/',
-    $c . 'per-pulitura' => 'macchine/banco-pulitrice/',
     $c . 'per-pulitura/pulitrici' => 'macchine/banco-pulitrice/',
     $c . 'per-macchinari-orafi-e-macchinari-basso-fondente/cesoie' => 'macchine/cesoie/',
     $c . 'per-macchinari-orafi-e-macchinari-basso-fondente/sgrappolatore' => 'macchine/sgrappolatore/',

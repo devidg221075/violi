@@ -1,5 +1,5 @@
 <?php
-$voci = ['' => 'Home', 'macchine' => 'Macchine', 'ricambi' => 'Ricambi', 'azienda' => 'Azienda', 'contatti' => 'Contatti'];
+$voci = ['' => 'Home', 'ricambi' => 'Ricambi', 'macchine' => 'Macchine', 'azienda' => 'Azienda', 'contatti' => 'Contatti'];
 $qui = explode('/', Contesto::$percorso)[0];
 ?><!DOCTYPE html>
 <html lang="<?= e(Contesto::$lingua) ?>">

@@ -46,6 +46,35 @@ function articolo(string $codice): ?array
     return articoli()[$codice] ?? null;
 }
 
+function categoria(string $codice): ?array
+{
+    return categorie()[$codice] ?? null;
+}
+
+function articoli_in(string $categoria): array
+{
+    return array_filter(articoli(), function ($a) use ($categoria) {
+        return in_array($categoria, $a['categorie'], true);
+    });
+}
+
+// Per la home: un articolo per lavorazione, poi un secondo giro, senza ripetizioni
+function articoli_in_vista(int $quanti, array $foto_gia_viste = []): array
+{
+    $scelti = [];
+    for ($giro = 0; $giro < 9 && count($scelti) < $quanti; $giro++) {
+        foreach (categorie() as $c) {
+            foreach (articoli_in($c['codice']) as $k => $a) {
+                if (!isset($scelti[$k]) && $a['foto'] && !in_array($a['foto'][0]['file'], $foto_gia_viste, true)) {
+                    $scelti[$k] = $a;
+                    break;
+                }
+            }
+        }
+    }
+    return array_slice($scelti, 0, $quanti, true);
+}
+
 function articoli_di(string $macchina): array
 {
     return array_filter(articoli(), function ($a) use ($macchina) {

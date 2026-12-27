@@ -15,8 +15,10 @@
 - Il pannello sarà simile a quello del sito Keyidea: preventivi, richieste, statistiche, impostazioni, più la gestione dettagliata del catalogo, usata sia dall'utente sia dal cliente.
 - Le modifiche al catalogo caricate con i file si devono poter allineare dal pannello, senza rifare né perdere quelle fatte lì.
 - Contenuti: ricambi più pagine guida per macchina, con rimando a violimacchine.it. Solo italiano per ora, ma pronto per altre lingue.
-- **PHP 8.2 come minimo** (probabile 8.3 o superiore) e **MySQL**.
+- **PHP 8.3 come minimo**, codice pronto anche per 8.5, e **MySQL**.
 - Priorità: grafica il più possibile allineata al sito ufficiale, velocità, scelta semplice di prodotto e parametri, pannello facile.
 - Il sito si carica con file zip: password e dati del server non vanno mai nello zip né su GitHub (il repository è pubblico).
 - Idee da valutare al passo del pannello: assistente che guida l'inserimento di un articolo, modelli di prodotto da completare.
 - I dati dubbi degli articoli non si inventano: si tolgono dalla pagina e si scrivono in `da_verificare`.
+- L'abbinamento ricambio-macchina è facoltativo e vale per tipo di macchina: i dati per modello potrebbero non esserci. Mai scrivere «compatibile»; il cliente può indicare modello o matricola nella richiesta.
+- È uno store di **ricambi**: home, menù e percorsi partono dai ricambi; le pagine macchina restano come guida secondaria.

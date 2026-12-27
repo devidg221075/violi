@@ -10,6 +10,7 @@ Contesto::$file = 'index.html';
 const PONTE = '<script>{const c=document.querySelector(".cerca"),k="anteprima-cerca";c?.addEventListener("submit",e=>{e.preventDefault();try{sessionStorage.setItem(k,c.elements.q.value)}catch{}location.href=c.getAttribute("action")});addEventListener("DOMContentLoaded",()=>{const q=document.querySelector("#f-q");try{const v=sessionStorage.getItem(k);if(q&&v){q.value=v;q.dispatchEvent(new Event("input",{bubbles:true}));sessionStorage.removeItem(k)}}catch{}})}</script>';
 $pagine = ['', 'macchine', 'ricambi', 'preventivo', 'azienda', 'contatti'];
 foreach (macchine() as $m) { $pagine[] = 'macchine/' . $m['codice']; }
+foreach (categorie() as $c) { if (articoli_in($c['codice'])) { $pagine[] = 'ricambi/' . $c['codice']; } }
 foreach (articoli() as $a) { $pagine[] = 'ricambi/' . $a['codice']; }
 $foto = [];
 foreach ($pagine as $p) {

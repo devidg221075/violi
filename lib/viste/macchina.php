@@ -9,6 +9,7 @@
     </div>
     <?php if ($m['foto']) { ?><div class="foto"><?= immagine($m['foto'], tr($m['nome']), true) ?></div><?php } ?>
   </div>
-  <h2 class="titoletto">Ricambi compatibili</h2>
+  <h2 class="titoletto">Ricambi per questo tipo di macchina</h2>
+  <p>Non sai se vanno bene per il tuo modello? Scrivilo nella richiesta di preventivo: lo verifichiamo noi.</p>
   <ul class="griglia"><?php foreach (articoli_di($m['codice']) as $a) { echo vista('scheda-articolo', ['a' => $a]); } ?></ul>
 </div>

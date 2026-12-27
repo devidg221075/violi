@@ -84,7 +84,11 @@ function vecchio_indirizzo(string $percorso): ?string
     if (isset($vecchi[$percorso])) {
         return $vecchi[$percorso];
     }
-    return strpos($percorso, 'categoria-prodotto/') === 0 ? 'ricambi/' : null;
+    if (strpos($percorso, 'categoria-prodotto/') === 0) {
+        $c = explode('/', $percorso)[1];
+        return categoria($c) ? 'ricambi/' . $c . '/' : 'ricambi/';
+    }
+    return null;
 }
 
 function pagina(string $percorso): array
@@ -114,6 +118,11 @@ function pagina(string $percorso): array
         $dati = ['a' => $a];
         $titolo = tr($a['nome']);
         $descrizione = tr($a['descrizione']);
+    } elseif (count($pezzi) === 2 && $pezzi[0] === 'ricambi' && ($c = categoria($pezzi[1])) && articoli_in($pezzi[1])) {
+        $vista = 'ricambi';
+        $dati = ['scelta' => $c];
+        $titolo = t('ricambi') . ' ' . mb_strtolower(tr($c['nome']));
+        $descrizione = $titolo . '. ' . t('descrizione_ricambi');
     } else {
         $stato = 404;
         $vista = 'non-trovata';
