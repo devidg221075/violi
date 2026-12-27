@@ -1,14 +1,21 @@
 <?php
 /*
  * Il catalogo: unico punto da cui le pagine leggono categorie e articoli.
- * Oggi legge dati/catalogo.json; con il pannello leggerà il database, senza cambiare le pagine.
+ * dati/catalogo.json arriva con lo zip; le modifiche fatte dal pannello stanno nel database e in dati/pubblicato.json.
  */
+
+// Il pannello, a ogni salvataggio, scrive una copia pronta in dati/pubblicato.json: il sito legge quella e non aspetta mai il database
+function file_catalogo(): string
+{
+    $pronto = dirname(__DIR__) . '/dati/pubblicato.json';
+    return is_file($pronto) ? $pronto : dirname(__DIR__) . '/dati/catalogo.json';
+}
 
 function catalogo(): array
 {
     static $c = null;
     if ($c === null) {
-        $c = json_decode((string) file_get_contents(dirname(__DIR__) . '/dati/catalogo.json'), true);
+        $c = json_decode((string) file_get_contents(file_catalogo()), true);
         if (!is_array($c)) {
             throw new RuntimeException('dati/catalogo.json non è leggibile: ' . json_last_error_msg());
         }

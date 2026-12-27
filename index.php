@@ -21,6 +21,11 @@ $percorso = trim(rawurldecode(substr($indirizzo, strlen($base))), '/');
 
 Contesto::$base = $base . '/';
 
+if ($percorso === 'pannello' || strncmp($percorso, 'pannello/', 9) === 0) {
+    require __DIR__ . '/lib/pannello.php';
+    pannello(substr($percorso, 9));
+    exit;
+}
 if ($percorso === 'invia' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && invio_attivo()) {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');

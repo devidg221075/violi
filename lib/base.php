@@ -116,7 +116,8 @@ function mappa_del_sito(): string
     return $x . '</urlset>';
 }
 
-function pagina(string $percorso): array
+// $prova: un articolo non ancora salvato, per l'anteprima del pannello
+function pagina(string $percorso, ?array $prova = null): array
 {
     $pezzi = $percorso === '' ? [] : explode('/', $percorso);
     Contesto::$lingua = array_key_first(LINGUE);
@@ -132,7 +133,7 @@ function pagina(string $percorso): array
         $vista = PAGINE[$qui];
         $titolo = t('titolo_' . $vista);
         $descrizione = t('descrizione_' . $vista);
-    } elseif (count($pezzi) === 2 && $pezzi[0] === 'prodotto' && ($a = articolo($pezzi[1]))) {
+    } elseif (count($pezzi) === 2 && $pezzi[0] === 'prodotto' && ($a = $prova ?? articolo($pezzi[1]))) {
         $vista = 'articolo';
         $dati = ['a' => $a];
         $titolo = tr($a['nome']);

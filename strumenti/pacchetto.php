@@ -7,6 +7,7 @@ $zip = $argv[1] ?? '';
 if ($zip === '') {
     exit("Indica il nome dello zip da creare.\n");
 }
+if (is_file(dirname(__DIR__) . '/dati/pubblicato.json')) { exit("C'è dati/pubblicato.json, delle prove del pannello: toglilo prima.\n"); }
 $radice = dirname(__DIR__);
 Contesto::$base = '/';
 $usati = [];
@@ -25,7 +26,7 @@ foreach (glob("$radice/assets/caratteri/*") as $c) { $usati[] = 'caratteri/' . b
 foreach (glob("$radice/assets/icone/*") as $i) { $usati[] = 'icone/' . basename($i); }
 $file = array_map(fn($f) => 'assets/' . $f, array_unique($usati));
 if (in_array('--primo', $argv, true)) { $file[] = '.htaccess'; }
-array_push($file, 'index.php', 'favicon.ico', 'dati/.htaccess', 'dati/catalogo.json', 'dati/impostazioni.esempio.php', 'lib/.htaccess', 'assets/email/testata.jpg', 'assets/caratteri/.htaccess');
+array_push($file, 'index.php', 'favicon.ico', 'dati/.htaccess', 'dati/catalogo.json', 'dati/mancanti.json', 'assets/pannello.css', 'assets/pannello.js', 'assets/violi-logo-web-bianco.svg', 'dati/impostazioni.esempio.php', 'lib/.htaccess', 'assets/email/testata.jpg', 'assets/caratteri/.htaccess');
 foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$radice/lib", FilesystemIterator::SKIP_DOTS)) as $f) {
     if ($f->getExtension() === 'php') { $file[] = substr($f->getPathname(), strlen($radice) + 1); }
 }

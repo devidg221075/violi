@@ -66,8 +66,19 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 
 Globo in fondo alla home, senza librerie. Compare solo se c'è `dati/clienti.json` con i numeri veri per Paese (formato in `clienti()`, `lib/catalogo.php`); si gestirà dal pannello. Nell'anteprima i numeri sono inventati.
 
+## Pannello (`/pannello`, `lib/pannello.php`, `lib/pannello/`, `assets/pannello.*`)
+
+Fatto: ingresso, accessi, catalogo (elenco, in evidenza, sospesi, mancanti, modifica a pagina intera, nuovo articolo, versioni precedenti), allineamento con il file.
+
+- Si accende con `dati/impostazioni.php` sul server: destinatario, chiave e `db`. Le tabelle `violi_*` nascono da sole al primo accesso, con dentro `dati/catalogo.json`.
+- Primo accesso: solo l'indirizzo del destinatario, da «Prima volta o password dimenticata». Poi si invitano gli altri.
+- Il sito non legge mai il database: a ogni salvataggio il pannello scrive `dati/pubblicato.json`. La cartella `dati`, `assets/foto` e `assets/allegati` devono essere scrivibili.
+- Allinea: per ogni campo confronta file dell'ultima volta, pannello e file nuovo. Chiede solo se sono cambiati tutti e due. Un articolo tolto dal file resta nel pannello.
+- Prove: `strumenti/prove/pannello.py`, su una copia con database vuoto.
+
+Mancano: richieste e risposte con allegato, statistiche e suggerimenti, impostazioni (destinatario e copia), modifica delle categorie, ordine degli articoli nel catalogo.
+
 ## Bozze da valutare (`docs/bozze/`)
-- **Pannello, catalogo** (`catalogo.php`): pubblicati, sospesi, mancanti rispetto a mechanicalparts, modifica completa. Due disposizioni: scheda a pagina intera, oppure elenco a fianco.
 - **Pannello**, risposta a una richiesta: contatti del cliente in alto, articoli chiesti, risposte pronte, messaggio e preventivo in allegato (file preparato con il programma del cliente, salvato con la richiesta), con l’email dal vivo di lato. Niente prezzi.
 
 ## Privacy e cookie: cosa c'è su violimacchine.it (letto il 27 dicembre 2026)

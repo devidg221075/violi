@@ -6,7 +6,7 @@ function impostazioni(): array
 {
     static $i = null;
     $file = dirname(__DIR__) . '/dati/impostazioni.php';
-    return $i ??= (is_file($file) ? (array) require $file : []) + ['destinatario' => '', 'copia' => '', 'mittente' => '', 'chiave' => ''];
+    return $i ??= (is_file($file) ? (array) require $file : []) + ['destinatario' => '', 'copia' => '', 'mittente' => '', 'chiave' => '', 'db' => []];
 }
 
 function invio_attivo(): bool
