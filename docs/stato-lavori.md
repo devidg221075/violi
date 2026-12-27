@@ -58,6 +58,7 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 
 ## Bozze da valutare (`docs/bozze/`)
 
+- **Home, «Non sai come si chiama il pezzo?»** (`aiuto.php`): domande guidate, riconoscimento dalle foto, oppure macchina più invio di una foto. La terza richiede l’invio di allegati, da aggiungere a `lib/invio.php` con privacy e controllo «Sono una persona».
 - **Pannello**, risposta a una richiesta: contatti del cliente in alto, articoli chiesti, risposte pronte, messaggio e preventivo in allegato (file preparato con il programma del cliente, salvato con la richiesta), con l’email dal vivo di lato. Niente prezzi.
 
 ## Privacy e cookie: cosa c'è su violimacchine.it (letto il 27 dicembre 2026)
