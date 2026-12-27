@@ -4,7 +4,7 @@
 
 const DURATA_ACCESSO = 43200;        // 12 ore
 const DURATA_DISPOSITIVO = 7776000;  // 90 giorni senza codice via email
-const STATI = ['nuova' => 'Da rispondere', 'risposta' => 'Risposta mandata', 'confermata' => 'Confermata', 'chiusa' => 'Chiusa'];
+const STATI = ['nuova' => 'Da rispondere', 'risposta' => 'Risposta mandata', 'confermata' => 'Confermata', 'chiusa' => 'Chiusa', 'spam' => 'Spam'];
 const TIPI_RICHIESTA = ['preventivo' => 'Preventivo', 'messaggio' => 'Messaggio', 'foto' => 'Foto del pezzo'];
 const ESITI = ['Da chiedere al cliente', 'Ha cambiato nome', 'Non si usa più', 'Da aggiungere allo store'];
 const MODELLI = ['misure' => ['A misure', 'Si sceglie da un elenco'], 'su-misura' => ['Su misura', 'Il cliente scrive o seleziona la misura'], 'modelli' => ['A modelli', 'Articoli gemelli, separati'], 'unico' => ['Pezzo unico', 'Nessuna scelta']];
@@ -81,7 +81,7 @@ function voci(string $tipo): array
 function pubblica(): void
 {
     $file = dirname(__DIR__) . '/dati/pubblicato.json';
-    $c = ['formato' => 2, 'categorie' => array_values(array_column(voci('categoria'), 'dati')), 'articoli' => array_values(array_column(voci('articolo'), 'dati')), 'in_evidenza' => valore('in_evidenza', []), 'ordine' => valore('ordine', []), 'conservazione' => mesi_conservazione()];
+    $c = ['formato' => 2, 'categorie' => array_values(array_column(voci('categoria'), 'dati')), 'articoli' => array_values(array_column(voci('articolo'), 'dati')), 'in_evidenza' => valore('in_evidenza', []), 'ordine' => valore('ordine', []), 'tempi' => tempi(valore('tempi', []))];
     if (@file_put_contents("$file.nuovo", j($c), LOCK_EX) === false || !@rename("$file.nuovo", $file)) { throw new Avviso('Il server non lascia scrivere nella cartella «dati»: il sito non si è aggiornato. Vanno cambiati i permessi della cartella.'); }
 }
 
@@ -606,7 +606,9 @@ function comando(string $dove, array $io): void
         case 'richiesta':
             $r = richiesta($t('numero'));
             if ($t('azione') === 'cancella') { cancella_richiesta($r['numero']); vai('richieste?cancellata'); }
-            sql('UPDATE violi_richieste SET stato=?, nota=? WHERE numero=?', [isset(STATI[$t('stato')]) ? $t('stato') : $r['stato'], pulito($d['nota'] ?? '', 3000, true), $r['numero']]);
+            $s = isset(STATI[$t('stato')]) ? $t('stato') : $r['stato'];
+            if ($s !== 'spam') { unset($r['dati']['spam']); } else { $r['dati']['spam'] ??= time(); }   // i giorni dello spam partono da qui
+            sql('UPDATE violi_richieste SET stato=?, nota=?, dati=? WHERE numero=?', [$s, pulito($d['nota'] ?? '', 3000, true), j($r['dati']), $r['numero']]);
             vai("richiesta/{$r['numero']}?salvata");
         case 'evidenza':
             $a = $articolo($t('codice'));
@@ -621,8 +623,9 @@ function comando(string $dove, array $io): void
             $ok = spedisci($n['destinatario'], 'Prova dal pannello Violi', email_html('Funziona', email_testo('Se leggi questa email, le richieste del sito arrivano qui.'), 'Email di prova'), '', $n['copia']);
             vai('impostazioni?' . ($ok ? 'spedita' : 'non-spedita'));
         case 'privacy':
-            if (!isset(DURATE[$m = (int) $t('mesi')])) { throw new Avviso('Scegli una durata dall’elenco.'); }
-            scrivi_valore('conservazione', $m);
+            $n = array_map('intval', array_filter((array) ($d['tempi'] ?? []), 'is_scalar'));
+            foreach (TEMPI as $k => $x) { if (!in_array($n[$k] ?? 0, $x[2], true)) { throw new Avviso('Scegli una durata dall’elenco per «' . $x[0] . '».'); } }
+            scrivi_valore('tempi', array_intersect_key($n, TEMPI));
             togli_scadute();
             pubblica();
             vai('privacy?salvato');
@@ -670,7 +673,7 @@ function pagina_pannello(string $dove, array $io): never
     if (preg_match('#^scarica/(\d+)$#', $dove, $m) && ($x = sql('SELECT allegato, file FROM violi_risposte WHERE id=? AND file<>""', [$m[1]])->fetch())) { consegna($x['file'], $x['allegato'], ''); }
     if ($dove === 'statistiche') { mostra('statistiche', statistiche((int) ($_GET['giorni'] ?? 30)), 'Statistiche', $io); }
     if ($dove === 'impostazioni') { mostra('impostazioni', ['i' => impostazioni()], 'Impostazioni', $io); }
-    if ($dove === 'privacy') { mostra('privacy', ['prima' => (int) sql('SELECT MIN(quando) FROM violi_richieste')->fetchColumn()], 'Privacy', $io); }
+    if ($dove === 'privacy') { mostra('privacy', ['ci_sono' => conservati(), 'tempi' => tempi(valore('tempi', []))], 'Privacy e dati', $io); }
     if ($dove === 'clienti') { $f = dirname(__DIR__) . '/dati/clienti.json'; mostra('clienti', ['clienti' => is_file($f) ? json_decode((string) file_get_contents($f), true) : [], 'paesi' => array_keys(require __DIR__ . '/paesi.php')], 'Clienti nel mondo', $io); }
     if ($dove === 'categorie') { mostra('categorie', [], 'Categorie', $io); }
     if ($dove === 'catalogo' || $dove === 'evidenza' || $dove === 'sospesi') {

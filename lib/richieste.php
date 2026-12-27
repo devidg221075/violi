@@ -24,7 +24,7 @@ function richiesta(string $numero): array
 
 function richieste(string $stato = '', int $max = 300): array
 {
-    return array_map(fn($r) => ['dati' => json_decode($r['dati'], true)] + $r, sql('SELECT * FROM violi_richieste' . ($stato !== '' ? ' WHERE stato=?' : '') . ' ORDER BY quando DESC, numero LIMIT ' . $max, $stato !== '' ? [$stato] : [])->fetchAll());
+    return array_map(fn($r) => ['dati' => json_decode($r['dati'], true)] + $r, sql('SELECT * FROM violi_richieste' . ($stato !== '' ? ' WHERE stato=?' : ' WHERE stato<>"spam"') . ' ORDER BY quando DESC, numero LIMIT ' . $max, $stato !== '' ? [$stato] : [])->fetchAll());
 }
 
 function quante_richieste(): array { return array_map('intval', sql('SELECT stato, COUNT(*) FROM violi_richieste GROUP BY stato')->fetchAll(PDO::FETCH_KEY_PAIR)) + array_fill_keys(array_keys(STATI), 0); }
@@ -91,14 +91,27 @@ function rispondi_cliente(array $d, array $io): void
     sql('UPDATE violi_richieste SET stato="risposta" WHERE numero=? AND stato="nuova"', [$r['numero']]);
 }
 
-const DURATE = [12 => '1 anno', 24 => '2 anni', 36 => '3 anni', 60 => '5 anni'];
+// Il momento prima del quale un dato è scaduto
+function scade(string $cosa): int { return strtotime('-' . tempi(valore('tempi', []))[$cosa] . (TEMPI[$cosa][3] === 'mesi' ? ' months' : ' days')); }
 
-function mesi_conservazione(): int { return (int) valore('conservazione', 24); }
-
-// Le richieste oltre la durata scritta nell'informativa si cancellano con foto, risposte e allegati
+// Cancella ciò che ha superato la durata scritta nell'informativa. Parte alla prima visita del giorno, quando arriva una richiesta e quando si apre la bacheca
 function togli_scadute(): void
 {
-    foreach (sql('SELECT numero FROM violi_richieste WHERE quando<?', [strtotime('-' . mesi_conservazione() . ' months')])->fetchAll(PDO::FETCH_COLUMN) as $n) { cancella_richiesta($n); }
+    $via = sql('SELECT numero FROM violi_richieste WHERE quando<?', [scade('richieste')])->fetchAll(PDO::FETCH_COLUMN);
+    foreach (sql('SELECT numero, dati, quando FROM violi_richieste WHERE stato="spam"') as $r) { if ((json_decode($r['dati'], true)['spam'] ?? $r['quando']) < scade('spam')) { $via[] = $r['numero']; } }
+    foreach (array_unique($via) as $n) { cancella_richiesta($n); }
+    sql('DELETE FROM violi_conteggi WHERE tipo="passo" AND giorno<?', [date('Y-m-d', scade('percorsi'))]);
+    sql('DELETE FROM violi_conteggi WHERE giorno<?', [date('Y-m-d', scade('totali'))]);
+    sql('DELETE FROM violi_storia WHERE quando<?', [scade('cronologia')]);
+}
+
+// Che cosa c'è adesso per ogni tipo di dato: [quanti, dal giorno]
+function conservati(): array
+{
+    $c = fn(string $q, bool $giorno = false) => [(int) ($r = sql($q)->fetch(PDO::FETCH_NUM))[0], $r[1] ? date('d/m/Y', $giorno ? strtotime($r[1]) : (int) $r[1]) : ''];
+    return ['richieste' => $c('SELECT COUNT(*), MIN(quando) FROM violi_richieste WHERE stato<>"spam"'), 'spam' => $c('SELECT COUNT(*), MIN(quando) FROM violi_richieste WHERE stato="spam"'),
+        'percorsi' => $c('SELECT COALESCE(SUM(quanti), 0), MIN(giorno) FROM violi_conteggi WHERE tipo="passo"', true), 'totali' => $c('SELECT COUNT(DISTINCT giorno), MIN(giorno) FROM violi_conteggi WHERE tipo<>"passo"', true),
+        'cronologia' => $c('SELECT COUNT(*), MIN(quando) FROM violi_storia')];
 }
 
 function cancella_richiesta(string $numero): void

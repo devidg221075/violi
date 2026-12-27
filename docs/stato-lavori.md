@@ -98,7 +98,9 @@ Fatto: ingresso, accessi, catalogo (elenco, in evidenza, sospesi, mancanti, modi
 - Fonti lette il 27 dicembre 2026: linee guida del Garante del 10 giugno 2021 (doc. web 9677876), ancora quelle pubblicate dal Garante, e linee guida EDPB 2/2023. La riforma europea (Digital Omnibus) non è legge: ricontrollare quando lo diventa.
 - Pagine `privacy-policy` e `cookie-policy` (`lib/viste/privacy.php`, `cookie.php`). Se cambia ciò che il sito raccoglie o salva nel browser, vanno aggiornate insieme al codice, data compresa.
 - Banner `lib/viste/biscotti.php`, logica in `sito.js`: serve solo per la mappa di Google. Se arrivano altri servizi si aggiunge la voce e si aumenta `VERSIONE`, così la domanda si rifà. Scelta valida 6 mesi, salvata solo nel browser.
-- Le richieste si cancellano da sole dopo 24 mesi, con foto e allegati; la durata si cambia in Impostazioni > Privacy e l'informativa la riporta. Il controllo parte quando arriva una richiesta o si apre la bacheca. Le email vanno cancellate a mano dalla casella.
+- **Durate** (Impostazioni > Privacy e dati, tabella `TEMPI` in `lib/catalogo.php`): richieste 24 mesi, spam 30 giorni, percorsi 90 giorni, totali 25 mesi, cronologia degli articoli 24 mesi. Salvando si aggiorna anche l'informativa. La pulizia (`togli_scadute()`) parte alla prima visita del giorno, a ogni richiesta e aprendo la bacheca. Le email vanno cancellate a mano dalla casella. La legge non fissa un numero: i 24 mesi li deve confermare il cliente.
+- Le richieste si possono segnare come **spam**: escono dall'elenco e dalle statistiche.
+- **Percorsi**: solo totali al giorno «da una pagina a un'altra», mai per persona, così non serve il consenso.
 - Statistiche: l'impronta giornaliera usa l'indirizzo di rete senza l'ultima parte.
 - Da confermare con Violi e il suo consulente: testi, durata, eventuale responsabile della protezione dei dati, nomine dei fornitori (chi cura il sito, hosting, posta, BitNinja).
 

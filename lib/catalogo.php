@@ -11,6 +11,22 @@ function file_catalogo(): string
     return is_file($pronto) ? $pronto : dirname(__DIR__) . '/dati/catalogo.json';
 }
 
+// Per quanto si conserva ogni tipo di dato: nome, durata proposta, scelte, unità. La stessa tabella guida pulizia, pannello e informativa
+const TEMPI = [
+    'richieste' => ['Richieste dei clienti', 24, [12, 24, 36, 60], 'mesi'],
+    'spam' => ['Richieste segnate come spam', 30, [7, 30, 60, 90], 'giorni'],
+    'percorsi' => ['Percorsi delle visite', 90, [30, 90, 180], 'giorni'],
+    'totali' => ['Totali anonimi delle visite', 25, [13, 25, 37], 'mesi'],
+    'cronologia' => ['Cronologia delle modifiche', 24, [6, 12, 24, 36], 'mesi'],
+];
+
+// Durate scelte dal pannello, oppure quelle proposte
+function tempi(?array $scelti = null): array
+{
+    $scelti ??= catalogo()['tempi'] ?? [];
+    return array_combine(array_keys(TEMPI), array_map(fn($k) => in_array($scelti[$k] ?? null, TEMPI[$k][2], true) ? $scelti[$k] : TEMPI[$k][1], array_keys(TEMPI)));
+}
+
 function catalogo(): array
 {
     static $c = null;

@@ -1,5 +1,5 @@
 <?php /* Informativa (artt. 13 GDPR e 122 Codice privacy). Deve dire quello che il sito fa davvero: se cambia il codice, si aggiorna qui e si cambia la data */
-$mesi = (int) (catalogo()['conservazione'] ?? 24); ?>
+$tempi = tempi(); ?>
 <div class="largo blocco testo-legale">
   <?= vista('briciole', ['passi' => [], 'ora' => 'Privacy policy']) ?>
   <h1>Privacy policy</h1>
@@ -19,7 +19,7 @@ $mesi = (int) (catalogo()['conservazione'] ?? 24); ?>
   <dl>
     <dt>Perché</dt><dd>Rispondere alla tua richiesta e preparare il preventivo.</dd>
     <dt>Base giuridica</dt><dd>Passi chiesti da te prima di un contratto (art. 6.1.b GDPR). Se scrivi per conto di un’azienda, il nostro legittimo interesse a rispondere all’azienda per cui lavori (art. 6.1.f).</dd>
-    <dt>Per quanto</dt><dd><?= $mesi ?> mesi dalla richiesta. Il sito li cancella da solo; le email che contengono la richiesta seguono lo stesso termine. Se nasce un ordine, i documenti contabili si tengono 10 anni come chiede la legge (art. 6.1.c).</dd>
+    <dt>Per quanto</dt><dd><?= $tempi['richieste'] ?> mesi dalla richiesta. Il sito li cancella da solo; le email che contengono la richiesta seguono lo stesso termine. Ciò che riconosciamo come spam si cancella dopo <?= $tempi['spam'] ?> giorni. Se nasce un ordine, i documenti contabili si tengono 10 anni come chiede la legge (art. 6.1.c).</dd>
     <dt>È obbligatorio?</dt><dd>I campi segnati con l’asterisco sì: senza non possiamo risponderti. Gli altri li scegli tu.</dd>
   </dl>
   <h3>Sicurezza del sito e dei moduli</h3>
@@ -29,10 +29,10 @@ $mesi = (int) (catalogo()['conservazione'] ?? 24); ?>
     <dt>Per quanto</dt><dd>Il conteggio delle richieste inviate usa un’impronta cifrata dell’indirizzo, che il sito elimina dopo poche ore. I registri tecnici del server restano per il tempo previsto dal fornitore che lo ospita, salvo indagini su abusi.</dd>
   </dl>
   <h3>Statistiche di visita</h3>
-  <p>Contiamo quante persone aprono le pagine, da quale sito arrivano, con quale tipo di dispositivo e che cosa cercano nel catalogo. Lo facciamo noi, senza cookie e senza servizi esterni, e teniamo solo i totali del giorno. Per non contare due volte la stessa persona usiamo un’impronta cifrata, ricavata dal browser e dall’indirizzo di rete accorciato: più persone possono avere la stessa, cambia ogni giorno e non permette di seguirti da un giorno all’altro.</p>
+  <p>Contiamo quante persone aprono le pagine, da quale sito arrivano, con quale tipo di dispositivo, che cosa cercano nel catalogo e da quale pagina passano a quale altra. Lo facciamo noi, senza cookie e senza servizi esterni, e teniamo solo i totali del giorno. Per non contare due volte la stessa persona usiamo un’impronta cifrata, ricavata dal browser e dall’indirizzo di rete accorciato: più persone possono avere la stessa, cambia ogni giorno e non permette di seguirti da un giorno all’altro.</p>
   <dl>
     <dt>Base giuridica</dt><dd>Legittimo interesse a capire quali ricambi servono e a migliorare il sito (art. 6.1.f).</dd>
-    <dt>Per quanto</dt><dd>L’impronta si cancella con la prima visita del giorno dopo. I totali, che non riguardano una persona precisa, restano.</dd>
+    <dt>Per quanto</dt><dd>L’impronta si cancella con la prima visita del giorno dopo. I totali non riguardano una persona precisa: quelli dei passaggi tra le pagine si cancellano dopo <?= $tempi['percorsi'] ?> giorni, gli altri dopo <?= $tempi['totali'] ?> mesi.</dd>
   </dl>
   <h3>Mappa di Google</h3>
   <p>Nella pagina Contatti la mappa si carica solo se la apri o se la accetti. In quel momento Google riceve il tuo indirizzo di rete e i dati del browser e può usare i suoi cookie, secondo la <a href="https://policies.google.com/privacy?hl=it">sua informativa</a>.</p>
