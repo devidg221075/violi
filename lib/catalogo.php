@@ -175,3 +175,13 @@ function allegati(array $a): array
     }
     return $r;
 }
+
+// Clienti per Paese, per il globo in home: dati/clienti.json, [{"paese": {"it": "Italia"}, "lat": 42.8, "lon": 12.5, "clienti": 10}]. Senza numeri veri il file non c'è e il globo non compare
+function clienti(): array
+{
+    $file = dirname(__DIR__) . '/dati/clienti.json';
+    $c = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+    $c = array_filter(is_array($c) ? $c : [], fn($x) => ($x['clienti'] ?? 0) > 0);
+    usort($c, fn($a, $b) => $b['clienti'] <=> $a['clienti']);
+    return $c;
+}

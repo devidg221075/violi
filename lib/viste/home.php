@@ -39,3 +39,4 @@
     </form>
   </div>
 </section>
+<?php if ($clienti = clienti()) { echo vista('mondo', ['clienti' => $clienti]); } ?>

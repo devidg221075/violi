@@ -62,9 +62,11 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 - Resta ferma se chi guarda ha chiesto meno movimento, mentre scrive nella ricerca o se la fascia non è in vista. Senza 3D resta la foto e i pulsanti spariscono.
 - Da provare: Firefox su un computer vero, fluidità su telefoni economici.
 
-## Bozze da valutare (`docs/bozze/`)
+## «Violi Macchine nel mondo» (`assets/mondo.js`)
 
-- **Mappa «Violi Macchine nel mondo»** (`mappa.html`): globo che gira oppure mappa piana, senza librerie. Paesi e numeri sono inventati. Terre emerse: Natural Earth, pubblico dominio.
+Globo in fondo alla home, senza librerie. Compare solo se c'è `dati/clienti.json` con i numeri veri per Paese (formato in `clienti()`, `lib/catalogo.php`); si gestirà dal pannello. Nell'anteprima i numeri sono inventati.
+
+## Bozze da valutare (`docs/bozze/`)
 - **Pannello**, risposta a una richiesta: contatti del cliente in alto, articoli chiesti, risposte pronte, messaggio e preventivo in allegato (file preparato con il programma del cliente, salvato con la richiesta), con l’email dal vivo di lato. Niente prezzi.
 
 ## Privacy e cookie: cosa c'è su violimacchine.it (letto il 27 dicembre 2026)
@@ -78,7 +80,7 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 Prima si finisce il sito pubblico; il pannello si comincia dopo, insieme all'utente e avvisandolo.
 
 Sito pubblico:
-1. Mappa dei clienti: scegliere la grafica e la posizione; servono i numeri veri per Paese.
+1. Globo dei clienti: fatto, mancano i numeri veri per Paese.
 2. Documenti da inserire nelle schede, quando arrivano.
 3. Zip, prova sul server (invio vero, PHP 8.5) e su telefoni veri.
 

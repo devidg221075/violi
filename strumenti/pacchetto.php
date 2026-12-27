@@ -32,6 +32,7 @@ foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$radice/l
 @unlink($zip);
 $z = new ZipArchive();
 if ($z->open($zip, ZipArchive::CREATE) !== true) { exit("Non riesco a creare $zip\n"); }
+if (is_file("$radice/dati/clienti.json")) { $file[] = 'dati/clienti.json'; }
 sort($file);
 foreach (array_unique($file) as $f) {
     if (!is_file("$radice/$f")) { exit("Manca il file $f\n"); }
