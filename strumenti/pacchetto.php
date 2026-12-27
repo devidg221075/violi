@@ -1,5 +1,5 @@
 <?php
-/* Prepara lo zip da caricare sul sito, con i soli file che servono: php strumenti/pacchetto.php FILE.zip [--primo]
+/* Prepara lo zip da caricare sul sito, con i soli file che servono: php strumenti/pacchetto.php FILE.zip [--primo] [--link=CODICE]
  * L'hosting scrive nel .htaccess principale la versione di PHP scelta: per questo lo zip normale non lo contiene.
  * Con --primo c'è anche lui: solo per la prima installazione, poi si reimposta PHP dal pannello dell'hosting. */
 require dirname(__DIR__) . '/lib/base.php';
@@ -40,7 +40,7 @@ foreach (array_unique($file) as $f) {
     $z->addFile("$radice/$f", $f);
 }
 // Il link segreto dell'installazione guidata: nello zip c'è solo la sua impronta. A pannello installato non serve più
-$k = bin2hex(random_bytes(16));
+$k = preg_match('/--link=([0-9a-f]{32})/', implode(' ', $argv), $m) ? $m[1] : bin2hex(random_bytes(16));   // --link=… tiene buono il link già dato
 $z->addFromString('dati/installa.php', "<?php return '" . hash('sha256', $k) . "';\n");
 $z->close();
 echo 'Installazione: https://', SITO_DI_PROVA, "/pannello?k=$k\n";

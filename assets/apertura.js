@@ -122,7 +122,7 @@ void main(){vec3 q=o.xyz/o.w*.5+.5;float l=0.;for(int i=-2;i<=2;i++)for(int j=-2
     ora = k; sfondi.forEach((x, i) => x.classList.toggle('vivo', i === k)); viste.forEach((b, i) => b.setAttribute('aria-pressed', i === k)); pronte[k]?.disegna(); anima(); turno();
   }
   // Chi sta scrivendo nella ricerca non viene disturbato
-  function turno() { clearTimeout(timer); if (gira) timer = setTimeout(() => { if (!visibile || document.hidden || fascia.querySelector('.cerca').contains(document.activeElement)) return turno(); let k = ora; do k = (k + 1) % viste.length; while (viste[k].hidden); mostra(k); }, ora ? 11000 : 6000); }
+  function turno() { clearTimeout(timer); if (gira) timer = setTimeout(() => { if (!visibile || document.hidden || fascia.querySelector('.cerca')?.contains(document.activeElement)) return turno(); let k = ora; do k = (k + 1) % viste.length; while (viste[k].hidden); mostra(k); }, ora ? 11000 : 6000); }
   const scritta = () => pausa.textContent = gira ? 'Ferma' : 'Anima';
   viste.forEach((b, i) => b.onclick = () => mostra(i));
   pausa.onclick = () => { gira = !gira; scritta(); anima(); turno(); };

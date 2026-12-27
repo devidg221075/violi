@@ -29,7 +29,7 @@
 - **Gli articoli non si uniscono e non si rinominano**: anche quelli uguali in misure diverse restano separati, con il nome dato dal cliente. Un articolo in due categorie ha una pagina sola, raggiunta da entrambe; i nomi delle categorie restano.
 - Da mechanicalparts.it non si importa nulla (codici, prezzi, opzioni, prodotti) senza il suo benestare: il confronto è in `docs/confronto-mechanicalparts.md`.
 - Barra in alto, menù e piè di pagina come violimacchine.it. L'anno del copyright si aggiorna da solo.
-- **Pagine istituzionali (Azienda, Contatti, eventuali News) identiche all'originale**: non si rielaborano.
+- **Pagine istituzionali (Azienda, Contatti, eventuali News) identiche all'originale**: non si rielaborano. Unica eccezione, chiesta dall'utente: la testata di Azienda alterna foto della sede, macchina 3D e marchio 3D come in home, alla stessa altezza.
 - Cambi di struttura o grafica di home, prodotti e preventivo: prima 2 o 3 varianti da valutare, un passo alla volta, partendo dalla home.
 - **«Violi Macchine nel mondo»**: globo in fondo alla home, con stelle proporzionate ai clienti per Paese. Sul sito definitivo solo con numeri veri; quelli inventati si vedono nell'anteprima e, per scelta dell'utente, sul sito di prova con la scritta «Numeri di prova».
 - **Invio**: destinatario e copia si sceglieranno dal pannello; durante le prove le richieste arrivano solo all'utente. **Il controllo che ci sia una persona è obbligatorio** su ogni modulo, senza servizi esterni.
