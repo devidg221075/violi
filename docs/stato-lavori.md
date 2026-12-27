@@ -35,11 +35,23 @@ Per tutti: categorie, unità, condizioni di fornitura.
 
 ## Pagina del preventivo: scelta fatta
 
-Due colonne: articoli con quantità e nota a sinistra, dati a destra. Manca l’invio.
+Due colonne: articoli con quantità e nota a sinistra, dati a destra. 
+
+## Invio di preventivo e contatti
+
+`lib/invio.php`, acceso solo se sul server c'è `dati/impostazioni.php` (modello: `dati/impostazioni.esempio.php`). Manda la richiesta al destinatario e, per i preventivi, un riepilogo al cliente. Le richieste non si salvano sul server: lo farà il pannello. Usa `mail()` di PHP: da provare sull'hosting.
+
+Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un piccolo calcolo su un codice firmato e usabile una volta; poi campo nascosto, 5 richieste in 10 minuti per indirizzo, 60 all'ora in tutto, al massimo 2 collegamenti nel testo. Un robot che usa un vero browser potrebbe passare: se succede, si aggiunge una domanda con le foto.
+
+## Privacy e cookie: cosa c'è su violimacchine.it (letto il 27 dicembre 2026)
+
+- Banner iubenda (sito 3590393, informativa 86091182): accetta, rifiuta, personalizza, elenco delle finalità, chiusura = rifiuto, consenso valido 180 giorni, pulsante per cambiare idea in basso a destra. Blocca Google Tag Manager; il modulo usa Google reCAPTCHA.
+- L'informativa elenca «Strumenti di Tracciamento; Dati di utilizzo» e il modulo di contatto, ma tra i dati raccolti non nomina nome, azienda, email, telefono e macchina. Per lo store vanno aggiunti, dal conto iubenda del cliente e con il suo consulente.
+- Lo store oggi non usa statistiche, cookie di terzi o caratteri da Google; salva nel browser solo la lista del preventivo. La mappa di Google si carica solo a richiesta. Le statistiche del pannello decideranno se serve il consenso.
 
 ## Dopo, un passo alla volta
 
-2. Percorso del preventivo e invio di preventivo e modulo contatti (oggi non attivi). Proposta: al posto dei tre passi in home, «Non sai come si chiama il pezzo?», che guida da lavorazione e macchina ai ricambi, o alla richiesta con modello e foto.
+2. Home: al posto dei tre passi, «Non sai come si chiama il pezzo?», che guida da lavorazione e macchina ai ricambi, o alla richiesta con modello e foto.
 3. News ed eventi: decidere se rimandare al sito ufficiale o riportarle.
 4. Cosa prendere da mechanicalparts: `docs/confronto-mechanicalparts.md`.
 5. Pannello con MySQL e «Allinea».

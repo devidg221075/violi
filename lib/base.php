@@ -6,6 +6,7 @@ const SITO_DI_PROVA = 'nuovoviolistore.keyidea.it';
 const SITO_UFFICIALE = 'https://violimacchine.it/it';
 
 require __DIR__ . '/catalogo.php';
+require __DIR__ . '/invio.php';
 
 final class Contesto
 {

@@ -32,4 +32,6 @@
 - **Pagine istituzionali (Azienda, Contatti, eventuali News) identiche all'originale**: non si rielaborano.
 - Cambi di struttura o grafica di home, prodotti e preventivo: prima 2 o 3 varianti da valutare, un passo alla volta, partendo dalla home.
 - Più avanti: mappa «Violi Macchine nel mondo» in 3D, con stelle proporzionate ai clienti per Paese.
+- **Invio**: destinatario e copia si sceglieranno dal pannello; durante le prove le richieste arrivano solo all'utente. **Il controllo che ci sia una persona è obbligatorio** su ogni modulo, senza servizi esterni.
+- **Privacy e cookie, alla fine dei lavori**: banner e informative in linea con il GDPR e con le regole europee in vigore al momento, partendo da quelli di violimacchine.it (iubenda), che il cliente ha già accettato, e aggiungendo i dati che lo store raccoglie.
 - Stato dei lavori e prossimi passi: `docs/stato-lavori.md`.

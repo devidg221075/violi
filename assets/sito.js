@@ -79,7 +79,6 @@ if (catalogo) {
 }
 
 uno('[data-mappa]')?.addEventListener('click', e => { const i = crea('iframe'); i.src = e.target.dataset.mappa; i.title = 'Mappa: Violi Macchine a Monte San Savino'; e.target.parentElement.replaceChildren(i); });
-uno('[data-modulo]')?.addEventListener('submit', e => e.preventDefault());
 
 for (const b of tutti('.miniature button')) b.addEventListener('click', () => {
   tutti('.miniature button').forEach(x => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true');
@@ -141,7 +140,52 @@ if (prev) {
     }));
   };
   mostra();
-  uno('.richiesta', prev).addEventListener('submit', e => e.preventDefault());
+}
+
+// SHA-256, per il controllo antispam: funziona anche senza https, dove il browser non lo offre
+const K = [], H0 = [];
+for (let n = 2; K.length < 64; n++) { let primo = true; for (let i = 2; i * i <= n; i++) if (n % i === 0) primo = false; if (primo) { if (H0.length < 8) H0.push((Math.sqrt(n) % 1) * 2 ** 32 | 0); K.push((Math.cbrt(n) % 1) * 2 ** 32 | 0); } }
+const primi32 = testo => {
+  const b = [...testo].map(c => c.charCodeAt(0)), lungo = b.length; b.push(128); while (b.length % 64 !== 56) b.push(0);
+  b.push(0, 0, 0, 0, 0, 0, lungo * 8 >> 8 & 255, lungo * 8 & 255);
+  const h = H0.slice(), w = new Int32Array(64), g = (x, n) => x >>> n | x << 32 - n;
+  for (let o = 0; o < b.length; o += 64) {
+    for (let i = 0; i < 64; i++) w[i] = i < 16 ? b[o + i * 4] << 24 | b[o + i * 4 + 1] << 16 | b[o + i * 4 + 2] << 8 | b[o + i * 4 + 3] : w[i - 16] + (g(w[i - 15], 7) ^ g(w[i - 15], 18) ^ w[i - 15] >>> 3) + w[i - 7] + (g(w[i - 2], 17) ^ g(w[i - 2], 19) ^ w[i - 2] >>> 10) | 0;
+    let [a, x, c, d, e, f, k, l] = h;
+    for (let i = 0; i < 64; i++) { const t1 = l + (g(e, 6) ^ g(e, 11) ^ g(e, 25)) + (e & f ^ ~e & k) + K[i] + w[i] | 0, t2 = (g(a, 2) ^ g(a, 13) ^ g(a, 22)) + (a & x ^ a & c ^ x & c) | 0; l = k; k = f; f = e; e = d + t1 | 0; d = c; c = x; x = a; a = t1 + t2 | 0; }
+    [a, x, c, d, e, f, k, l].forEach((v, i) => h[i] = h[i] + v | 0);
+  }
+  return h[0] >>> 0;
+};
+const attesa = ms => new Promise(ok => setTimeout(ok, ms));
+const risolvi = async (prova, zeri) => { for (let n = 0; ; n++) { if (primi32(prova + '.' + n) >>> 32 - zeri === 0) return n; if (n % 1500 === 1499) await attesa(0); } };
+
+// Invio di preventivo e contatti: se qualcosa va storto non si perde ciò che è stato scritto
+for (const m of tutti('[data-invia]')) {
+  const tasto = uno('button:not([type])', m), esito = uno('.esito', m), c = m.elements, scritta = tasto.textContent, attivo = 'attivo' in m.dataset;
+  tasto.disabled = !attivo;
+  // Il codice si chiede quando si comincia a compilare; il calcolo parte confermando «Sono una persona»
+  const umano = uno('[data-umano]', m), stato = uno('.umano span', m); let codice, soluzione;
+  const chiedi = () => codice ??= fetch(radice + 'invia', { cache: 'no-store' }).then(r => r.json()).then(r => ({ ...r, ora: Date.now() }));
+  const azzera = () => { codice = soluzione = undefined; umano.checked = false; stato.textContent = ''; };
+  const verifica = () => soluzione ??= chiedi().then(async c => { const risposta = await risolvi(c.prova, c.zeri); await attesa(c.ora + 4000 - Date.now()); return { prova: c.prova, risposta: String(risposta) }; });
+  if (attivo) {
+    m.addEventListener('focusin', () => chiedi().catch(() => { codice = undefined; }), { once: true });
+    umano.addEventListener('change', () => { if (!umano.checked) { stato.textContent = ''; return; } stato.textContent = '(controllo in corso…)'; verifica().then(() => { if (umano.checked) stato.textContent = '(verificato)'; }, () => { azzera(); stato.textContent = '(collegamento non riuscito, riprova)'; }); });
+  }
+  if (c.email2) { const uguali = () => c.email2.setCustomValidity(c.email2.value && c.email2.value.trim() !== c.email.value.trim() ? 'Le due email non sono uguali.' : ''); c.email.addEventListener('input', uguali); c.email2.addEventListener('input', uguali); }
+  m.addEventListener('submit', async e => {
+    e.preventDefault(); if (!attivo || tasto.disabled) return;
+    const dati = Object.fromEntries(new FormData(m)); dati.privacy = c.privacy.checked; dati.tipo = m.dataset.invia; if (prev) dati.righe = leggi();
+    tasto.disabled = true; tasto.textContent = 'Invio in corso…'; esito.hidden = true;
+    let r; try { Object.assign(dati, await verifica()); r = await (await fetch(radice + 'invia', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) })).json(); if (!r.ok && !r.campi) azzera(); } catch { azzera(); r = { ok: false, testo: 'Collegamento non riuscito. La tua richiesta è ancora qui: riprova tra poco.' }; }
+    tasto.disabled = false; tasto.textContent = scritta;
+    if (!r.ok) { esito.className = esito.className.replace(' bene', ''); esito.textContent = r.testo; esito.hidden = false; return; }
+    m.reset(); azzera();
+    if (!prev) { esito.classList.add('bene'); esito.textContent = 'Messaggio inviato, numero ' + r.testo + '. Ti ricontattiamo prima possibile.'; esito.hidden = false; return; }
+    salva([]); uno('.due', prev).hidden = true;
+    const fatto = uno('.inviata', prev); uno('[data-numero]', prev).textContent = r.testo; fatto.hidden = false; fatto.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: 'instant' });
+  });
 }
 conta();
 addEventListener('storage', conta);
