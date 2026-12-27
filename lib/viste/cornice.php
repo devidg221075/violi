@@ -21,7 +21,9 @@ $attiva = in_array($vista, ['articolo', 'categoria'], true) ? 'negozio' : $qui;
 <?php if ($descrizione) { ?><meta property="og:description" content="<?= e($descrizione) ?>">
 <?php } if (Contesto::$base !== '') { ?><meta property="og:url" content="<?= e(assoluto($qui)) ?>"><meta property="og:image" content="<?= e(assoluto('assets/icone/condivisione.png')) ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <?php } ?>
+<link rel="preload" href="<?= risorsa('caratteri/titillium-300.woff2') ?>" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="<?= risorsa('caratteri/titillium-400.woff2') ?>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?= risorsa('caratteri/titillium-600.woff2') ?>" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="<?= risorsa('sito.css') ?>">
 </head>

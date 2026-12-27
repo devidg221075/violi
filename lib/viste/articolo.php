@@ -23,9 +23,9 @@ ob_start(); if ($a['dati']) { ?><section class="tecnici"><h2>Dati tecnici</h2><d
       <div class="grande"><?= immagine($foto, tr($a['nome']), true) ?></div>
       <?php if (count($a['foto']) > 1) { ?><div class="miniature<?= count($a['foto']) > 3 ? ' tante' : '' ?>"><?php foreach ($a['foto'] as $i => $f) { ?><button type="button" aria-label="Foto <?= $i + 1 ?>"<?= $i ? '' : ' aria-current="true"' ?>><?= immagine($f, '') ?></button><?php } ?></div><?php } ?>
       <?php if ($modello === 'modelli') { ?><dl class="display"><div><dt><?= e(tr($a['gruppo']['etichetta'])) ?></dt><dd><?= e(tr($a['gruppo']['voce'])) ?></dd></div></dl>
-      <?php } elseif ($modello !== 'unico') { ?><dl class="display" data-display aria-live="polite" hidden></dl><?php } ?>
+      <?php } elseif ($modello !== 'unico') { ?><noscript><style>[data-display]{display:none!important}</style></noscript><dl class="display<?= count($a['opzioni']) > 1 ? ' piu' : '' ?>" data-display aria-live="polite"><?php foreach ($a['opzioni'] as $o) { ?><div><dt><?= e(tr($o['nome'])) ?></dt><dd class="manca">da scegliere</dd></div><?php } ?></dl><?php } ?>
     </div>
-    <div class="lato">
+    <div class="pannello">
       <?php if ($modello === 'modelli') { ?><nav class="modelli-foto" aria-label="<?= e(tr($a['gruppo']['etichetta'])) ?>"><p><?= e(tr($a['gruppo']['etichetta'])) ?></p><?php foreach ($gemelli as $x) { ?><a href="<?= url(indirizzo_articolo($x)) ?>"<?= $x['codice'] === $a['codice'] ? ' aria-current="page"' : '' ?>><?= immagine($x['foto'][0] ?? null, '') ?><?= e(tr($x['gruppo']['voce'])) ?></a><?php } ?></nav>
       <?php } elseif ($gemelli) { ?><nav class="gemelli" aria-label="<?= e(tr($a['gruppo']['etichetta'])) ?>"><p><?= e(tr($a['gruppo']['etichetta'])) ?></p><?php foreach ($gemelli as $x) { ?><a href="<?= url(indirizzo_articolo($x)) ?>"<?= $x['codice'] === $a['codice'] ? ' aria-current="page"' : '' ?>><?= e(tr($x['gruppo']['voce'])) ?></a><?php } ?></nav>
       <?php } elseif ($modello === 'unico') { echo $dati; } ?>
@@ -41,7 +41,7 @@ ob_start(); if ($a['dati']) { ?><section class="tecnici"><h2>Dati tecnici</h2><d
         <?php } else { ?><input id="<?= e($id) ?>" type="<?= $o['tipo'] === 'numero' ? 'number' : 'text' ?>"<?= $o['tipo'] === 'numero' ? ' step="any" min="0.01" inputmode="decimal"' : '' ?><?= $o['obbligatoria'] ? ' required' : '' ?>><?php } ?></p>
         <?php } } ?>
         <div class="invio">
-          <?php if ($a['opzioni']) { ?><p class="riepilogo" data-riepilogo aria-hidden="true"></p><?php } ?>
+          <?php if ($a['opzioni']) { ?><p class="riepilogo" data-riepilogo aria-hidden="true">Scegli le misure</p><?php } ?>
           <div class="campo"><label for="quantita">Quantità (<?= e($a['unita']) ?>)</label><div class="passo"><button type="button" data-passo="-1" aria-label="Diminuisci la quantità">−</button><input id="quantita" name="quantita" type="number" min="<?= $metri ? '0.01' : '1' ?>" step="<?= $metri ? 'any' : '1' ?>" value="1" inputmode="<?= $metri ? 'decimal' : 'numeric' ?>" required><button type="button" data-passo="1" aria-label="Aumenta la quantità">+</button></div></div>
           <button class="bottone">Aggiungi al preventivo</button>
         </div>
