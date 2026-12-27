@@ -10,11 +10,15 @@ Le decisioni sono in `CLAUDE.md`, il funzionamento in `README.md`.
 
 ## Da decidere adesso: la home
 
-Le proposte stanno in `docs/proposte-home/`. Quella applicata è la A.
+Le bozze stanno in `docs/proposte-home/`. In linea c'è ancora la prima versione, giudicata troppo ampia e dispersiva. Tutte e tre hanno testata più bassa e «I ricambi più richiesti» sotto le categorie:
 
-- **A**: 8 categorie con foto, la più vicina al sito ufficiale.
-- **B**: si tocca una lavorazione e i ricambi compaiono sotto, con le misure già in vista. **Consigliata.**
-- **C**: preventivo veloce, con misura e quantità scelte direttamente in home.
+- **1**: riquadri orizzontali con foto piccola e numero di articoli.
+- **2**: foto con titolo e sottocategorie sopra, prodotti in una riga che scorre. **Consigliata.**
+- **3**: categorie a fisarmonica di lato, prodotti accanto.
+
+`b.php` e `c.php` sono le proposte precedenti, non più in anteprima.
+
+I «più richiesti» sono per ora scelti a mano (`RICHIESTI` in `comune.php`): non ci sono ancora dati di visite o richieste. Il pannello li ordinerà da solo, con possibilità di fissarne alcuni.
 
 Per rivederle, dalla cartella del progetto:
 
@@ -37,6 +41,10 @@ php docs/proposte-home/fai.php CARTELLA
 
 - Le note `da_verificare` in `dati/catalogo.json`.
 - Se pubblicare anche sullo store il contatto per India e GCC, presente sul sito ufficiale.
+
+## Foto
+
+18 foto ripulite su fondo bianco (ritaglio, dominante e luce; il pezzo non è ridisegnato). Le originali restano nella storia Git (commit `f999266`). Da rifare: vetri di quarzo, disco in lamiera forata, spugna. Tubo campionatore e spazzola in pelle hanno originali da 250 px: meglio averne di più grandi.
 
 ## Prove
 
