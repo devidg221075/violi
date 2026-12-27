@@ -33,9 +33,9 @@ Modelli per tipo, oggi ricavati dai dati (poi campo `modello_scheda`, modificabi
 
 Per tutti: categorie, unità, condizioni di fornitura.
 
-## Da decidere adesso: la pagina del preventivo
+## Pagina del preventivo: scelta fatta
 
-Bozze in `docs/bozze-preventivo/`: A due colonne, B in tre passi, C foglio. Si vedono con `php docs/bozze-preventivo/fai.php CARTELLA` dopo l’esportazione.
+Due colonne: articoli con quantità e nota a sinistra, dati a destra. Manca l’invio.
 
 ## Dopo, un passo alla volta
 

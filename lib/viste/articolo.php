@@ -21,7 +21,7 @@ ob_start(); if ($a['dati']) { ?><section class="tecnici"><h2>Dati tecnici</h2><d
   <div class="scena">
     <div class="palco<?= count($a['foto']) > 1 ? ' con-miniature' : '' ?>">
       <div class="grande"><?= immagine($foto, tr($a['nome']), true) ?></div>
-      <?php if (count($a['foto']) > 1) { ?><div class="miniature"><?php foreach ($a['foto'] as $i => $f) { ?><button type="button" aria-label="Foto <?= $i + 1 ?>"<?= $i ? '' : ' aria-current="true"' ?>><?= immagine($f, '') ?></button><?php } ?></div><?php } ?>
+      <?php if (count($a['foto']) > 1) { ?><div class="miniature<?= count($a['foto']) > 3 ? ' tante' : '' ?>"><?php foreach ($a['foto'] as $i => $f) { ?><button type="button" aria-label="Foto <?= $i + 1 ?>"<?= $i ? '' : ' aria-current="true"' ?>><?= immagine($f, '') ?></button><?php } ?></div><?php } ?>
       <?php if ($modello === 'modelli') { ?><dl class="display"><div><dt><?= e(tr($a['gruppo']['etichetta'])) ?></dt><dd><?= e(tr($a['gruppo']['voce'])) ?></dd></div></dl>
       <?php } elseif ($modello !== 'unico') { ?><dl class="display" data-display aria-live="polite" hidden></dl><?php } ?>
     </div>
