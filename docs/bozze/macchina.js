@@ -1,0 +1,92 @@
+/* Bozza: avvolgitore in 3D disegnato dal codice, senza librerie né modelli da scaricare. macchina(canvas) → { parti, ferma } oppure null se il 3D non c'è */
+function macchina(canvas) {
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl) return null;
+  const { sin, cos, PI, sqrt, atan2, hypot, min, max } = Math, TAU = PI * 2;
+  // Forme
+  const forma = () => ({ p: [], n: [] });
+  const tri = (m, a, b, c, na, nb, nc) => { if (!na) { const u = b.map((v, i) => v - a[i]), v = c.map((w, i) => w - a[i]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = hypot(...n) || 1; na = nb = nc = n.map(x => x / l); } m.p.push(...a, ...b, ...c); m.n.push(...na, ...(nb || na), ...(nc || na)); };
+  // Corpo tornito attorno all'asse x: profilo [x, raggio]
+  const tornito = (prof, seg = 64, m = forma(), cy = 0, cz = 0) => {
+    for (let i = 0; i < prof.length - 1; i++) { const [x0, r0] = prof[i], [x1, r1] = prof[i + 1], l = hypot(x1 - x0, r1 - r0) || 1, nx = (r0 - r1) / l, nr = (x1 - x0) / l;
+      for (let j = 0; j < seg; j++) { const a = j / seg * TAU, b = (j + 1) / seg * TAU, P = (x, r, t) => [x, cy + r * cos(t), cz + r * sin(t)], N = t => [nx, nr * cos(t), nr * sin(t)];
+        tri(m, P(x0, r0, a), P(x1, r1, a), P(x1, r1, b), N(a), N(a), N(b)); tri(m, P(x0, r0, a), P(x1, r1, b), P(x0, r0, b), N(a), N(b), N(b)); } }
+    return m;
+  };
+  const cilindro = (x0, x1, r, seg, m, cy, cz, s = .025) => tornito([[x0, 0], [x0, r - s], [x0 + s, r], [x1 - s, r], [x1, r - s], [x1, 0]], seg, m, cy, cz);
+  // Piastra smussata: contorno convesso nel piano (z, y), spessore lungo x
+  const piastra = (pts, x0, x1, m = forma(), s = .03) => {
+    const cz = pts.reduce((t, p) => t + p[0], 0) / pts.length, cy = pts.reduce((t, p) => t + p[1], 0) / pts.length, dentro = pts.map(([z, y]) => { const l = hypot(z - cz, y - cy); return [z - (z - cz) / l * s * 1.4, y - (y - cy) / l * s * 1.4]; });
+    const giri = [[dentro, x0], [pts, x0 + s], [pts, x1 - s], [dentro, x1]], P = ([z, y], x) => [x, y, z], n = pts.length, area = pts.reduce((t, p, i) => { const q = pts[(i + 1) % n]; return t + p[0] * q[1] - q[0] * p[1]; }, 0), T = (a, b, c) => area > 0 ? tri(m, a, c, b) : tri(m, a, b, c);
+    for (let k = 0; k < 3; k++) for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = P(giri[k][0][i], giri[k][1]), b = P(giri[k][0][j], giri[k][1]), c = P(giri[k + 1][0][j], giri[k + 1][1]), d = P(giri[k + 1][0][i], giri[k + 1][1]); T(a, c, b); T(a, d, c); }
+    for (let i = 1; i < n - 1; i++) { T(P(dentro[0], x0), P(dentro[i], x0), P(dentro[i + 1], x0)); T(P(dentro[0], x1), P(dentro[i + 1], x1), P(dentro[i], x1)); }
+    return m;
+  };
+  const scatola = (x0, x1, y0, y1, z0, z1, m, s) => piastra([[z0, y0], [z1, y0], [z1, y1], [z0, y1]], x0, x1, m, s);
+  const giro = (n, r, f, da = 0) => { for (let i = 0; i < n; i++) { const a = da + i / n * TAU; f(r * cos(a), r * sin(a), a); } };
+
+  const Y = 1.62, pezzi = [], metti = (m, colore, metallo, ruvido, moto = 'fermo', extra) => pezzi.push({ m, colore, metallo, ruvido, moto, ...extra });
+  const ACC = [.74, .77, .78], SCURO = [.045, .05, .05], ORO = [1, .68, .22], VERDE = [.012, .16, .075];
+  // Base, guide e fiancata
+  let m = scatola(-2.3, 3.6, -.05, .2, -2.75, 1.25); scatola(-1.9, 1.05, .2, .34, -2.05, -1.8, m); scatola(-1.9, 1.05, .2, .34, -1.45, -1.2, m); metti(m, ACC, 1, .42);
+  m = scatola(-2.42, 3.72, -.32, -.05, -2.87, 1.37); metti(m, VERDE, 0, .3);
+  m = piastra([[-.95, .2], [.95, .2], [.8, 1.9], [.5, 2.55], [-.5, 2.55], [-.8, 1.9]], 1.35, 1.7); scatola(1.15, 2.0, .2, .36, -1.1, 1.1, m); metti(m, ACC, 1, .34);
+  m = forma(); giro(4, .72, (y, z) => cilindro(1.27, 1.37, .085, 6, m, Y + y, z, .015), PI / 4); for (const z of [-.98, .98]) for (const x of [1.26, 1.88]) { const q = forma(); cilindro(0, .09, .07, 6, q, 0, 0, .012); for (let i = 0; i < q.p.length; i += 3) { m.p.push(x + q.p[i + 1], .36 + q.p[i], z + q.p[i + 2]); m.n.push(q.n[i + 1], q.n[i], q.n[i + 2]); } } metti(m, [.6, .62, .63], 1, .25);
+  // Motore con alette
+  const al = [[1.7, .5], [1.95, .5], [1.95, .7]]; for (let x = 2; x < 3.05; x += .11) al.push([x, .7], [x, .78], [x + .055, .78], [x + .055, .7]); al.push([3.1, .7], [3.1, .74], [3.4, .74], [3.46, .66], [3.46, 0]); metti(tornito(al, 72, forma(), Y, 0), SCURO, .35, .38);
+  m = scatola(2.3, 2.85, Y + .66, Y + .98, -.24, .24); metti(m, SCURO, .2, .4); metti(cilindro(1.7, 1.86, .62, 64, forma(), Y), ACC, 1, .3);
+  // Mandrino, albero e ghiera zigrinata
+  m = cilindro(1.02, 1.37, .52, 72); cilindro(.86, 1.02, .3, 48, m); cilindro(-1.75, .9, .13, 40, m); metti(m, ACC, 1, .2, 'bobina');
+  m = forma(); giro(6, .38, (y, z) => cilindro(.985, 1.03, .06, 6, m, y, z, .01)); metti(m, SCURO, .6, .3, 'bobina');
+  m = forma(); cilindro(-1.36, -1.14, .3, 60, m); giro(48, .3, (y, z, a) => { const c = cos(a), s = sin(a), t = .014; scatola(-1.34, -1.16, -t, t, -.02, .02, m, .004); const k = m.p.length - scatola(-1.34, -1.16, -t, t, -.02, .02, forma(), .004).p.length; for (let i = k; i < m.p.length; i += 3) { const R = (A, o) => { const u = A[i + 1] + o, v = A[i + 2]; A[i + 1] = u * c - v * s; A[i + 2] = u * s + v * c; }; R(m.p, .305); R(m.n, 0); } }); metti(m, ACC, 1, .3, 'bobina');
+  // Bobina: fianchi con razze, filo avvolto
+  const RB = .8, X0 = -.86, X1 = .62; m = forma();
+  for (const [a, b] of [[X0 - .1, X0], [X1, X1 + .1]]) tornito([[a, .2], [a, .3], [a + .035, .34], [a + .035, .92], [a, .96], [a, 1.08], [a + .02, 1.1], [b - .02, 1.1], [b, 1.08], [b, .2]], 96, m); cilindro(X0 - .13, X1 + .13, .24, 48, m); giro(6, 1, (c, s) => { const q = scatola(X0 - .105, X0 - .05, .2, 1, -.055, .055, forma(), .012); for (let i = 0; i < q.p.length; i += 3) { m.p.push(q.p[i], q.p[i + 1] * c - q.p[i + 2] * s, q.p[i + 1] * s + q.p[i + 2] * c); m.n.push(q.n[i], q.n[i + 1] * c - q.n[i + 2] * s, q.n[i + 1] * s + q.n[i + 2] * c); } }); metti(m, SCURO, .25, .32, 'bobina');
+  m = forma(); giro(6, .62, (y, z) => cilindro(X0 - .11, X0 - .06, .05, 20, m, y, z, .01), PI / 6); metti(m, ACC, 1, .2, 'bobina');
+  const av = [], GF = 40; for (let i = 0; i <= GF * 6; i++) { const t = i / GF / 6, f = (t * GF) % 1 * 2 - 1; av.push([X0 + t * (X1 - X0), RB - .02 + .02 * sqrt(max(0, 1 - f * f))]); } metti(tornito(av, 96), ORO, 1, .2, 'bobina');
+  // Carrello guidafilo con due pulegge
+  const P1 = { z: -1.62, y: 2.72, r: .3, s: 1 }, P2 = { z: -2.3, y: 1.5, r: .3, s: -1 }, BB = { z: 0, y: Y, r: RB + .012, s: 1 };
+  m = scatola(-.32, .32, .34, .54, -2.2, -1.05); piastra([[-2.5, 1.2], [-2.1, .5], [-1.45, .5], [-1.36, 2.8], [-1.6, 3], [-1.85, 2.8]], .16, .26, m); metti(m, ACC, 1, .3, 'carrello');
+  for (const P of [P1, P2]) { const r = P.r; metti(tornito([[-.09, 0], [-.09, r + .04], [-.07, r + .07], [-.05, r + .05], [-.012, r - .005], [.012, r - .005], [.05, r + .05], [.07, r + .07], [.09, r + .04], [.09, 0]], 64), SCURO, .3, .3, 'puleggia', { P }); m = cilindro(-.12, .16, .09, 32); giro(4, .19, (y, z) => cilindro(-.105, -.08, .035, 14, m, y, z, .008)); metti(m, ACC, 1, .22, 'puleggia', { P }); }
+  // Filo: tangenti fra le pulegge, nel piano (z, y)
+  { const C = [{ z: -9, y: 1.1, r: 0, s: 1 }, P2, P1, BB], L = [], tg = (a, b) => { const dz = b.z - a.z, dy = b.y - a.y, l = hypot(dz, dy), u = [dz / l, dy / l], k = (a.r * a.s - b.r * b.s) / l, h = sqrt(1 - k * k), n = [u[0] * k - u[1] * h, u[1] * k + u[0] * h]; return [[a.z + n[0] * a.r * a.s, a.y + n[1] * a.r * a.s], [b.z + n[0] * b.r * b.s, b.y + n[1] * b.r * b.s]]; };
+    let pr = null; for (let i = 0; i < 3; i++) { const [p, q] = tg(C[i], C[i + 1]); if (pr) { const c = C[i]; let a = atan2(pr[1] - c.y, pr[0] - c.z), b = atan2(p[1] - c.y, p[0] - c.z), d = b - a; while (d * c.s > 0) d -= c.s * TAU; while (d * c.s < -TAU) d += c.s * TAU; for (let j = 1; j < 20; j++) { const t = a + d * j / 20; L.push([c.z + c.r * cos(t), c.y + c.r * sin(t)]); } } L.push(p, q); pr = q; }
+    m = forma(); const R = .02, S = 10; for (let i = 0; i < L.length - 1; i++) { const [z0, y0] = L[i], [z1, y1] = L[i + 1], l = hypot(z1 - z0, y1 - y0); if (l < 1e-5) continue; const nz = -(y1 - y0) / l, ny = (z1 - z0) / l; for (let j = 0; j < S; j++) { const f = t => [cos(t), ny * sin(t), nz * sin(t)], a = f(j / S * TAU), b = f((j + 1) / S * TAU), P = (n, y, z) => [n[0] * R, y + n[1] * R, z + n[2] * R]; tri(m, P(a, y0, z0), P(b, y0, z0), P(b, y1, z1), a, b, b); tri(m, P(a, y0, z0), P(b, y1, z1), P(a, y1, z1), a, b, a); } } metti(m, ORO, 1, .15, 'carrello'); }
+  metti({ p: [-30, -.32, -30, -30, -.32, 30, 30, -.32, 30, -30, -.32, -30, 30, -.32, 30, 30, -.32, -30], n: Array(6).fill([0, 1, 0]).flat() }, [0, 0, 0], 0, 1, 'fermo', { suolo: 1 });
+
+  // Programmi
+  const prog = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, '#version 300 es\nprecision highp float;' + s); gl.compileShader(h); gl.attachShader(p, h); } gl.bindAttribLocation(p, 0, 'p'); gl.bindAttribLocation(p, 1, 'n'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p) || 'programma'); return new Proxy({}, { get: (c, k) => k === 'usa' ? () => gl.useProgram(p) : c[k] ??= gl.getUniformLocation(p, k) }); };
+  let vero, ombra;
+  try {
+    ombra = prog('in vec3 p;uniform mat4 M,L;void main(){gl_Position=L*M*vec4(p,1);}', 'void main(){}');
+    vero = prog('in vec3 p,n;uniform mat4 M,V,L;out vec3 w,k;out vec4 o;void main(){vec4 q=M*vec4(p,1);w=q.xyz;k=mat3(M)*n;o=L*vec4(q.xyz+normalize(k)*.03,1);gl_Position=V*q;}', `in vec3 w,k;in vec4 o;uniform vec3 E,C,S;uniform float A,R,G;uniform highp sampler2DShadow T;out vec4 f;
+float box(float v,float a,float b,float s){return smoothstep(a-s,a+s,v)*(1.-smoothstep(b-s,b+s,v));}
+vec3 cielo(vec3 r,float g){float s=.05+g*.5;vec3 c=mix(vec3(.012,.05,.032),vec3(.05,.2,.14),smoothstep(-.4,.7,r.y));
+ c+=vec3(1.,.98,.94)*2.6*box(r.y,.42,.86,s)*box(r.x,-.75,.35,s+.05);c+=vec3(.8,1.,.95)*1.5*box(r.x,.55,.9,s)*box(r.y,-.1,.6,s+.1);c+=vec3(1.,.82,.5)*.9*box(r.x,-1.,-.72,s)*box(r.y,-.25,.5,s+.1);c+=vec3(.75,.95,.85)*.5*box(r.z,.6,1.1,s+.1)*box(r.y,-.2,.3,s+.1);return c/(1.+g*.7);}
+void main(){vec3 q=o.xyz/o.w*.5+.5;float l=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)l+=texture(T,vec3(q.xy+vec2(i,j)*.0011,q.z-.0012));l/=25.;
+ if(G>.5){float d=length(w.xz-vec2(.4,-.6));f=vec4(0,.03,.015,1)*(1.-l)*.6*smoothstep(8.,3.,d);float c=box(w.x,-2.6,3.9,.5)*box(w.z,-3.,1.6,.5);f=max(f,vec4(0,.02,.01,1)*c*.55);return;}
+ vec3 n=normalize(k),v=normalize(E-w);if(dot(n,v)<0.)n=-n;vec3 r=reflect(-v,n),h=normalize(v+S);float nl=max(dot(n,S),0.)*l,fr=pow(1.-max(dot(n,v),0.),5.);
+ vec3 F=mix(vec3(.04),C,A);F+=(1.-F)*fr*(1.-R)*.7;float e=mix(900.,24.,sqrt(R)),sp=pow(max(dot(n,h),0.),e)*(e+8.)/40.*l;
+ vec3 c=cielo(r,R)*F*mix(.62,1.,l)+C*(1.-A)*(nl*2.4+cielo(n,1.)*.9)+C*A*(nl*.28+.05)+F*sp*nl*1.2;
+ c*=mix(.55,1.,smoothstep(-.3,1.,w.y+n.y*.4));c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);f=vec4(pow(clamp(c,0.,1.),vec3(.4545)),1);}`);
+  } catch (e) { console.warn('3D non disponibile:', e.message); return null; }
+  for (const z of pezzi) { z.vao = gl.createVertexArray(); gl.bindVertexArray(z.vao); [z.m.p, z.m.n].forEach((d, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 0, 0); }); z.quanti = z.m.p.length / 3; delete z.m; }
+  const LATO = 2048, tex = gl.createTexture(), fb = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, LATO, LATO); for (const [k, v] of [[gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST);
+  // Matrici, per colonne
+  const per = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[i * 4 + j] += a[k * 4 + j] * b[i * 4 + k]; return o; }, norma = v => { const l = hypot(...v); return v.map(x => x / l); }, X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], D = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const guarda = (e, c) => { const z = norma(e.map((v, i) => v - c[i])), x = norma(X([0, 1, 0], z)), y = X(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -D(x, e), -D(y, e), -D(z, e), 1]; }, ruota = (a, x, y, z) => [1, 0, 0, 0, 0, cos(a), sin(a), 0, 0, -sin(a), cos(a), 0, x, y, z, 1];
+  const SOLE = norma([-.35, 1, .55]), LU = per([1 / 5.2, 0, 0, 0, 0, 1 / 5.2, 0, 0, 0, 0, -2 / 24, 0, 0, 0, -1, 1], guarda(SOLE.map((v, i) => v * 12 + [.4, .8, -.5][i]), [.4, .8, -.5]));
+  let id = 0, prima = 0, tempo = 0, mx = 0, mxv = 0;
+  const muovi = e => { const r = canvas.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; }; addEventListener('pointermove', muovi, { passive: true });
+  function disegna(t) {
+    const dpr = min(devicePixelRatio || 1, 2), W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return; const w = Math.round(W * dpr), h = Math.round(H * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    mxv += (mx - mxv) * .05; const giroB = t * 2.1, xg = -.12 + .66 * (2 / PI) * Math.asin(sin(t * .32)) * .98, a = -.72 + .13 * sin(t * .21) + mxv * .35, stretto = W < 800, dist = stretto ? 12.5 : 11.2, c = [.35, 1.35, -.55], E = [c[0] + dist * sin(a) * .93, c[1] + dist * .36, c[2] + dist * cos(a) * .93];
+    const asp = W / H, f = stretto ? 1 / Math.tan(.29 * max(1, .62 / asp)) : 1 / Math.tan(.2), ox = stretto ? 0 : .47, oy = stretto ? -.42 : -.04, V = per([f / asp, 0, 0, 0, 0, f, 0, 0, -ox, -oy, -1.004, -1, 0, 0, -.2, 0], guarda(E, c));
+    const M = z => z.moto === 'bobina' ? ruota(giroB, 0, Y, 0) : z.moto === 'carrello' ? ruota(0, xg, 0, 0) : z.moto === 'puleggia' ? ruota(giroB * RB / z.P.r * z.P.s, xg, z.P.y, z.P.z) : ruota(0, 0, 0, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, LATO, LATO); gl.clear(gl.DEPTH_BUFFER_BIT); ombra.usa(); gl.uniformMatrix4fv(ombra.L, false, LU); for (const z of pezzi) if (!z.suolo) { gl.uniformMatrix4fv(ombra.M, false, M(z)); gl.bindVertexArray(z.vao); gl.drawArrays(gl.TRIANGLES, 0, z.quanti); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); vero.usa(); gl.uniformMatrix4fv(vero.V, false, V); gl.uniformMatrix4fv(vero.L, false, LU); gl.uniform3fv(vero.E, E); gl.uniform3fv(vero.S, SOLE); gl.uniform1i(vero.T, 0);
+    for (const z of pezzi) { gl.uniformMatrix4fv(vero.M, false, M(z)); gl.uniform3fv(vero.C, z.colore); gl.uniform1f(vero.A, z.metallo); gl.uniform1f(vero.R, z.ruvido); gl.uniform1f(vero.G, z.suolo || 0); gl.bindVertexArray(z.vao); gl.drawArrays(gl.TRIANGLES, 0, z.quanti); }
+  }
+  const passo = o => { tempo += min(.05, (o - prima) / 1000); prima = o; disegna(tempo); id = requestAnimationFrame(passo); };
+  return { parti() { if (!id) { prima = performance.now(); id = requestAnimationFrame(passo); } }, ferma() { cancelAnimationFrame(id); id = 0; }, disegna: t => disegna(tempo = t ?? tempo) };
+}
