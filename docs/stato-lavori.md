@@ -14,20 +14,14 @@ Categorie come foto con titolo e sottocategorie sopra, 8 ricambi in griglia, tre
 
 «I ricambi più richiesti» legge `in_evidenza` in `dati/catalogo.json`. L'elenco è **provvisorio, scelto a mano**: non ci sono ancora dati di visite o richieste. Prima della messa online va confermato dal cliente, oppure va cambiato il titolo. Il pannello lo ordinerà da solo, con possibilità di fissare gli articoli.
 
-## Da decidere adesso: lo shop
+## Shop: scelta fatta
 
-Tre bozze in `docs/bozze-shop/`, tutte con i 49 articoli separati e i nomi del cliente. Le categorie vuote restano visibili con lo 0.
-
-- **1**: griglia più fitta, 4 per riga.
-- **2**: lavorazioni che si aprono e si chiudono, la prima già aperta. **Consigliata.**
-- **3**: elenco a righe su due colonne.
-
-Per vederle: `php strumenti/esporta.php CARTELLA && php docs/bozze-shop/fai.php CARTELLA`.
+Ogni lavorazione è una fascia con foto che si apre e si chiude, la prima già aperta; la ricerca apre tutte quelle con risultati. I 49 articoli restano separati, le categorie vuote mostrano lo 0.
 
 ## Dopo, un passo alla volta
 
-1. Presentazione dei prodotti nello shop e nella scheda.
-2. Percorso del preventivo e invio di preventivo e modulo contatti (oggi non attivi).
+1. Presentazione della scheda articolo.
+2. Percorso del preventivo e invio di preventivo e modulo contatti (oggi non attivi). Proposta: al posto dei tre passi in home, «Non sai come si chiama il pezzo?», che guida da lavorazione e macchina ai ricambi, o alla richiesta con modello e foto.
 3. News ed eventi: decidere se rimandare al sito ufficiale o riportarle.
 4. Cosa prendere da mechanicalparts: `docs/confronto-mechanicalparts.md`.
 5. Pannello con MySQL e «Allinea».

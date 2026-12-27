@@ -56,13 +56,16 @@ for (const f of tutti('.cerca')) {
 
 const catalogo = uno('[data-catalogo]');
 if (catalogo) {
-  const f = uno('.filtri', catalogo), visti = new Set();
+  const f = uno('.filtri', catalogo), visti = new Set(), fasce = tutti('.reparto details', catalogo);
+  let prima = null;   // quali fasce erano aperte prima di cercare
   // Un articolo può stare in più categorie: quando si cerca compare una volta sola
   const schede = tutti('.griglia > li', catalogo).map(li => { const doppio = visti.has(li.dataset.codice); visti.add(li.dataset.codice); return { li, doppio, ...cercabile(li.dataset.parole) }; });
   const filtra = () => {
     const q = f.elements.q.value.trim(), va = cercatore(q); let n = 0;
     for (const s of schede) { const si = va(s) && !(q && s.doppio); s.li.hidden = !si; n += si && !s.doppio; }
     for (const g of tutti('.gruppo, .reparto', catalogo)) g.hidden = !!q && !uno('.griglia > li:not([hidden])', g);
+    if (q) { prima ||= fasce.map(d => d.open); fasce.forEach(d => { d.open = true; }); }
+    else if (prima) { fasce.forEach((d, i) => { d.open = prima[i]; }); prima = null; }
     uno('.quanti', catalogo).textContent = n === 1 ? '1 articolo' : n + ' articoli';
     uno('.vuoto', catalogo).hidden = n > 0;
     try { history.replaceState(null, '', location.pathname + (q ? '?q=' + encodeURIComponent(q) : '')); } catch { /* anteprima */ }
