@@ -1,4 +1,4 @@
-<div class="mappa"><button type="button" class="pillola" data-mappa="https://www.google.com/maps?q=Violi+Macchine,+Via+XXV+Aprile+86,+Monte+San+Savino&amp;output=embed">Mostra la mappa</button><small>La mappa è di Google e si carica solo se la apri.</small></div>
+<div class="mappa"><button type="button" class="pillola" data-mappa="https://www.google.com/maps?q=Violi+Macchine,+Via+XXV+Aprile+86,+Monte+San+Savino&amp;output=embed">Mostra la mappa</button><small>La mappa è di Google: se la apri, Google riceve il tuo indirizzo di rete e può usare cookie suoi. <a href="<?= url('cookie-policy') ?>">Cookie policy</a></small></div>
 <div class="fondo"><div class="largo blocco contatti">
   <div>
     <h1>Inviaci la tua richiesta</h1>
@@ -12,7 +12,7 @@
       <p class="campo intero"><label for="c-tel">Recapito telefonico *</label><input id="c-tel" name="telefono" type="tel" autocomplete="tel" required></p>
       <p class="campo intero"><label for="c-testo">Descrivi la tua richiesta *</label><textarea id="c-testo" name="messaggio" rows="6" required></textarea></p>
       <p class="intero spunta"><input id="c-privacy" name="privacy" type="checkbox" required><label for="c-privacy">Ho preso visione dell’Informativa ai sensi dell’Art. 13 del regolamento generale sulla protezione dei dati - GDPR Regolamento CE, Parlamento Europeo 27/04/2016 n° 679</label></p>
-      <p class="intero nota">Leggi la nostra <a href="https://www.iubenda.com/privacy-policy/86091182/legal">policy sulla privacy</a>.</p>
+      <p class="intero nota">Leggi la nostra <a href="<?= url('privacy-policy') ?>" target="_blank">policy sulla privacy</a>.</p>
       <p class="sito" aria-hidden="true"><label for="c-sito">Non compilare</label><input id="c-sito" name="sito" tabindex="-1" autocomplete="off"></p>
       <p class="intero spunta umano"><input id="c-umano" type="checkbox" data-umano required><label for="c-umano">Sono una persona <span role="status"></span></label></p>
       <p class="esito intero" role="alert" hidden></p>

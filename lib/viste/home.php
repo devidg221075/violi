@@ -30,7 +30,7 @@
       <label class="carica"><input type="file" accept="image/*" required data-foto><img alt="" hidden><strong>Scatta o scegli una foto</strong><span role="status">Meglio se si vede tutto il pezzo</span></label>
       <p class="campo"><label for="f-modello">Modello o matricola della macchina <small>facoltativo</small></label><input id="f-modello" name="modello"></p>
       <p class="campo"><label for="f-email">La tua email</label><input id="f-email" name="email" type="email" autocomplete="email" required></p>
-      <p class="spunta"><input id="f-privacy" name="privacy" type="checkbox" required><label for="f-privacy">Ho preso visione dell’<a href="https://www.iubenda.com/privacy-policy/86091182/legal">Informativa</a> ai sensi dell’Art. 13 del GDPR, Regolamento UE 2016/679</label></p>
+      <p class="spunta"><input id="f-privacy" name="privacy" type="checkbox" required><label for="f-privacy">Ho preso visione dell’<a href="<?= url('privacy-policy') ?>" target="_blank">Informativa</a> ai sensi dell’Art. 13 del GDPR, Regolamento UE 2016/679</label></p>
       <p class="sito" aria-hidden="true"><label for="f-sito">Non compilare</label><input id="f-sito" name="sito" tabindex="-1" autocomplete="off"></p>
       <p class="spunta umano"><input id="f-umano" type="checkbox" data-umano required><label for="f-umano">Sono una persona <span role="status"></span></label></p>
       <p class="esito" role="alert" hidden></p>

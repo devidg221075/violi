@@ -78,7 +78,26 @@ if (catalogo) {
   filtra();
 }
 
-uno('[data-mappa]')?.addEventListener('click', e => { const i = crea('iframe'); i.src = e.target.dataset.mappa; i.title = 'Mappa: Violi Macchine a Monte San Savino'; e.target.parentElement.replaceChildren(i); });
+let senzaMappa = null;   // che cosa c'era prima della mappa, per poterla togliere senza ricaricare la pagina
+const apriMappa = () => { const b = uno('[data-mappa]'); if (!b) return; senzaMappa = [...b.parentElement.childNodes]; const i = crea('iframe'); i.src = b.dataset.mappa; i.title = 'Mappa: Violi Macchine a Monte San Savino'; b.parentElement.replaceChildren(i); };
+uno('[data-mappa]')?.addEventListener('click', apriMappa);
+
+// Scelte sui cookie: valgono 6 mesi. VERSIONE cambia se arrivano altri servizi, così la domanda si rifà
+{
+  const VERSIONE = 1, SCELTE = 'violi-consensi', b = uno('#biscotti'), mappe = uno('#b-mappe'), dettagli = uno('.scelte-b', b), t = k => uno(`[data-cookie=${k}]:not(.chiudi)`, b); let da = null, scelta = null;
+  try { const v = JSON.parse(localStorage.getItem(SCELTE)), limite = new Date(); limite.setMonth(limite.getMonth() - 6); if (v?.versione === VERSIONE && new Date(v.data) > limite) scelta = v; } catch {}
+  const applica = () => { uno('[data-stato-cookie]').textContent = scelta ? (scelta.mappe ? ': mappa accettata' : ': solo tecnici') : ''; if (scelta?.mappe) apriMappa(); };
+  const espandi = si => { dettagli.hidden = !si; t('scegli').hidden = si; t('salva').hidden = !si; t('scegli').setAttribute('aria-expanded', si); };
+  const decidi = si => {
+    scelta = { mappe: si, data: new Date().toISOString(), versione: VERSIONE };
+    try { localStorage.setItem(SCELTE, JSON.stringify(scelta)); } catch { /* vale solo per questa pagina */ }
+    b.hidden = true; if (!si && senzaMappa) { uno('.mappa').replaceChildren(...senzaMappa); senzaMappa = null; }
+    applica(); da?.focus();
+  };
+  b.addEventListener('click', e => { const k = e.target.dataset.cookie; if (k === 'scegli') { espandi(true); mappe.focus(); } else if (k) decidi(k === 'si' || k === 'salva' && mappe.checked); });
+  tutti('[data-scelte-cookie]').forEach(x => x.addEventListener('click', () => { da = x; mappe.checked = !!scelta?.mappe; espandi(true); b.hidden = false; b.focus(); }));
+  applica(); if (!scelta) b.hidden = false;
+}
 
 for (const b of tutti('.miniature button')) b.addEventListener('click', () => {
   tutti('.miniature button').forEach(x => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true');

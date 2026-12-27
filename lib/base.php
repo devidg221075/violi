@@ -98,6 +98,8 @@ const PAGINE = [
     'richiedi-preventivo' => 'preventivo',
     'azienda-macchinari-orafi-recupero-metalli-preziosi-industrie' => 'azienda',
     'contatti' => 'contatti',
+    'privacy-policy' => 'privacy',
+    'cookie-policy' => 'cookie',
 ];
 
 function indirizzi(): array

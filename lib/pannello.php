@@ -81,7 +81,7 @@ function voci(string $tipo): array
 function pubblica(): void
 {
     $file = dirname(__DIR__) . '/dati/pubblicato.json';
-    $c = ['formato' => 2, 'categorie' => array_values(array_column(voci('categoria'), 'dati')), 'articoli' => array_values(array_column(voci('articolo'), 'dati')), 'in_evidenza' => valore('in_evidenza', []), 'ordine' => valore('ordine', [])];
+    $c = ['formato' => 2, 'categorie' => array_values(array_column(voci('categoria'), 'dati')), 'articoli' => array_values(array_column(voci('articolo'), 'dati')), 'in_evidenza' => valore('in_evidenza', []), 'ordine' => valore('ordine', []), 'conservazione' => mesi_conservazione()];
     if (@file_put_contents("$file.nuovo", j($c), LOCK_EX) === false || !@rename("$file.nuovo", $file)) { throw new Avviso('Il server non lascia scrivere nella cartella «dati»: il sito non si è aggiornato. Vanno cambiati i permessi della cartella.'); }
 }
 
@@ -620,6 +620,12 @@ function comando(string $dove, array $io): void
             if ($t('prova') === '') { vai('impostazioni?salvate'); }
             $ok = spedisci($n['destinatario'], 'Prova dal pannello Violi', email_html('Funziona', email_testo('Se leggi questa email, le richieste del sito arrivano qui.'), 'Email di prova'), '', $n['copia']);
             vai('impostazioni?' . ($ok ? 'spedita' : 'non-spedita'));
+        case 'privacy':
+            if (!isset(DURATE[$m = (int) $t('mesi')])) { throw new Avviso('Scegli una durata dall’elenco.'); }
+            scrivi_valore('conservazione', $m);
+            togli_scadute();
+            pubblica();
+            vai('privacy?salvato');
         case 'clienti': salva_clienti($d); vai('clienti?salvati');
         case 'categorie':
             insieme(function () use ($d) {
@@ -657,13 +663,14 @@ function comando(string $dove, array $io): void
 
 function pagina_pannello(string $dove, array $io): never
 {
-    if ($dove === '') { mostra('bacheca', [], 'Bacheca', $io); }
+    if ($dove === '') { togli_scadute(); mostra('bacheca', [], 'Bacheca', $io); }
     if ($dove === 'richieste') { mostra('richieste', ['richieste' => richieste(isset(STATI[$_GET['stato'] ?? '']) ? $_GET['stato'] : '')], 'Richieste', $io); }
     if (preg_match('#^richiesta/([\w-]+)$#', $dove, $m)) { mostra('richiesta', ['r' => richiesta($m[1]), 'risposte' => sql('SELECT * FROM violi_risposte WHERE numero=? ORDER BY id', [$m[1]])->fetchAll()], "Richiesta {$m[1]}", $io); }
     if (preg_match('#^foto-richiesta/([\w-]+)$#', $dove, $m)) { consegna(richiesta($m[1])['numero'] . '-pezzo.jpg', 'pezzo.jpg', 'image/jpeg'); }
     if (preg_match('#^scarica/(\d+)$#', $dove, $m) && ($x = sql('SELECT allegato, file FROM violi_risposte WHERE id=? AND file<>""', [$m[1]])->fetch())) { consegna($x['file'], $x['allegato'], ''); }
     if ($dove === 'statistiche') { mostra('statistiche', statistiche((int) ($_GET['giorni'] ?? 30)), 'Statistiche', $io); }
     if ($dove === 'impostazioni') { mostra('impostazioni', ['i' => impostazioni()], 'Impostazioni', $io); }
+    if ($dove === 'privacy') { mostra('privacy', ['prima' => (int) sql('SELECT MIN(quando) FROM violi_richieste')->fetchColumn()], 'Privacy', $io); }
     if ($dove === 'clienti') { $f = dirname(__DIR__) . '/dati/clienti.json'; mostra('clienti', ['clienti' => is_file($f) ? json_decode((string) file_get_contents($f), true) : [], 'paesi' => array_keys(require __DIR__ . '/paesi.php')], 'Clienti nel mondo', $io); }
     if ($dove === 'categorie') { mostra('categorie', [], 'Categorie', $io); }
     if ($dove === 'catalogo' || $dove === 'evidenza' || $dove === 'sospesi') {

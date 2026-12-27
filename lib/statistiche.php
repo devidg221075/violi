@@ -2,6 +2,13 @@
 /* Visite del sito, senza cookie. Si tengono solo i totali del giorno: per non contare due volte la stessa persona serve un'impronta
    che cambia ogni giorno e si cancella il giorno dopo. */
 
+// L'indirizzo di rete senza l'ultima parte: come chiede il Garante, l'impronta può essere di più persone
+function rete(string $ip): string
+{
+    $b = (string) @inet_pton($ip);
+    return strlen($b) === 4 ? substr($b, 0, 3) : substr(str_starts_with($b, str_repeat("\0", 10) . "\xff\xff") ? substr($b, 12, 3) : $b, 0, 6);
+}
+
 function conta_visita(string $corpo): void
 {
     date_default_timezone_set('Europe/Rome');
@@ -15,7 +22,7 @@ function conta_visita(string $corpo): void
     try {
         $oggi = date('Y-m-d');
         $piu = fn(string $tipo, string $voce) => sql('INSERT INTO violi_conteggi (giorno, tipo, voce, quanti) VALUES (?, ?, ?, 1) ON DUPLICATE KEY UPDATE quanti=quanti+1', [$oggi, $tipo, mb_substr($voce, 0, 190)]);
-        $chi = substr(firma("$oggi|" . ($_SERVER['REMOTE_ADDR'] ?? '') . "|$ua"), 0, 32);
+        $chi = substr(firma("$oggi|" . bin2hex(rete($_SERVER['REMOTE_ADDR'] ?? '')) . "|$ua"), 0, 32);
         $nuovo = sql('INSERT INTO violi_visitatori (giorno, chi, viste) VALUES (?, ?, 1) ON DUPLICATE KEY UPDATE viste=viste+1', [$oggi, $chi])->rowCount() === 1;
         if (!$nuovo && (int) sql('SELECT viste FROM violi_visitatori WHERE giorno=? AND chi=?', [$oggi, $chi])->fetchColumn() > 300) { return; }   // non è una persona
         $piu('pagina', $p);

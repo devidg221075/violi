@@ -91,6 +91,16 @@ function rispondi_cliente(array $d, array $io): void
     sql('UPDATE violi_richieste SET stato="risposta" WHERE numero=? AND stato="nuova"', [$r['numero']]);
 }
 
+const DURATE = [12 => '1 anno', 24 => '2 anni', 36 => '3 anni', 60 => '5 anni'];
+
+function mesi_conservazione(): int { return (int) valore('conservazione', 24); }
+
+// Le richieste oltre la durata scritta nell'informativa si cancellano con foto, risposte e allegati
+function togli_scadute(): void
+{
+    foreach (sql('SELECT numero FROM violi_richieste WHERE quando<?', [strtotime('-' . mesi_conservazione() . ' months')])->fetchAll(PDO::FETCH_COLUMN) as $n) { cancella_richiesta($n); }
+}
+
 function cancella_richiesta(string $numero): void
 {
     foreach (glob(cartella_richieste() . $numero . '-*') ?: [] as $f) { @unlink($f); }

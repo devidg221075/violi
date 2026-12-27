@@ -91,7 +91,16 @@ Fatto: ingresso, accessi, catalogo (elenco, in evidenza, sospesi, mancanti, modi
 
 - Banner iubenda (sito 3590393, informativa 86091182): accetta, rifiuta, personalizza, elenco delle finalità, chiusura = rifiuto, consenso valido 180 giorni, pulsante per cambiare idea in basso a destra. Blocca Google Tag Manager; il modulo usa Google reCAPTCHA.
 - L'informativa elenca «Strumenti di Tracciamento; Dati di utilizzo» e il modulo di contatto, ma tra i dati raccolti non nomina nome, azienda, email, telefono e macchina. Per lo store vanno aggiunti, dal conto iubenda del cliente e con il suo consulente.
-- Lo store oggi non usa statistiche, cookie di terzi o caratteri da Google; salva nel browser solo la lista del preventivo. La mappa di Google si carica solo a richiesta. Le statistiche del pannello decideranno se serve il consenso.
+- Lo store ha informative e banner propri, senza iubenda e senza servizi esterni.
+
+### Fatto nello store
+
+- Fonti lette il 27 dicembre 2026: linee guida del Garante del 10 giugno 2021 (doc. web 9677876), ancora quelle pubblicate dal Garante, e linee guida EDPB 2/2023. La riforma europea (Digital Omnibus) non è legge: ricontrollare quando lo diventa.
+- Pagine `privacy-policy` e `cookie-policy` (`lib/viste/privacy.php`, `cookie.php`). Se cambia ciò che il sito raccoglie o salva nel browser, vanno aggiornate insieme al codice, data compresa.
+- Banner `lib/viste/biscotti.php`, logica in `sito.js`: serve solo per la mappa di Google. Se arrivano altri servizi si aggiunge la voce e si aumenta `VERSIONE`, così la domanda si rifà. Scelta valida 6 mesi, salvata solo nel browser.
+- Le richieste si cancellano da sole dopo 24 mesi, con foto e allegati; la durata si cambia in Impostazioni > Privacy e l'informativa la riporta. Il controllo parte quando arriva una richiesta o si apre la bacheca. Le email vanno cancellate a mano dalla casella.
+- Statistiche: l'impronta giornaliera usa l'indirizzo di rete senza l'ultima parte.
+- Da confermare con Violi e il suo consulente: testi, durata, eventuale responsabile della protezione dei dati, nomine dei fornitori (chi cura il sito, hosting, posta, BitNinja).
 
 ## Dopo, un passo alla volta
 
@@ -122,5 +131,5 @@ Pannello, richieste già fatte:
 
 ## Prove
 
-Con Playwright installato e il server avviato (`php -S 127.0.0.1:8123 index.php`): `node strumenti/prove/sito.js`. Le schermate finiscono in `./s/`.
+Con Playwright installato e il server avviato (`php -S 127.0.0.1:8123 index.php`): `node strumenti/prove/sito.js` e `node strumenti/prove/cookie.js http://127.0.0.1:8123/`. Le schermate finiscono in `./s/`.
 Per l'anteprima a pagine ferme: `php strumenti/esporta.php CARTELLA`.

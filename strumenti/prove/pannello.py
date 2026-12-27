@@ -125,6 +125,16 @@ A.v('pannello/salva',j={'codice':k,'versione':D['versione'],'evidenza':False,'ar
 ok('avviso di catalogo nuovo','catalogo nuovo' in A.v('pannello')[1] and 'catalogo nuovo' in A.v('pannello/catalogo')[1] and 'Nome dal pannello' in sito.v('prodotto/'+k)[1]);t=A.v('pannello/allinea')[1];ok('differenze mostrate','Nome dal pannello' in t and 'Nome dal file' in t and 'Arrivato dal file' in t and 'Condizione dal pannello' not in t and t.count('<fieldset')==1)
 ok('senza scelta non parte','Manca una scelta' in A.v('pannello/allinea',{})[1] and 'Nome dal pannello' in sito.v('prodotto/'+k)[1])
 r=A.v('pannello/allinea',{f'scelta[articolo/{k}/nome]':'mio'});D=scheda(A,k)['a'];ok('allineato','Catalogo allineato' in r[1] and D['nome']['it']=='Nome dal pannello' and D['descrizione']['it']=='Descrizione dal file' and D['condizioni']==[{'it':'Condizione dal pannello'}] and sito.v('prodotto/arrivato-dal-file')[0]==200,r[1][-300:]);ok('non si ripresenta','catalogo nuovo' not in A.v('pannello')[1])
+# Conservazione: le richieste oltre la durata spariscono con i loro file, le altre restano
+def db(q):
+  import subprocess;return subprocess.run(['mariadb','-uprova','-pprova','-h127.0.0.1','-N','violi_prova','-e',q],capture_output=True,text=True).stdout.strip()
+COL='tipo,nome,azienda,email,dati,nota'
+def vecchia(n,mesi): db(f"INSERT INTO violi_richieste (numero,quando,{COL}) SELECT '{n}',UNIX_TIMESTAMP(NOW() - INTERVAL {mesi} MONTH),{COL} FROM violi_richieste LIMIT 1");open(S+f'dati/richieste/{n}-foto.jpg','w').write('x')
+restano=lambda:db("SELECT COUNT(*) FROM violi_richieste WHERE numero LIKE 'V9%'")+str(len(glob.glob(S+'dati/richieste/V9*')))
+tot=int(db('SELECT COUNT(*) FROM violi_richieste'));vecchia('V9-A',25);vecchia('V9-B',13);r=A.v('pannello/privacy')[1];ok('durata proposta','<option value="24" selected' in r and '24 mesi dalla richiesta' in sito.v('privacy-policy')[1])
+A.v('pannello');ok('  oltre 2 anni cancellata con la foto',restano()=='11' and os.path.exists(S+'dati/richieste/V9-B-foto.jpg'),restano())
+r=A.v('pannello/privacy',{'mesi':'7'});ok('  durata inventata rifiutata','Scegli una durata' in r[1] and restano()=='11')
+r=A.v('pannello/privacy',{'mesi':'12'});ok('  portata a 1 anno','Salvato' in r[1] and restano()=='00' and int(db('SELECT COUNT(*) FROM violi_richieste'))==tot and '12 mesi dalla richiesta' in sito.v('privacy-policy')[1],restano())
 r=A.v('pannello/accessi',{'nome':'Seconda','email':'due@example.test'});ok('invito','partita' in r[1] and posta()[-1]['To']=='due@example.test')
 C=Persona();libera();C.v('pannello/password',{'email':'due@example.test'});ok('la seconda persona entra','<h1>Ciao' in C.v('pannello/nuova-password',{'email':'due@example.test','codice':codice(),'password':PW})[1])
 ids=dict(re.findall(r'accesso a (\w+).*?name="id" value="(\d+)"',A.v('pannello/accessi')[1],re.S));A.v('pannello/accessi',{'azione':'togli','id':ids['Seconda']});ok('accesso tolto subito','<h1>Entra' in C.v('pannello')[1])

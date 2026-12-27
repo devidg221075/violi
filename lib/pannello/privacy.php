@@ -1,0 +1,7 @@
+<div class="capo"><h1>Impostazioni</h1></div>
+<?php require __DIR__ . '/_impostazioni.php'; if (isset($_GET['salvato'])) { ?><p class="bene" role="status">Salvato: l’informativa sul sito riporta la nuova durata.</p><?php } ?>
+<form class="sez" method="post" action="<?= link_p('privacy') ?>" data-chiedi="Le richieste più vecchie della durata scelta si cancellano subito, con foto e allegati. Continuare?"><h3>Per quanto conservare le richieste</h3>
+<p>Il GDPR chiede di non tenere i dati dei clienti più del necessario. Passato questo tempo, richieste, foto, risposte e allegati si cancellano da soli dal pannello. Le email già ricevute vanno cancellate dalla casella di posta.</p>
+<label>Durata<select name="mesi"><?php foreach (DURATE as $m => $n) { ?><option value="<?= $m ?>"<?= $m === mesi_conservazione() ? ' selected' : '' ?>><?= $n ?></option><?php } ?></select></label>
+<p class="nota">Adesso nel pannello ci sono <?= array_sum(quante_richieste()) ?> richieste<?= $prima ? ', la più vecchia del ' . date('d/m/Y', $prima) : '' ?>.</p><button class="bt p">Salva</button></form>
+<section class="sez"><h3>Un cliente chiede i suoi dati</h3><p>Cercalo in <a href="<?= link_p('richieste') ?>">Richieste</a> con il nome o l’email: dalla sua scheda vedi tutto quello che c’è e puoi cancellarlo. Va risposto entro un mese.</p><p><a href="<?= e(url('privacy-policy')) ?>" target="_blank" rel="noopener">Privacy policy</a>, <a href="<?= e(url('cookie-policy')) ?>" target="_blank" rel="noopener">cookie policy</a></p></section>

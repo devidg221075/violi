@@ -45,7 +45,7 @@ function prova_valida(string $prova, string $risposta): bool
 function prova_nuova(string $prova): bool
 {
     $inizio = sys_get_temp_dir() . '/violi-prova-';
-    foreach (random_int(1, 20) === 1 ? (glob($inizio . '*') ?: []) : [] as $x) { if (@filemtime($x) < time() - 7300) { @unlink($x); } }
+    foreach (random_int(1, 20) === 1 ? (glob(sys_get_temp_dir() . '/violi-*') ?: []) : [] as $x) { if (preg_match('#/violi-(prova-)?[0-9a-f]{64}$#', $x) && @filemtime($x) < time() - 7300) { @unlink($x); } }   // anche le impronte del conteggio delle richieste
     return ($f = @fopen($inizio . hash('sha256', $prova), 'x')) !== false && fclose($f);
 }
 
@@ -218,7 +218,7 @@ function ricevi(string $corpo): array
     $salvata = false;
     try {
         require_once __DIR__ . '/pannello.php';
-        if ($salvata = installato()) { salva_richiesta($numero, $preventivo ? 'preventivo' : ($pezzo ? 'foto' : 'messaggio'), $dati, $testo, $righe, $foto['pezzo'] ?? ''); }
+        if ($salvata = installato()) { salva_richiesta($numero, $preventivo ? 'preventivo' : ($pezzo ? 'foto' : 'messaggio'), $dati, $testo, $righe, $foto['pezzo'] ?? ''); togli_scadute(); }
     } catch (Throwable $e) { $salvata = false; error_log("Store Violi: richiesta $numero non salvata nel pannello: " . $e->getMessage()); }
     $corpo = email_testo("Numero $numero, " . $quando->format('d/m/Y') . ' alle ' . $quando->format('H:i') . '.') . email_dati($dati) . '<div style="height:20px"></div>'
         . ($salvata ? email_pulsante('Rispondi dal pannello', assoluto("pannello/richiesta/$numero"), true) : '') . email_pulsante($salvata ? 'Rispondi via email' : 'Rispondi', 'mailto:' . rawurlencode($email) . '?subject=' . rawurlencode($preventivo ? "Violi Macchine: preventivo $numero" : ($pezzo ? "Violi Macchine: il tuo pezzo, $numero" : "Violi Macchine: messaggio $numero")), !$salvata) . ($dati['telefono'] !== '' ? email_pulsante('Chiama', 'tel:' . preg_replace('/[^\d+]/', '', $dati['telefono'])) : '')

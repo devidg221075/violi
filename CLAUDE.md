@@ -39,6 +39,7 @@
 - **I prezzi non ci sono e non ci saranno mai**, né nello store né nel pannello né nelle email: il preventivo si manda come file allegato.
 - **Prima si finisce il sito pubblico, poi il pannello**: quando il sito è finito, avvisare l'utente e cominciare il pannello insieme.
 - **Privacy e cookie, alla fine dei lavori**: banner e informative in linea con il GDPR e con le regole europee in vigore al momento, partendo da quelli di violimacchine.it (iubenda), che il cliente ha già accettato, e aggiungendo i dati che lo store raccoglie.
+- **Fatti il 27 dicembre 2026**: banner e informative propri dello store. Ogni nuova raccolta di dati o servizio esterno va scritto lì nello stesso giro di lavoro.
 - **Niente News** nello store. Da mechanicalparts per ora non si porta nulla; nel pannello si evidenziano gli articoli che mancano rispetto a quel sito.
 - **Ricambi in evidenza** scelti dal pannello, con suggerimenti dalle statistiche. Le schede possono avere documenti allegati.
 - **Pannello**: un accesso per persona con gli stessi permessi, password più codice via email da un dispositivo nuovo. Si comincia dal catalogo.

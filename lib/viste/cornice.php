@@ -68,8 +68,9 @@ $attiva = in_array($vista, ['articolo', 'categoria'], true) ? 'negozio' : $qui;
     <div class="doppio"><p>Violi Macchine S.r.l.<br><span>Via XXV Aprile, 86<br>Monte San Savino (AR) ITALY</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Violi+Macchine+Via+XXV+Aprile+86+Monte+San+Savino"><?= vista('icona', ['quale' => 'luogo']) ?>Trovaci sulla mappa</a><br><br>Info e supporto<br><a class="tenue" href="tel:+390575810487"><?= vista('icona', ['quale' => 'telefono']) ?>+39 0575 810487</a></p>
     <p>La nostra e-mail<br><a href="mailto:sales@violimacchine.it"><?= vista('icona', ['quale' => 'posta']) ?>sales@violimacchine.it</a></p></div></section>
 </div></div>
-<div class="fine"><div class="largo"><span><?php /* l'anno segue il calendario da solo */ echo date('Y') ?>© powered by Keyidea. All rights reserved.</span><nav aria-label="Informazioni"><a href="<?= url() ?>">Home</a><a href="https://www.iubenda.com/privacy-policy/86091182/legal">Privacy Policy</a><a href="https://www.iubenda.com/privacy-policy/86091182/cookie-policy">Cookie Policy</a><a href="<?= url('contatti') ?>">Contatti</a></nav></div></div>
+<div class="fine"><div class="largo"><span><?php /* l'anno segue il calendario da solo */ echo date('Y') ?>© powered by Keyidea. All rights reserved.</span><nav aria-label="Informazioni"><a href="<?= url() ?>">Home</a><a href="<?= url('privacy-policy') ?>">Privacy Policy</a><a href="<?= url('cookie-policy') ?>">Cookie Policy</a><button type="button" data-scelte-cookie>Rivedi le tue scelte sui cookie<span data-stato-cookie></span></button><a href="<?= url('contatti') ?>">Contatti</a></nav></div></div>
 </footer>
+<?= vista('biscotti') ?>
 <div class="avviso" role="status" aria-live="polite" hidden></div>
 <script src="<?= risorsa('sito.js') ?>" defer></script>
 </body>
