@@ -127,3 +127,5 @@ if (prev) {
 conta();
 addEventListener('storage', conta);
 }
+/* Colonna delle categorie: ogni ramo si apre e si chiude da solo */
+document.querySelectorAll('[data-ramo]').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-expanded',String(b.closest('.ramo').classList.toggle('aperto')))));
