@@ -1,0 +1,4 @@
+# I programmi di posta caricano il carattere da fuori: senza questo permesso lo rifiutano
+<IfModule mod_headers.c>
+Header set Access-Control-Allow-Origin "*"
+</IfModule>

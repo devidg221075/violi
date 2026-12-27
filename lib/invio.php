@@ -62,7 +62,7 @@ function troppe_richieste(string $chi, int $max, int $secondi): bool
 }
 
 // Le righe del preventivo, rilette dal catalogo: nome, unità e opzioni non si prendono da ciò che arriva
-function righe_preventivo($arrivate): array
+function righe_preventivo($arrivate, array &$foto = []): array
 {
     $righe = [];
     foreach (array_slice(is_array($arrivate) ? $arrivate : [], 0, 100) as $r) {
@@ -74,45 +74,94 @@ function righe_preventivo($arrivate): array
         foreach (is_array($r['scelte'] ?? null) ? $r['scelte'] : [] as $s) {
             if (is_array($s) && in_array($s[0] ?? null, $nomi, true) && ($v = pulito($s[1] ?? '', 200)) !== '') { $scelte[] = [$s[0], $v]; }
         }
-        $righe[] = ['nome' => tr($a['nome']), 'indirizzo' => assoluto(indirizzo_articolo($a)), 'scelte' => $scelte, 'nota' => pulito($r['nota'] ?? '', 500), 'quantita' => rtrim(rtrim(number_format($q, 2, ',', ''), '0'), ','), 'unita' => $a['unita']];
+        if (!isset($foto[$a['codice']]) && count($foto) < 30 && ($f = foto_email($a)) !== '') { $foto[$a['codice']] = $f; }
+        $righe[] = ['nome' => tr($a['nome']), 'indirizzo' => assoluto(indirizzo_articolo($a)), 'scelte' => $scelte, 'nota' => pulito($r['nota'] ?? '', 500), 'quantita' => rtrim(rtrim(number_format($q, 2, ',', ''), '0'), ','), 'unita' => $a['unita'], 'foto' => isset($foto[$a['codice']]) ? $a['codice'] . '@violi' : ''];
     }
     return $righe;
 }
 
-function spedisci(string $a, string $oggetto, string $html, string $rispondi = '', string $copia = ''): bool
+function spedisci(string $a, string $oggetto, string $html, string $rispondi = '', string $copia = '', array $foto = []): bool
 {
     $mittente = filter_var(impostazioni()['mittente'], FILTER_VALIDATE_EMAIL) ?: impostazioni()['destinatario'];
-    $testo = html_entity_decode(strip_tags(preg_replace(['#<style.*?</style>#s', '#</(p|tr|h1|h2)>|<br>#', '#</t[dh]>#'], ['', "\n", ' '], $html)), ENT_QUOTES, 'UTF-8');
+    $testo = html_entity_decode(strip_tags(preg_replace(['#<(style|title).*?</\1>|<!--.*?-->|<a [^>]*border-radius.*?</a>#s', '#</(p|tr|h1|h2|div)>|<br>#', '#</t[dh]>#'], ['', "\n", ' '], $html)), ENT_QUOTES, 'UTF-8');
     $limite = 'violi-' . bin2hex(random_bytes(12));
     $capo = ['From' => mb_encode_mimeheader('Violi Macchine Ricambi', 'UTF-8') . " <$mittente>", 'MIME-Version' => '1.0', 'Content-Type' => "multipart/alternative; boundary=\"$limite\""];
     if ($rispondi !== '') { $capo['Reply-To'] = $rispondi; }
     if (filter_var($copia, FILTER_VALIDATE_EMAIL)) { $capo['Cc'] = $copia; }
-    $corpo = '';
-    foreach (['plain' => trim(preg_replace("/[ \t]*\n\s*\n+/", "\n\n", $testo)), 'html' => $html] as $tipo => $t) {
-        $corpo .= "--$limite\r\nContent-Type: text/$tipo; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($t));
-    }
+    $parte = fn(string $tipo, string $t, string $altro = '') => "Content-Type: $tipo\r\nContent-Transfer-Encoding: base64\r\n$altro\r\n" . chunk_split(base64_encode($t));
+    // Le immagini viaggiano dentro l'email: si vedono anche dove quelle da internet sono bloccate
+    $insieme = "--r$limite\r\n" . $parte('text/html; charset=UTF-8', $html);
+    foreach (['testata' => (string) @file_get_contents(dirname(__DIR__) . '/assets/email/testata.jpg')] + $foto as $k => $f) { $insieme .= "--r$limite\r\n" . $parte('image/jpeg', $f, "Content-ID: <$k@violi>\r\nContent-Disposition: inline; filename=\"$k.jpg\"\r\n"); }
+    $corpo = "--$limite\r\n" . $parte('text/plain; charset=UTF-8', trim(preg_replace(["/[ \t]*\n[ \t]*/", "/\n{3,}/"], ["\n", "\n\n"], $testo))) . "--$limite\r\nContent-Type: multipart/related; type=\"text/html\"; boundary=\"r$limite\"\r\n\r\n$insieme--r$limite--\r\n";
     return @mail($a, mb_encode_mimeheader($oggetto, 'UTF-8', 'B', "\r\n"), $corpo . "--$limite--\r\n", $capo);
 }
 
-function email_html(string $titolo, string $intro, array $dati, array $righe, bool $note = true): string
+// Nella ricevuta i testi di chi compila restano leggibili ma non diventano collegamenti: l'indirizzo lo scrive lui, e nessuno deve usarla per spedire altro
+function senza_collegamenti(string $t): string
 {
-    $h = '<div style="font:16px/1.5 Arial,sans-serif;color:#26302b;max-width:640px"><h1 style="background:#045327;color:#fff;font-size:22px;font-weight:normal;margin:0;padding:18px 22px">' . e($titolo) . '</h1><p style="padding:0 22px">' . e($intro) . '</p>';
-    if ($righe) {
-        $h .= '<table style="border-collapse:collapse;width:100%">';
-        foreach ($righe as $r) {
-            $h .= '<tr><td style="border-top:1px solid #d5dcd8;padding:12px 22px;vertical-align:top"><a href="' . e($r['indirizzo']) . '" style="color:#045327;font-weight:bold">' . e($r['nome']) . '</a>';
-            foreach ($r['scelte'] as [$k, $v]) { $h .= '<br>' . e("$k: $v"); }
-            if ($note && $r['nota'] !== '') { $h .= '<br><em>Nota: ' . e($r['nota']) . '</em>'; }
-            $h .= '</td><td style="border-top:1px solid #d5dcd8;padding:12px 22px;vertical-align:top;text-align:right;white-space:nowrap"><strong>' . e($r['quantita']) . '</strong> ' . e($r['unita']) . '</td></tr>';
-        }
-        $h .= '</table>';
+    return preg_replace(['#\b[a-z][a-z0-9+.-]*://|\bwww\.#iu', '/(?<=[\pL\pN_-])[.。．｡](?=[\pL\pN-]*\pL)/u', '/\s*[@＠]\s*/u'], ['', '. ', ' (at) '], $t);
+}
+
+// Foto dell'articolo in JPG: Outlook non apre il WebP. Senza la libreria grafica l'email parte senza foto
+function foto_email(array $a): string
+{
+    $file = dirname(__DIR__) . '/assets/foto/' . ($a['foto'][0]['file'] ?? '-');
+    if (!function_exists('imagecreatefromwebp') || !is_file($file) || !($o = @imagecreatefromwebp($file))) { return ''; }
+    [$l, $h] = [imagesx($o), imagesy($o)];
+    $r = 128 / max($l, $h);
+    $n = imagecreatetruecolor(128, 128);
+    imagefill($n, 0, 0, imagecolorallocate($n, 255, 255, 255));
+    imagecopyresampled($n, $o, (int) ((128 - $l * $r) / 2), (int) ((128 - $h * $r) / 2), 0, 0, (int) round($l * $r), (int) round($h * $r), $l, $h);
+    ob_start();
+    imagejpeg($n, null, 84);
+    return (string) ob_get_clean();
+}
+
+function email_html(string $titolo, string $corpo, string $piede): string
+{
+    $caratteri = '';
+    foreach ([300, 400, 600] as $peso) { $caratteri .= "@font-face{font-family:Titillium;font-weight:$peso;src:url(" . e(assoluto("assets/caratteri/titillium-$peso.woff2")) . ') format("woff2")}'; }
+    return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>' . e($titolo) . '</title><style>' . $caratteri . '@media(max-width:480px){.c{padding:26px 20px!important}h1{font-size:27px!important}}</style></head>'
+        . '<body style="margin:0;background:#e6ece9"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 10px"><!--[if mso]><table role="presentation" width="600"><tr><td><![endif]--><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:22px;overflow:hidden;font-family:Titillium,\'Titillium Web\',Arial,Helvetica,sans-serif">'
+        . '<tr><td style="background:#045327"><img src="cid:testata@violi" alt="Violi Macchine" width="600" style="display:block;width:100%;height:auto;color:#fff;font-size:26px"></td></tr><tr><td class="c" style="padding:34px 40px"><h1 style="margin:0 0 10px;font-size:32px;line-height:1.2;font-weight:300;color:#045327;overflow-wrap:anywhere">' . e($titolo) . '</h1>' . $corpo
+        . '</td></tr><tr><td class="c" style="padding:24px 40px;background-color:#045327;background-image:linear-gradient(100deg,#045327,#007f72);font-size:15px;line-height:1.6;color:#d6e5dc">' . $piede . '</td></tr></table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>';
+}
+
+function email_titolo(string $t): string { return '<h2 style="margin:30px 0 12px;font-size:21px;font-weight:600;color:#045327">' . e($t) . '</h2>'; }
+
+function email_testo(string $html): string { return '<p style="margin:0 0 14px;font-size:17px;line-height:1.55;color:#3c4440;overflow-wrap:anywhere">' . $html . '</p>'; }
+
+function email_articoli(array $righe): string
+{
+    $h = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">';
+    $b = 'border-bottom:1px solid #dfe4e2;vertical-align:middle';
+    foreach ($righe as $r) {
+        $h .= '<tr><td width="76" style="padding:14px 0;' . $b . '">' . ($r['foto'] !== '' ? '<img src="cid:' . e($r['foto']) . '" width="64" height="64" alt="" style="display:block;border:1px solid #dfe4e2;border-radius:10px">' : '') . '</td><td style="padding:14px 10px;' . $b . ';overflow-wrap:anywhere"><div><a href="' . e($r['indirizzo']) . '" style="font-size:17px;font-weight:600;color:#1d2420;text-decoration:none">' . e($r['nome']) . '</a></div>';
+        foreach ($r['scelte'] as [$k, $v]) { $h .= '<div style="font-size:15px;color:#59625d">' . e("$k: $v") . '</div>'; }
+        if ($r['nota'] !== '') { $h .= '<div style="margin-top:4px;font-size:15px;color:#59625d">Nota: ' . e($r['nota']) . '</div>'; }
+        $h .= '</td><td align="right" style="padding:14px 0;' . $b . ';font-size:17px;font-weight:600;color:#045327;white-space:nowrap">' . e($r['quantita'] . "\u{a0}" . ($r['quantita'] === '1' && $r['unita'] === 'pezzi' ? 'pezzo' : $r['unita'])) . '</td></tr>';
     }
-    if ($dati) {
-        $h .= '<table style="border-collapse:collapse;width:100%;background:#eaf0ed;margin-top:18px">';
-        foreach ($dati as $k => $v) { if ($v !== '') { $h .= '<tr><td style="padding:7px 22px;width:170px;vertical-align:top">' . e($k) . '</td><td style="padding:7px 22px"><strong>' . nl2br(e($v), false) . '</strong></td></tr>'; } }
-        $h .= '</table>';
-    }
-    return $h . '</div>';
+    return $h . '</table>';
+}
+
+function email_dati(array $d): string
+{
+    $h = '<div style="padding:18px 20px;background-color:#eef5f1;background-image:linear-gradient(120deg,#e6f3ec,#fbf6e8);border-radius:16px;font-size:16px;line-height:1.6;color:#3c4440;overflow-wrap:anywhere"><strong style="font-size:19px;font-weight:600;color:#1d2420">' . e($d['nome']) . '</strong>';
+    foreach ([implode(', ', array_filter([$d['azienda'], $d['paese']])), $d['email'], $d['telefono']] as $v) { $h .= '<br>' . e($v); }
+    return $h . ($d['macchina'] !== '' ? '<br>Macchina: <strong style="font-weight:600;color:#1d2420">' . e($d['macchina']) . '</strong>' : '') . '</div>';
+}
+
+function email_passi(array $passi): string
+{
+    $colori = ['#045327;background-image:linear-gradient(135deg,#0b7a4b,#045327);color:#fff', '#007a68;background-image:linear-gradient(135deg,#0fa08f,#00695e);color:#fff', '#c29536;background-image:linear-gradient(135deg,#ecc56b,#c29536);color:#1d2420'];
+    $h = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">';
+    foreach ($passi as $i => [$t, $x]) { $h .= '<tr><td width="54" style="padding:8px 0;vertical-align:top"><div style="width:38px;height:38px;line-height:38px;border-radius:50%;background-color:' . $colori[$i % 3] . ';text-align:center;font-size:17px;font-weight:600">' . ($i + 1) . '</div></td><td style="padding:8px 0;font-size:16px;line-height:1.45;color:#59625d"><strong style="font-weight:600;color:#1d2420">' . e($t) . '</strong><br>' . e($x) . '</td></tr>'; }
+    return $h . '</table>';
+}
+
+function email_pulsante(string $testo, string $indirizzo, bool $pieno = false): string
+{
+    return '<a href="' . e($indirizzo) . '" style="display:inline-block;margin:0 8px 10px 0;padding:13px 24px;border-radius:30px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid #045327;' . ($pieno ? 'background-color:#045327;background-image:linear-gradient(100deg,#045327,#007f72);color:#fff' : 'background-color:#fff;color:#045327') . '">' . e($testo) . '</a>';
 }
 
 // Risponde [stato HTTP, messaggio per chi ha compilato]
@@ -128,7 +177,8 @@ function ricevi(string $corpo): array
     $p = fn(string $k, int $max = 120) => pulito($d[$k] ?? '', $max);
     $email = $p('email', 200);
     $preventivo = ($d['tipo'] ?? '') === 'preventivo';
-    $righe = $preventivo ? righe_preventivo($d['righe'] ?? null) : [];
+    $foto = [];
+    $righe = $preventivo ? righe_preventivo($d['righe'] ?? null, $foto) : [];
     $nome = $preventivo ? $p('nome') : trim($p('nome') . ' ' . $p('cognome'));
     $testo = pulito($d['messaggio'] ?? '', 5000, true);
     if ($nome === '' || $p('azienda') === '' || $p('telefono', 40) === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || ($d['privacy'] ?? false) !== true || ($preventivo ? !$righe : $testo === '')) {
@@ -139,18 +189,26 @@ function ricevi(string $corpo): array
     if (troppe_richieste($_SERVER['REMOTE_ADDR'] ?? '', 5, 600) || troppe_richieste('tutti', 60, 3600)) { return [429, 'Hai già inviato diverse richieste. Riprova tra dieci minuti o chiamaci.']; }
     $i = impostazioni();
     $numero = date('ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
-    $dati = ['Nome' => $nome, 'Azienda' => $p('azienda'), 'Email' => $email, 'Telefono' => $p('telefono', 40), 'Paese' => $p('paese'), 'Macchina' => $p('modello', 200), 'Messaggio' => $testo];
+    $dati = ['nome' => $nome, 'azienda' => $p('azienda'), 'paese' => $p('paese'), 'email' => $email, 'telefono' => $p('telefono', 40), 'macchina' => $p('modello', 200)];
     $quanti = count($righe) === 1 ? '1 articolo' : count($righe) . ' articoli';
-    $titolo = $preventivo ? "Richiesta di preventivo $numero" : "Messaggio dal sito $numero";
-    if (!spedisci($i['destinatario'], $preventivo ? "Preventivo $numero: {$dati['Azienda']}, $quanti" : "Messaggio $numero: {$dati['Azienda']}", email_html($titolo, 'Arrivata dallo store ricambi. Rispondendo a questa email scrivi direttamente al cliente.', $dati, $righe), $email, (string) $i['copia'])) {
+    $oggetto = $preventivo ? "Preventivo $numero: {$dati['azienda']}, $quanti" : "Messaggio $numero: {$dati['azienda']}";
+    $quando = new DateTime('now', new DateTimeZone('Europe/Rome'));
+    $corpo = email_testo("Numero $numero, " . $quando->format('d/m/Y') . ' alle ' . $quando->format('H:i') . '.') . email_dati($dati) . '<div style="height:20px"></div>'
+        . email_pulsante('Rispondi', 'mailto:' . rawurlencode($email) . '?subject=' . rawurlencode($preventivo ? "Violi Macchine: preventivo $numero" : "Violi Macchine: messaggio $numero"), true) . email_pulsante('Chiama', 'tel:' . preg_replace('/[^\d+]/', '', $dati['telefono']))
+        . ($righe ? email_titolo(count($righe) === 1 ? '1 articolo richiesto' : "$quanti richiesti") . email_articoli($righe) : '') . ($testo !== '' ? email_titolo('Messaggio') . email_testo(nl2br(e($testo), false)) : '');
+    if (!spedisci($i['destinatario'], $oggetto, email_html(($preventivo ? 'Richiesta da ' : 'Messaggio da ') . $dati['azienda'], $corpo, 'Avviso interno: non va al cliente.'), $email, (string) $i['copia'], $foto)) {
         error_log("Store Violi: email non accettata dal server per la richiesta $numero");
         return [502, $errore];
     }
     if ($preventivo) {
-        // La ricevuta va a un indirizzo scritto da chi compila: niente testi liberi, così nessuno può usarla per spedire altro
-        foreach ($righe as &$r) { $r['scelte'] = array_values(array_filter($r['scelte'], fn($s) => !preg_match('#https?:|www\.|\pL\.\pL{2,}|@#iu', $s[1]))); }
+        foreach ($righe as &$r) { $r['nota'] = senza_collegamenti($r['nota']); foreach ($r['scelte'] as &$s) { $s[1] = senza_collegamenti($s[1]); } unset($s); }
         unset($r);
-        spedisci($email, "Violi Macchine: abbiamo ricevuto la tua richiesta $numero", email_html("Richiesta $numero ricevuta", 'Grazie. Ti rispondiamo con prezzi e tempi. Ecco gli articoli che ci hai chiesto.', [], $righe, false), $i['destinatario']);
+        $dati = ['email' => $email] + array_map('senza_collegamenti', $dati);
+        $testo = senza_collegamenti($testo);
+        $corpo = email_testo("Il tuo numero è <strong style=\"font-weight:600;color:#1d2420\">$numero</strong>. Tienilo a portata di mano se ci chiami.") . email_titolo('Che cosa ci hai chiesto') . email_articoli($righe) . email_titolo('I tuoi dati') . email_dati($dati)
+            . ($testo !== '' ? email_titolo('Il tuo messaggio') . email_testo(nl2br(e($testo), false)) : '')
+            . email_titolo('Che cosa succede adesso') . email_passi([['Controlliamo i pezzi', 'Misure e macchina, per mandarti quelli giusti.'], ['Ti scriviamo prezzi e tempi', 'Se manca un dato, ti chiamiamo.'], ['Confermi', 'Basta rispondere alla nostra email.']]);
+        spedisci($email, "Violi Macchine: abbiamo ricevuto la tua richiesta $numero", email_html("Grazie {$dati['nome']}, la richiesta è arrivata.", $corpo, '<strong style="color:#fff;font-weight:600">Violi Macchine S.r.l.</strong><br>Via XXV Aprile 86, Monte San Savino (Arezzo)<br>Telefono +39 0575 810487'), $i['destinatario'], '', $foto);
     }
     return [200, $numero];
 }

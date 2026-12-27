@@ -27,8 +27,16 @@ P=[email.message_from_bytes(open(f,'rb').read(),policy=email.policy.default) for
 a,b=P;ta=a.get_body(('html',)).get_content();tb=b.get_body(('html',)).get_content()
 ok('destinatario',a['To']=='prova@example.test' and a['Reply-To']=='cliente@example.test',a['To']);ok('oggetto','Oro & Figli "Srl", 2 articoli' in a['Subject'],a['Subject'])
 ok('contenuto','Filiere in diamante' in ta and 'FALSO' not in ta and 'Finto' not in ta and '&lt;b&gt;nota' in ta and 'è urgente' in ta)
-ok('testo semplice','0,15 mm' in a.get_body(('plain',)).get_content());ok('ricevuta',b['To']=='cliente@example.test' and 'spam' not in tb and 'nota' not in tb and '0,15 mm' in tb)
-open(S+'email.html','w').write('<meta charset=utf-8><body style="margin:20px;background:#ccd">'+ta.replace('max-width:640px','max-width:640px;background:#fff'))
+ok('testo semplice','0,15 mm' in a.get_body(('plain',)).get_content());ok('ricevuta',b['To']=='cliente@example.test' and '0,15 mm' in tb and 'è urgente' in tb and 'VM/C10' in tb and 'nota' in tb and 'http' not in tb.split('</style>')[1].replace('href="http://127.0.0.1:8140/',''))
+imm=lambda x:{i['Content-ID'].strip('<>') for i in x.walk() if i.get_content_type()=='image/jpeg' and len(i.get_content())>1500}
+import re
+ok('immagini dentro',all(set(re.findall('cid:([^"]+)',t))==imm(x) and len(imm(x))>1 for x,t in((a,ta),(b,tb))),imm(a))
+import base64
+for x,t,f in((a,ta,'studio'),(b,tb,'cliente')):
+  for q in x.walk():
+    if q['Content-ID']: t=t.replace('cid:'+q['Content-ID'].strip('<>'),'data:image/jpeg;base64,'+base64.b64encode(q.get_content()).decode())
+  open(S+'email-'+f+'.html','w').write(t)
+open(S+'email.txt','w').write(b.get_body(('plain',)).get_content())
 pulisci();n=lambda **k:m({**B,**k})
 ok('senza email',n(email='x')[0]==422);ok('a capo nella email',n(email='a@b.it\r\nBcc: x@y.it')[0]==422);ok('senza privacy',n(privacy=False)[0]==422);ok('articolo inventato',n(righe=[{'articolo':'no','quantita':1}])[0]==422);ok('quantità negativa',n(righe=[{'articolo':'cesoia-vmc10','quantita':-1}])[0]==422);ok('dati strani',n(righe='x',nome=['a'])[0]==422)
 ok('altro sito',m(B,{'Origin':'http://male.test'})[0]==403);ok('non json',m(B,{'Content-Type':'text/plain'})[0]==403);ok('programma automatico',n(sito='x')[0]==200)

@@ -43,11 +43,17 @@ Due colonne: articoli con quantità e nota a sinistra, dati a destra.
 
 Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un piccolo calcolo su un codice firmato e usabile una volta; poi campo nascosto, 5 richieste in 10 minuti per indirizzo, 60 all'ora in tutto, al massimo 2 collegamenti nel testo. Un robot che usa un vero browser potrebbe passare: se succede, si aggiunge una domanda con le foto.
 
+## Email (`lib/invio.php`)
+
+- Testata scelta: **trafila a passaggi multipli stilizzata** (`assets/email/testata.jpg`, generatore in `docs/bozze/email.py`). La stessa grafica servirà alla risposta con i prezzi dal pannello.
+- Il cliente riceve articoli, scelte, note, i suoi dati e il messaggio. I testi scritti da chi compila non diventano collegamenti (`senza_collegamenti`), perché la ricevuta va a un indirizzo scritto da lui.
+- Testata e foto degli articoli viaggiano dentro l'email in JPG. Le foto richiedono la libreria grafica di PHP (GD) con WebP: senza, l'email parte senza foto.
+- Da provare: Gmail, Outlook, Apple Mail e consegna vera dal server.
+
 ## Bozze da valutare (`docs/bozze/`)
 
-- **Email**: scelta la testata con i cerchi; in valutazione anche quella con la trafila stilizzata. Il riepilogo al cliente riporta tutti i dati scritti, messaggio e note compresi (nel codice attuale non ancora: quando si aggiungono, togliere i collegamenti, perché la ricevuta va a un indirizzo scritto da chi compila). `email.py` è il generatore, con i percorsi della cartella di prova.
 - **Pannello**: risposta alla richiesta con prezzo per riga, totale automatico, consegna, validità, risposte pronte. Due disposizioni: dati del cliente di lato, oppure email dal vivo. I prezzi sono inventati: lo store non ne ha.
-- **Home**: foto e macchina 3D che si alternano (`macchina.js`, 6 KB compressi, senza librerie; senza WebGL2 resta la foto). `python3 docs/bozze/home-3d.py CARTELLA_ESPORTATA`.
+- **Home**: foto, macchina 3D e marchio 3D che si alternano (`macchina.js`, senza librerie; senza WebGL2 resta la foto). `python3 docs/bozze/home-3d.py CARTELLA_ESPORTATA`.
 
 ## Privacy e cookie: cosa c'è su violimacchine.it (letto il 27 dicembre 2026)
 
