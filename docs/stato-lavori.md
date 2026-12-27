@@ -10,9 +10,15 @@ Le decisioni sono in `CLAUDE.md`, il funzionamento in `README.md`.
 
 ## Home: scelta fatta
 
-Categorie come foto con titolo e sottocategorie sopra, 8 ricambi in griglia, tre passi in una fascia bassa. Le bozze scartate restano nella storia Git, in `docs/proposte-home/`.
+Categorie come foto con titolo e sottocategorie sopra, 8 ricambi in griglia, poi «Non sai come si chiama il pezzo?». Le bozze scartate restano nella storia Git, in `docs/proposte-home/`.
 
-«I ricambi più richiesti» legge `in_evidenza` in `dati/catalogo.json`. L'elenco è **provvisorio, scelto a mano**: non ci sono ancora dati di visite o richieste. Prima della messa online va confermato dal cliente, oppure va cambiato il titolo. Il pannello lo ordinerà da solo, con possibilità di fissare gli articoli.
+«Ricambi in evidenza» legge `in_evidenza` in `dati/catalogo.json`. L'elenco è provvisorio: si sceglierà dal pannello, che suggerirà gli articoli più richiesti e visitati.
+
+«Non sai come si chiama il pezzo?»: a sinistra la macchina porta ai suoi ricambi (solo macchine con articoli), a destra si manda una foto con la propria email. La foto si rimpicciolisce nel browser (1600 px), il server la ridisegna (serve GD) e la spedisce al destinatario; niente viene salvato. Stesso controllo «Sono una persona» degli altri moduli.
+
+## Documenti nelle schede
+
+Campo facoltativo `allegati` di un articolo: `[{"nome": {"it": "Scheda tecnica"}, "file": "scheda.pdf"}]`, con i file in `assets/allegati/`. Compaiono sotto «Aggiungi al preventivo» con tipo e peso. I documenti li manda l'utente.
 
 ## Shop: scelta fatta
 
@@ -58,7 +64,7 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 
 ## Bozze da valutare (`docs/bozze/`)
 
-- **Home, «Non sai come si chiama il pezzo?»** (`aiuto.php`): domande guidate, riconoscimento dalle foto, oppure macchina più invio di una foto. La terza richiede l’invio di allegati, da aggiungere a `lib/invio.php` con privacy e controllo «Sono una persona».
+- **Mappa «Violi Macchine nel mondo»** (`mappa.html`): globo che gira oppure mappa piana, senza librerie. Paesi e numeri sono inventati. Terre emerse: Natural Earth, pubblico dominio.
 - **Pannello**, risposta a una richiesta: contatti del cliente in alto, articoli chiesti, risposte pronte, messaggio e preventivo in allegato (file preparato con il programma del cliente, salvato con la richiesta), con l’email dal vivo di lato. Niente prezzi.
 
 ## Privacy e cookie: cosa c'è su violimacchine.it (letto il 27 dicembre 2026)
@@ -72,13 +78,17 @@ Antispam senza servizi esterni né cookie: «Sono una persona» fa partire un pi
 Prima si finisce il sito pubblico; il pannello si comincia dopo, insieme all'utente e avvisandolo.
 
 Sito pubblico:
-1. Home: al posto dei tre passi, «Non sai come si chiama il pezzo?», che guida da lavorazione e macchina ai ricambi, o alla richiesta con modello e foto.
-2. News ed eventi: decidere se rimandare al sito ufficiale o riportarle.
-3. Cosa prendere da mechanicalparts: `docs/confronto-mechanicalparts.md`.
-4. Mappa 3D dei clienti nel mondo: servono i numeri per Paese.
-5. Zip, prova sul server (invio vero, PHP 8.5) e su telefoni veri.
+1. Mappa dei clienti: scegliere la grafica e la posizione; servono i numeri veri per Paese.
+2. Documenti da inserire nelle schede, quando arrivano.
+3. Zip, prova sul server (invio vero, PHP 8.5) e su telefoni veri.
 
 Poi: pannello con MySQL e «Allinea». Alla fine: privacy e cookie, controlli e messa online (togliere o aggiornare `SITO_DI_PROVA`).
+
+Pannello, richieste già fatte:
+- Catalogo molto dettagliato: modifiche, spostamenti, foto, parametri, documenti, stato pubblicato o sospeso.
+- Vista di confronto: articoli pubblicati, sospesi e **mancanti rispetto a mechanicalparts**, ben evidenziati, per capire con il cliente se hanno cambiato nome o non si usano più. Partenza: i 23 di `docs/confronto-mechanicalparts.md`.
+- Ricambi in evidenza scelti a mano, con suggerimenti dalle statistiche (più richiesti, più visitati).
+- Preventivo allegato alla risposta; i prezzi non si gestiscono.
 
 ## Da chiedere al cliente
 

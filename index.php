@@ -27,7 +27,7 @@ if ($percorso === 'invia' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && inv
     exit(json_encode(['prova' => nuova_prova(), 'zeri' => DIFFICOLTA]));
 }
 if ($percorso === 'invia' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-    [$stato, $testo] = ricevi((string) file_get_contents('php://input', false, null, 0, 200001));
+    [$stato, $testo] = ricevi((string) file_get_contents('php://input', false, null, 0, 3000001));
     http_response_code($stato);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');

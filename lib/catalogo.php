@@ -162,3 +162,16 @@ function indice(): string
     }
     return 'window.INDICE=' . json_encode($righe, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ';';
 }
+
+// Documenti da scaricare, facoltativi: "allegati": [{"nome": {"it": "Scheda tecnica"}, "file": "scheda.pdf"}], con i file in assets/allegati/
+function allegati(array $a): array
+{
+    $r = [];
+    foreach ($a['allegati'] ?? [] as $x) {
+        $file = dirname(__DIR__) . '/assets/allegati/' . basename($x['file']);
+        if (!is_file($file)) { continue; }
+        $k = max(1, (int) round(filesize($file) / 1024));
+        $r[] = ['file' => basename($file), 'nome' => $x['nome'], 'tipo' => strtoupper(pathinfo($file, PATHINFO_EXTENSION)), 'peso' => $k < 1000 ? "$k KB" : number_format($k / 1024, 1, ',', '') . ' MB'];
+    }
+    return $r;
+}

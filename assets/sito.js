@@ -160,7 +160,17 @@ const primi32 = testo => {
 const attesa = ms => new Promise(ok => setTimeout(ok, ms));
 const risolvi = async (prova, zeri) => { for (let n = 0; ; n++) { if (primi32(prova + '.' + n) >>> 32 - zeri === 0) return n; if (n % 1500 === 1499) await attesa(0); } };
 
-// Invio di preventivo e contatti: se qualcosa va storto non si perde ciò che è stato scritto
+// Home: dalla macchina ai suoi ricambi
+uno('[data-vai]')?.addEventListener('submit', e => { e.preventDefault(); location.href = uno('select', e.target).value; });
+
+// La foto si rimpicciolisce nel browser: parte in fretta anche dal telefono
+const riduci = async f => {
+  const i = new Image(); i.src = URL.createObjectURL(f);
+  try { await i.decode(); const r = Math.min(1, 1600 / Math.max(i.naturalWidth, i.naturalHeight)), t = document.createElement('canvas'); t.width = Math.round(i.naturalWidth * r); t.height = Math.round(i.naturalHeight * r); const x = t.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, t.width, t.height); x.drawImage(i, 0, 0, t.width, t.height); return t.toDataURL('image/jpeg', .82); }
+  finally { URL.revokeObjectURL(i.src); }
+};
+
+// Invio di preventivo, contatti e foto: se qualcosa va storto non si perde ciò che è stato scritto
 for (const m of tutti('[data-invia]')) {
   const tasto = uno('button:not([type])', m), esito = uno('.esito', m), c = m.elements, scritta = tasto.textContent, attivo = 'attivo' in m.dataset;
   tasto.disabled = !attivo;
@@ -173,16 +183,23 @@ for (const m of tutti('[data-invia]')) {
     m.addEventListener('focusin', () => chiedi().catch(() => { codice = undefined; }), { once: true });
     umano.addEventListener('change', () => { if (!umano.checked) { stato.textContent = ''; return; } stato.textContent = '(controllo in corso…)'; verifica().then(() => { if (umano.checked) stato.textContent = '(verificato)'; }, () => { azzera(); stato.textContent = '(collegamento non riuscito, riprova)'; }); });
   }
+  const file = uno('[data-foto]', m); let scatto = '';
+  if (file) {
+    const vedi = uno('.carica img', m), testo = uno('.carica strong', m), nota = uno('.carica span', m), prima = [testo.textContent, nota.textContent];
+    const mostra = (foto, a, b) => { scatto = foto; vedi.hidden = !foto; if (foto) vedi.src = foto; testo.textContent = a; nota.textContent = b; };
+    m.addEventListener('reset', () => mostra('', ...prima));
+    file.addEventListener('change', async () => { const f = file.files[0]; if (!f) return mostra('', ...prima); try { mostra(await riduci(f), 'Cambia foto', 'Foto pronta'); } catch { file.value = ''; mostra('', prima[0], 'Questa foto non si apre: scegline un’altra'); } });
+  }
   if (c.email2) { const uguali = () => c.email2.setCustomValidity(c.email2.value && c.email2.value.trim() !== c.email.value.trim() ? 'Le due email non sono uguali.' : ''); c.email.addEventListener('input', uguali); c.email2.addEventListener('input', uguali); }
   m.addEventListener('submit', async e => {
     e.preventDefault(); if (!attivo || tasto.disabled) return;
-    const dati = Object.fromEntries(new FormData(m)); dati.privacy = c.privacy.checked; dati.tipo = m.dataset.invia; if (prev) dati.righe = leggi();
+    const dati = Object.fromEntries(new FormData(m)); dati.privacy = c.privacy.checked; dati.tipo = m.dataset.invia; if (prev) dati.righe = leggi(); if (file) dati.foto = scatto;
     tasto.disabled = true; tasto.textContent = 'Invio in corso…'; esito.hidden = true;
     let r; try { Object.assign(dati, await verifica()); r = await (await fetch(radice + 'invia', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) })).json(); if (!r.ok && !r.campi) azzera(); } catch { azzera(); r = { ok: false, testo: 'Collegamento non riuscito. La tua richiesta è ancora qui: riprova tra poco.' }; }
     tasto.disabled = false; tasto.textContent = scritta;
     if (!r.ok) { esito.className = esito.className.replace(' bene', ''); esito.textContent = r.testo; esito.hidden = false; return; }
     m.reset(); azzera();
-    if (!prev) { esito.classList.add('bene'); esito.textContent = 'Messaggio inviato, numero ' + r.testo + '. Ti ricontattiamo prima possibile.'; esito.hidden = false; return; }
+    if (!prev) { esito.classList.add('bene'); esito.textContent = (file ? 'Foto inviata, numero ' : 'Messaggio inviato, numero ') + r.testo + '. Ti ricontattiamo prima possibile.'; esito.hidden = false; return; }
     salva([]); uno('.due', prev).hidden = true;
     const fatto = uno('.inviata', prev); uno('[data-numero]', prev).textContent = r.testo; fatto.hidden = false; fatto.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: 'instant' });
   });

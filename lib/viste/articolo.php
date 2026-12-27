@@ -47,6 +47,7 @@ ob_start(); if ($a['dati']) { ?><section class="tecnici"><h2>Dati tecnici</h2><d
         </div>
       </form>
       <?php if ($a['condizioni']) { ?><ul class="condizioni"><?php foreach ($a['condizioni'] as $x) { ?><li><?= e(tr($x)) ?></li><?php } ?></ul><?php } ?>
+      <?php if ($allegati = allegati($a)) { ?><section class="allegati"><h2>Documenti</h2><?php foreach ($allegati as $x) { ?><a href="<?= risorsa('allegati/' . rawurlencode($x['file'])) ?>" target="_blank"><b><?= e($x['tipo']) ?></b><span><?= e(tr($x['nome'])) ?> <small>(<?= e($x['peso']) ?>)</small></span></a><?php } ?></section><?php } ?>
       <p class="dubbio">Non sai se va bene per la tua macchina? Indica il modello nella richiesta: lo verifichiamo noi.</p>
     </div>
   </div>

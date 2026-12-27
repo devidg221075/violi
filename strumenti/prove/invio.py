@@ -44,3 +44,18 @@ ok('nessuna email partita',not glob.glob(S+'posta/*'));n(azienda='A\r\nBcc: x@y.
 pulisci();v=[m(B)[0] for _ in range(6)];ok('limite',v==[200]*5+[429],v);pulisci()
 open(S+'rotta','w');ok('posta guasta',m(B)[0]==502);os.remove(S+'rotta');pulisci()
 c={**B,'tipo':'contatto','cognome':'Bianchi'};del c['righe'];r=m(c);ok('contatto',r[0]==200 and len(glob.glob(S+'posta/*'))==1,r);pulisci()
+
+import io
+from PIL import Image
+def jpg(w=900,h=600,f='JPEG'):
+  b=io.BytesIO();Image.effect_noise((w,h),40).convert('RGB').save(b,f);return b.getvalue()
+u=lambda b,t='jpeg':f'data:image/{t};base64,'+base64.b64encode(b).decode()
+F={'tipo':'foto','email':'cliente@example.test','modello':'VM/C10 www.x.it','privacy':True,'foto':u(jpg()+b'<?php echo 1;')}
+r=m(F);q=[email.message_from_bytes(open(f,'rb').read(),policy=email.policy.default) for f in glob.glob(S+'posta/*')];ok('foto',r[0]==200 and len(q)==1,r)
+x=[i for i in q[0].walk() if i['Content-ID']=='<pezzo@violi>'];ok('foto ridisegnata',len(x)==1 and b'<?php' not in x[0].get_content() and Image.open(io.BytesIO(x[0].get_content())).size==(900,600));ok('foto, rispondi al cliente',q[0]['Reply-To']=='cliente@example.test' and q[0]['To']=='prova@example.test' and 'tel:' not in q[0].get_body(('html',)).get_content())
+t=q[0].get_body(('html',)).get_content()
+for i in q[0].walk():
+  if i['Content-ID']: t=t.replace('cid:'+i['Content-ID'].strip('<>'),'data:image/jpeg;base64,'+base64.b64encode(i.get_content()).decode())
+open(S+'email-foto.html','w').write(t);pulisci()
+for n_,k in(('assente',''),('non immagine',u(b'<?php echo 1;')),('png camuffato',u(jpg(f='PNG'))),('troppo grande',u(jpg(2100,60))),('non testo',['a'])): ok('foto '+n_,m({**F,'foto':k})[0]==422)
+ok('foto senza privacy',m({**F,'privacy':False})[0]==422);ok('foto senza controllo',m(F,p={})[0]==409);ok('troppo pesante',m({**F,'foto':'x'*3000001})[0]==400);ok('nessuna foto partita',not glob.glob(S+'posta/*'));pulisci()
