@@ -1,6 +1,12 @@
-<?php $v = voci($a); $prima = categoria($a['categorie'][0] ?? ''); ?>
+<?php
+$c = categoria($a['categorie'][0]);
+$passi = ['negozio' => 'Shop'];
+if ($c && $c['padre']) { $p = categoria($c['padre']); $passi[indirizzo_categoria($p)] = tr($p['nome']); }
+if ($c) { $passi[indirizzo_categoria($c)] = tr($c['nome']); }
+$simili = array_slice(array_diff_key(articoli_in($a['categorie'][0]), [$a['codice'] => 1], gruppo($a)), 0, 4, true);
+?>
 <div class="largo blocco">
-  <?= vista('briciole', ['passi' => ['ricambi' => 'Ricambi'] + ($prima ? ['ricambi/' . $prima['codice'] => tr($prima['nome'])] : []), 'ora' => tr($a['nome'])]) ?>
+  <?= vista('briciole', ['passi' => $passi, 'ora' => tr($a['nome'])]) ?>
   <div class="articolo">
     <div class="galleria">
       <div class="grande"><?= immagine($a['foto'][0] ?? null, tr($a['nome']), true) ?></div>
@@ -8,29 +14,30 @@
     </div>
     <div>
       <h1><?= e(tr($a['nome'])) ?></h1>
-      <p class="guida"><?= e(tr($a['descrizione'])) ?></p>
-      <?php if ($a['dati']) { ?><dl class="dati"><?php foreach ($a['dati'] as $d) { ?><div><dt><?= e(tr($d['nome'])) ?></dt><dd><?= e(tr($d['valore'])) ?></dd></div><?php } ?></dl><?php } ?>
-      <form class="scelta" data-articolo="<?= e($a['codice']) ?>" data-nome="<?= e(tr($a['nome'])) ?>" data-foto="<?= e($a['foto'][0]['file'] ?? '') ?>" data-unita="<?= e($a['unita']) ?>" action="<?= url('preventivo') ?>">
-        <?php if ($v) { ?>
-        <fieldset><legend><?= e(tr($a['varianti']['etichetta'])) ?></legend><div class="versioni">
-          <?php foreach ($v as $x) { ?><label><input type="radio" name="versione" value="<?= e($x['codice']) ?>" data-nome="<?= e(tr($x['nome'])) ?>" required><span><b><?= e(tr($x['nome'])) ?></b><?php foreach ($x['dati'] as $d) { ?><small><?= e(tr($d['nome'])) ?>: <?= e(tr($d['valore'])) ?></small><?php } ?></span></label><?php } ?>
-        </div></fieldset>
-        <?php } foreach ($a['parametri'] as $p) { $id = 'p-' . $p['codice']; if ($p['tipo'] === 'scelta') { ?>
-        <fieldset data-parametro="<?= e(tr($p['nome'])) ?>"><legend><?= e(tr($p['nome'])) ?></legend><div class="versioni strette">
-          <?php foreach ($p['opzioni'] as $o) { ?><label><input type="radio" name="<?= e($id) ?>" value="<?= e(tr($o)) ?>" required><span><b><?= e(tr($o)) ?></b></span></label><?php } ?>
-        </div></fieldset>
+      <?php if ($g = gruppo($a)) { ?><div class="versioni gemelli"><span class="etichetta"><?= e(tr($a['gruppo']['etichetta'])) ?></span><?php foreach ($g as $x) { ?><a href="<?= url(indirizzo_articolo($x)) ?>"<?= $x['codice'] === $a['codice'] ? ' aria-current="page"' : '' ?>><?= e(tr($x['gruppo']['voce'])) ?></a><?php } ?></div><?php } ?>
+      <form class="scelta" data-articolo="<?= e($a['codice']) ?>" data-nome="<?= e(tr($a['nome'])) ?>" data-foto="<?= e($a['foto'][0]['file'] ?? '') ?>" data-unita="<?= e($a['unita']) ?>" action="<?= url('richiedi-preventivo') ?>">
+        <?php foreach ($a['opzioni'] as $o) { $id = 'o-' . $o['codice']; $attr = 'data-opzione="' . e(tr($o['nome'])) . '" data-misura="' . e($o['unita'] ?? '') . '"' . ($o['obbligatoria'] ? ' data-obbligatoria' : '') . ($o['separa'] ? ' data-separa' : '');
+        if ($o['tipo'] === 'scelta') { ?>
+        <fieldset <?= $attr ?>><legend><?= e(tr($o['nome'])) ?><?php if ($o['multipla']) { ?> <small>anche più di uno</small><?php } ?></legend><div class="versioni">
+          <?php foreach ($o['voci'] as $v) { ?><label><input type="<?= $o['multipla'] ? 'checkbox' : 'radio' ?>" name="<?= e($id) ?>" value="<?= e(tr($v)) ?>"<?= $o['multipla'] ? '' : ' required' ?>><span><?= e(tr($v)) ?></span></label><?php } ?>
+        </div><?php if ($o['altra']) { ?><p class="campo altra"><label for="<?= e($id) ?>-altra"><?= e(tr($o['altra'])) ?></label><input id="<?= e($id) ?>-altra" type="text" data-altra></p><?php } ?></fieldset>
         <?php } else { ?>
-        <p class="campo" data-parametro="<?= e(tr($p['nome'])) ?>" data-misura="<?= e($p['unita'] ?? '') ?>"><label for="<?= e($id) ?>"><?= e(tr($p['nome'])) ?><?= isset($p['unita']) ? ' (' . e($p['unita']) . ')' : '' ?></label>
-          <input id="<?= e($id) ?>" name="<?= e($id) ?>" type="<?= $p['tipo'] === 'numero' ? 'number' : 'text' ?>"<?php if ($p['tipo'] === 'numero') { ?> step="any" inputmode="decimal" min="<?= e($p['min'] ?? 0) ?>"<?= isset($p['max']) ? ' max="' . e($p['max']) . '"' : '' ?><?php } ?><?= $p['nota'] ? ' aria-describedby="' . e($id) . '-n"' : '' ?>>
-          <?php if ($p['nota']) { ?><small id="<?= e($id) ?>-n"><?= e(tr($p['nota'])) ?></small><?php } ?></p>
+        <p class="campo" <?= $attr ?>><label for="<?= e($id) ?>"><?= e(tr($o['nome'])) ?><?= $o['unita'] && $o['tipo'] !== 'elenco' ? ' (' . e($o['unita']) . ')' : '' ?></label>
+        <?php if ($o['tipo'] === 'elenco') { ?><select id="<?= e($id) ?>"<?= $o['obbligatoria'] ? ' required' : '' ?>><option value="">Seleziona</option><?php foreach ($o['voci'] as $v) { ?><option><?= e(tr($v)) ?></option><?php } ?></select>
+        <?php } else { ?><input id="<?= e($id) ?>" type="<?= $o['tipo'] === 'numero' ? 'number' : 'text' ?>"<?= $o['tipo'] === 'numero' ? ' step="any" min="0.01" inputmode="decimal"' : '' ?><?= $o['obbligatoria'] ? ' required' : '' ?>><?php } ?></p>
         <?php } } ?>
-        <?php if ($a['condizioni']) { ?><ul class="condizioni"><?php foreach ($a['condizioni'] as $c) { ?><li><?= e(tr($c)) ?></li><?php } ?></ul><?php } ?>
-        <div class="invio"><p class="campo"><label for="quantita">Quantità (<?= e($a['unita']) ?>)</label><input id="quantita" name="quantita" type="number" min="1" step="<?= $a['unita'] === 'm²' ? 'any' : '1' ?>" value="1" inputmode="numeric" required></p>
+        <div class="invio"><p class="campo"><label for="quantita">Quantità (<?= e($a['unita']) ?>)</label><input id="quantita" name="quantita" type="number" min="<?= $a['unita'] === 'm²' ? '0.01' : '1' ?>" step="<?= $a['unita'] === 'm²' ? 'any' : '1' ?>" value="1" inputmode="numeric" required></p>
         <button class="bottone">Aggiungi al preventivo</button></div>
       </form>
-      <?php if (array_filter(array_map('macchina', $a['macchine']))) { ?><h2 class="titoletto">Usato su</h2>
-      <ul><?php foreach ($a['macchine'] as $c) { if ($m = macchina($c)) { ?><li><a class="freccia" href="<?= url('macchine/' . $c) ?>"><?= e(tr($m['nome'])) ?></a></li><?php } } ?></ul><?php } ?>
+      <?php if ($a['condizioni']) { ?><ul class="condizioni"><?php foreach ($a['condizioni'] as $x) { ?><li><?= e(tr($x)) ?></li><?php } ?></ul><?php } ?>
+      <h2 class="titoletto">Descrizione</h2>
+      <p><?= e(tr($a['descrizione'])) ?></p>
+      <?php if ($a['dati']) { ?><h2 class="titoletto">Dati tecnici</h2><dl class="dati"><?php foreach ($a['dati'] as $d) { ?><div><dt><?= e(tr($d['nome'])) ?></dt><dd><?= e(tr($d['valore'])) ?></dd></div><?php } ?></dl><?php } ?>
       <p>Non sai se va bene per la tua macchina? Indica il modello nella richiesta: lo verifichiamo noi.</p>
     </div>
   </div>
+  <?php if ($simili) { ?><h2 class="titoletto">Altri ricambi: <?= e(minuscola(tr($c['nome']))) ?></h2><ul class="griglia"><?php foreach ($simili as $x) { echo vista('scheda-articolo', ['a' => $x]); } ?></ul><?php } ?>
 </div>
+<?php if (Contesto::$base !== '') { $l = []; $n = 1; foreach (['' => 'Home'] + $passi + [indirizzo_articolo($a) => tr($a['nome'])] as $u => $nome) { $l[] = ['@type' => 'ListItem', 'position' => $n++, 'name' => $nome, 'item' => assoluto($u)]; } ?>
+<script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $l], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
+<?php } ?>

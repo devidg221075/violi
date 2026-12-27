@@ -1,6 +1,6 @@
 <?php
 /*
- * Il catalogo: unico punto da cui le pagine leggono macchine, categorie e articoli.
+ * Il catalogo: unico punto da cui le pagine leggono categorie e articoli.
  * Oggi legge dati/catalogo.json; con il pannello leggerà il database, senza cambiare le pagine.
  */
 
@@ -12,7 +12,7 @@ function catalogo(): array
         if (!is_array($c)) {
             throw new RuntimeException('dati/catalogo.json non è leggibile: ' . json_last_error_msg());
         }
-        foreach (['categorie', 'macchine', 'articoli'] as $k) {
+        foreach (['categorie', 'articoli'] as $k) {
             $c[$k] = array_column(array_filter($c[$k], function ($x) {
                 return $x['visibile'];
             }), null, 'codice');
@@ -26,24 +26,9 @@ function categorie(): array
     return catalogo()['categorie'];
 }
 
-function macchine(): array
-{
-    return catalogo()['macchine'];
-}
-
 function articoli(): array
 {
     return catalogo()['articoli'];
-}
-
-function macchina(string $codice): ?array
-{
-    return macchine()[$codice] ?? null;
-}
-
-function articolo(string $codice): ?array
-{
-    return articoli()[$codice] ?? null;
 }
 
 function categoria(string $codice): ?array
@@ -51,75 +36,111 @@ function categoria(string $codice): ?array
     return categorie()[$codice] ?? null;
 }
 
-function articoli_in(string $categoria): array
+function articolo(string $codice): ?array
+{
+    return articoli()[$codice] ?? null;
+}
+
+// Senza padre: le categorie principali
+function sottocategorie(?string $padre = null): array
+{
+    return array_filter(categorie(), function ($c) use ($padre) {
+        return $c['padre'] === $padre;
+    });
+}
+
+// Gli articoli messi proprio in questa categoria
+function articoli_di(string $categoria): array
 {
     return array_filter(articoli(), function ($a) use ($categoria) {
         return in_array($categoria, $a['categorie'], true);
     });
 }
 
-// Per la home: un articolo per lavorazione, poi un secondo giro, senza ripetizioni
-function articoli_in_vista(int $quanti, array $foto_gia_viste = []): array
+// Gli articoli della categoria e delle sue sottocategorie, ognuno una volta sola
+function articoli_in(string $categoria): array
 {
-    $scelti = [];
-    for ($giro = 0; $giro < 9 && count($scelti) < $quanti; $giro++) {
-        foreach (categorie() as $c) {
-            foreach (articoli_in($c['codice']) as $k => $a) {
-                if (!isset($scelti[$k]) && $a['foto'] && !in_array($a['foto'][0]['file'], $foto_gia_viste, true)) {
-                    $scelti[$k] = $a;
-                    break;
-                }
-            }
-        }
+    $tutti = articoli_di($categoria);
+    foreach (sottocategorie($categoria) as $s) {
+        $tutti += articoli_in($s['codice']);
     }
-    return array_slice($scelti, 0, $quanti, true);
+    return $tutti;
 }
 
-function articoli_di(string $macchina): array
+function indirizzo_categoria(array $c): string
 {
-    return array_filter(articoli(), function ($a) use ($macchina) {
-        return in_array($macchina, $a['macchine'], true);
+    $pezzi = [$c['codice']];
+    while ($c['padre'] !== null && ($c = categoria($c['padre']))) {
+        array_unshift($pezzi, $c['codice']);
+    }
+    return 'categoria-prodotto/' . implode('/', $pezzi);
+}
+
+function indirizzo_articolo(array $a): string
+{
+    return 'prodotto/' . $a['codice'];
+}
+
+// Gli articoli uguali in un'altra misura o per un altro modello
+function gruppo(array $a): array
+{
+    return !$a['gruppo'] ? [] : array_filter(articoli(), function ($x) use ($a) {
+        return $x['gruppo'] && $x['gruppo']['codice'] === $a['gruppo']['codice'];
     });
 }
 
-function voci(array $a): array
+function quanti(int $n): string
 {
-    return array_filter($a['varianti']['voci'] ?? [], function ($v) {
-        return $v['visibile'];
-    });
+    return $n === 1 ? '1 articolo' : $n . ' articoli';
 }
 
-// La foto della macchina; se manca, quella del suo primo ricambio
-function foto_macchina(array $m): ?array
+// La riga sotto il nome: che cosa si può scegliere, oppure il primo dato utile
+function in_breve(array $a): string
 {
-    if ($m['foto']) {
-        return $m['foto'];
-    }
-    foreach (articoli_di($m['codice']) as $a) {
-        if ($a['foto']) {
-            return $a['foto'][0];
+    foreach ($a['opzioni'] as $o) {
+        $n = count($o['voci']);
+        if ($n > 3) {
+            return $n . ' ' . ($o['codice'] === 'diametro' ? 'diametri' : 'modelli') . ' a scelta';
         }
+        if ($n) {
+            return implode(' · ', array_map('tr', $o['voci']));
+        }
+        return tr($o['nome']) . ' su misura';
     }
-    return null;
+    return $a['dati'] ? tr($a['dati'][0]['nome']) . ': ' . tr($a['dati'][0]['valore']) : '';
 }
 
-// Le parole con cui si trova un articolo: nome, misure, modelli e macchine
+// Le parole con cui si trova un articolo: nome, misure, modelli e categorie
 function parole(array $a): string
 {
     $p = [tr($a['nome']), tr($a['descrizione'])];
-    foreach (voci($a) as $v) {
-        $p[] = tr($v['nome']) . ' ' . implode(' ', $v['modelli']);
-    }
     foreach ($a['dati'] as $d) {
-        $p[] = tr($d['valore']);
+        $p[] = tr($d['nome']) . ' ' . tr($d['valore']);
     }
-    foreach ($a['macchine'] as $c) {
-        if ($m = macchina($c)) {
-            $p[] = tr($m['nome']) . ' ' . implode(' ', $m['modelli']);
+    foreach ($a['opzioni'] as $o) {
+        $p[] = tr($o['nome']);
+        if (count($o['voci']) < 20) {
+            $p[] = implode(' ', array_map('tr', $o['voci']));
         }
     }
-    foreach ($a['origine'] as $o) {
-        $p[] = $o['nome'];
+    foreach ($a['categorie'] as $c) {
+        for ($x = categoria($c); $x; $x = $x['padre'] ? categoria($x['padre']) : null) {
+            $p[] = tr($x['nome']);
+        }
     }
     return implode(' ', $p);
+}
+
+// L'elenco leggero che serve ai suggerimenti della ricerca, scaricato solo quando qualcuno inizia a cercare
+function indice(): string
+{
+    $righe = [];
+    foreach (articoli() as $a) {
+        $c = categoria($a['categorie'][0]);
+        $righe[] = [indirizzo_articolo($a), tr($a['nome']), $c ? tr($c['nome']) : '', $a['foto'][0]['file'] ?? '', parole($a)];
+    }
+    foreach (categorie() as $c) {
+        $righe[] = [indirizzo_categoria($c), tr($c['nome']), 'Categoria, ' . quanti(count(articoli_in($c['codice']))), $c['foto']['file'] ?? '', tr($c['nome']) . ' ' . implode(' ', $c['modelli'])];
+    }
+    return 'window.INDICE=' . json_encode($righe, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ';';
 }

@@ -9,7 +9,8 @@ require __DIR__ . '/catalogo.php';
 final class Contesto
 {
     public static $lingua = 'it';
-    public static $radice = '';     // «../» ripetuto fino alla cartella del sito
+    public static $base = '';       // cartella del sito, per esempio «/»; vuota quando si esporta l'anteprima
+    public static $radice = '';     // inizio dei collegamenti: la cartella del sito, oppure «../» ripetuto
     public static $file = '';       // «index.html» quando si esporta l'anteprima
     public static $percorso = '';
 }
@@ -41,8 +42,16 @@ function tr($campo): string
 function url(string $percorso = '', string $domanda = ''): string
 {
     $lingua = Contesto::$lingua === array_key_first(LINGUE) ? '' : Contesto::$lingua . '/';
-    $u = Contesto::$radice . $lingua . ($percorso === '' ? '' : trim($percorso, '/') . '/') . Contesto::$file;
-    return e(($u === '' ? './' : $u) . $domanda);
+    $u = trim($lingua . trim($percorso, '/'), '/');
+    $u = Contesto::$radice . $u . (Contesto::$file !== '' ? ($u === '' ? '' : '/') . Contesto::$file : '');
+    return e($u . $domanda);
+}
+
+// Indirizzo completo, per i motori di ricerca
+function assoluto(string $percorso): string
+{
+    $https = ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+    return ($https ? 'https://' : 'http://') . ($_SERVER['HTTP_HOST'] ?? 'localhost') . Contesto::$base . $percorso;
 }
 
 function risorsa(string $file): string
@@ -67,62 +76,63 @@ function vista(string $nome, array $dati = []): string
     return (string) ob_get_clean();
 }
 
-// Gli indirizzi dello store WordPress portano alle pagine nuove
+// Gli indirizzi sono gli stessi dello store WordPress: qui solo quelli che cambiano
 function vecchio_indirizzo(string $percorso): ?string
 {
-    if (strpos($percorso, 'prodotto/') === 0) {
-        foreach (articoli() as $a) {
-            foreach ($a['origine'] as $o) {
-                if ($o['indirizzo'] === $percorso) {
-                    return 'ricambi/' . $a['codice'] . '/';
-                }
-            }
-        }
-        return 'ricambi/';
-    }
     $vecchi = require __DIR__ . '/vecchi-indirizzi.php';
-    if (isset($vecchi[$percorso])) {
-        return $vecchi[$percorso];
+    return $vecchi[$percorso] ?? null;
+}
+
+const PAGINE = [
+    '' => 'home',
+    'negozio' => 'negozio',
+    'richiedi-preventivo' => 'preventivo',
+    'azienda-macchinari-orafi-recupero-metalli-preziosi-industrie' => 'azienda',
+    'contatti' => 'contatti',
+];
+
+function indirizzi(): array
+{
+    return array_merge(array_keys(PAGINE), array_map('indirizzo_categoria', array_values(categorie())), array_map('indirizzo_articolo', array_values(articoli())));
+}
+
+function mappa_del_sito(): string
+{
+    $x = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+    foreach (indirizzi() as $i) {
+        if ($i !== 'richiedi-preventivo') {
+            $x .= '<url><loc>' . e(assoluto($i)) . '</loc></url>';
+        }
     }
-    if (strpos($percorso, 'categoria-prodotto/') === 0) {
-        $c = explode('/', $percorso)[1];
-        return categoria($c) ? 'ricambi/' . $c . '/' : 'ricambi/';
-    }
-    return null;
+    return $x . '</urlset>';
 }
 
 function pagina(string $percorso): array
 {
     $pezzi = $percorso === '' ? [] : explode('/', $percorso);
     Contesto::$lingua = array_key_first(LINGUE);
-    Contesto::$radice = str_repeat('../', count($pezzi));
+    Contesto::$radice = Contesto::$base !== '' ? Contesto::$base : str_repeat('../', count($pezzi));
     if ($pezzi && isset(LINGUE[$pezzi[0]]) && $pezzi[0] !== Contesto::$lingua) {
         Contesto::$lingua = array_shift($pezzi);
     }
-    Contesto::$percorso = implode('/', $pezzi);
+    Contesto::$percorso = $qui = implode('/', $pezzi);
 
     $stato = 200;
     $dati = [];
-    $semplici = ['' => 'home', 'macchine' => 'macchine', 'ricambi' => 'ricambi', 'preventivo' => 'preventivo', 'azienda' => 'azienda', 'contatti' => 'contatti'];
-    if (count($pezzi) < 2 && isset($semplici[$pezzi[0] ?? ''])) {
-        $vista = $semplici[$pezzi[0] ?? ''];
+    if (isset(PAGINE[$qui])) {
+        $vista = PAGINE[$qui];
         $titolo = t('titolo_' . $vista);
         $descrizione = t('descrizione_' . $vista);
-    } elseif (count($pezzi) === 2 && $pezzi[0] === 'macchine' && ($m = macchina($pezzi[1]))) {
-        $vista = 'macchina';
-        $dati = ['m' => $m];
-        $titolo = t('ricambi_per') . ' ' . tr($m['nome']);
-        $descrizione = tr($m['descrizione']);
-    } elseif (count($pezzi) === 2 && $pezzi[0] === 'ricambi' && ($a = articolo($pezzi[1]))) {
+    } elseif (count($pezzi) === 2 && $pezzi[0] === 'prodotto' && ($a = articolo($pezzi[1]))) {
         $vista = 'articolo';
         $dati = ['a' => $a];
         $titolo = tr($a['nome']);
-        $descrizione = tr($a['descrizione']);
-    } elseif (count($pezzi) === 2 && $pezzi[0] === 'ricambi' && ($c = categoria($pezzi[1])) && articoli_in($pezzi[1])) {
-        $vista = 'ricambi';
-        $dati = ['scelta' => $c];
-        $titolo = t('ricambi') . ' ' . mb_strtolower(tr($c['nome']));
-        $descrizione = $titolo . '. ' . t('descrizione_ricambi');
+        $descrizione = mb_strimwidth(tr($a['descrizione']), 0, 158, '…');
+    } elseif ($pezzi && $pezzi[0] === 'categoria-prodotto' && ($c = categoria((string) end($pezzi))) && indirizzo_categoria($c) === $qui) {
+        $vista = 'categoria';
+        $dati = ['c' => $c];
+        $titolo = t('ricambi') . ' ' . minuscola(tr($c['nome']));
+        $descrizione = $titolo . '. ' . t('descrizione_categoria');
     } else {
         $stato = 404;
         $vista = 'non-trovata';
@@ -131,4 +141,9 @@ function pagina(string $percorso): array
     }
     $contenuto = vista($vista, $dati);
     return ['stato' => $stato, 'html' => vista('cornice', compact('contenuto', 'titolo', 'descrizione', 'vista', 'stato'))];
+}
+
+function minuscola(string $t): string
+{
+    return mb_strtolower(mb_substr($t, 0, 1)) . mb_substr($t, 1);
 }

@@ -11,21 +11,30 @@ Rifacimento di violistore.keyidea.it senza WordPress. PHP 8.3 o superiore, Apach
 | `lib/catalogo.php` | Unico punto da cui le pagine leggono il catalogo |
 | `lib/viste/` | Le pagine |
 | `lib/testi/it.php` | Testi dell'interfaccia per lingua |
-| `lib/vecchi-indirizzi.php` | Dagli indirizzi WordPress a quelli nuovi |
-| `dati/catalogo.json` | Categorie, macchine e articoli |
+| `lib/vecchi-indirizzi.php` | Indirizzi WordPress che non esistono più |
+| `dati/catalogo.json` | Categorie e articoli |
 | `assets/` | Stile, script, caratteri, foto |
 
 ## Catalogo
 
-I 49 articoli WordPress sono diventati 29, con 11 macchine. Ogni articolo ha:
+Riferimento: i 49 articoli di violistore, uno a uno, con le stesse categorie, le stesse opzioni e gli stessi indirizzi.
 
-- `codice`: identifica l'articolo per sempre e fa da indirizzo. **Non si cambia**: su questo si basa l'allineamento.
-- `varianti`: le versioni da scegliere (diametro, modello…), ognuna con il suo codice e i suoi dati.
-- `parametri`: quello che il cliente deve indicare, di tipo `scelta`, `numero` (con minimo e massimo) o `testo`.
-- `condizioni`: frasi mostrate prima della richiesta (coppia, set, quantità minima…).
-- `macchine`: i tipi di macchina su cui si usa. È **facoltativo** e vale per la famiglia, non per il singolo modello: gli abbinamenti vengono dalle categorie dello store WordPress. Senza macchine l'articolo resta nel catalogo, nella ricerca e nelle lavorazioni.
-- `origine`: gli articoli WordPress da cui viene, usati per i reindirizzamenti.
+**Categoria:** `codice`, `nome`, `padre`, `descrizione`, `modelli`, `foto`, `schede` (rimandi a violimacchine.it), `visibile`.
+
+**Articolo:**
+
+- `codice`: è l'indirizzo della pagina e identifica l'articolo per sempre. **Non si cambia**: su questo si basano l'allineamento e i motori di ricerca.
+- `categorie`: una o più.
+- `dati`: tabella tecnica. `condizioni`: frasi mostrate prima della richiesta.
+- `opzioni`: quello che il cliente sceglie. `tipo` è `scelta` (elenco a discesa), `elenco` (pulsanti), `numero` o `testo`; `multipla` ammette più voci, `separa` crea una riga di preventivo per ogni voce, `altra` aggiunge un campo libero.
+- `gruppo`: collega articoli gemelli (per esempio le barre da 1,5 a 6 m) con pulsanti per passare dall'uno all'altro.
 - `da_verificare`: dubbi da chiarire con il cliente. Non si vedono nel sito.
+
+`/indice.js` (suggerimenti di ricerca) e `/sitemap.xml` si creano da soli dal catalogo.
+
+## Lingue
+
+Le lingue stanno in `LINGUE` (`lib/base.php`). Il selettore nel menù compare da solo quando ce n'è più di una.
 
 ## Allineamento (con il pannello)
 

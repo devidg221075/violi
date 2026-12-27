@@ -1,11 +1,30 @@
-<div class="largo blocco testo-lungo">
-  <?= vista('briciole', ['passi' => [], 'ora' => 'Contatti']) ?>
-  <h1>Contatti</h1>
-  <p class="guida">Non trovi il ricambio o non conosci il modello? Chiamaci o scrivici: se puoi, allega una foto del pezzo o della targhetta.</p>
-  <dl class="dati">
-    <div><dt>Telefono</dt><dd><a href="tel:+390575810487">+39 0575 810487</a></dd></div>
-    <div><dt>Email</dt><dd><a href="mailto:sales@violimacchine.it">sales@violimacchine.it</a></dd></div>
-    <div><dt>Indirizzo</dt><dd>Via XXV Aprile, 86<br>52048 Monte San Savino (AR), Italia</dd></div>
-  </dl>
-  <p><a class="freccia" href="https://www.google.com/maps/search/?api=1&amp;query=Violi+Macchine+Via+XXV+Aprile+86+Monte+San+Savino">Apri la mappa</a></p>
-</div>
+<div class="mappa"><button type="button" class="pillola" data-mappa="https://www.google.com/maps?q=Violi+Macchine,+Via+XXV+Aprile+86,+Monte+San+Savino&amp;output=embed">Mostra la mappa</button><small>La mappa è di Google e si carica solo se la apri.</small></div>
+<div class="fondo"><div class="largo blocco contatti">
+  <div>
+    <h1>Inviaci la tua richiesta</h1>
+    <p>Compila questo modulo per richiedere informazioni o preventivi. Sarai ricontattato prima possibile. Ti preghiamo di compilare tutti i campi obbligatori.</p>
+    <form class="modulo" data-modulo>
+      <p class="campo"><label for="c-nome">Nome *</label><input id="c-nome" autocomplete="given-name" required></p>
+      <p class="campo"><label for="c-cognome">Cognome *</label><input id="c-cognome" autocomplete="family-name" required></p>
+      <p class="campo intero"><label for="c-azienda">Azienda *</label><input id="c-azienda" autocomplete="organization" required></p>
+      <p class="campo"><label for="c-email">E-mail aziendale *</label><input id="c-email" type="email" autocomplete="email" required></p>
+      <p class="campo"><label for="c-email2">Conferma e-mail aziendale *</label><input id="c-email2" type="email" autocomplete="off" required></p>
+      <p class="campo intero"><label for="c-tel">Recapito telefonico *</label><input id="c-tel" type="tel" autocomplete="tel" required></p>
+      <p class="campo intero"><label for="c-testo">Descrivi la tua richiesta *</label><textarea id="c-testo" rows="6" required></textarea></p>
+      <p class="intero spunta"><input id="c-privacy" type="checkbox" required><label for="c-privacy">Ho preso visione dell’Informativa ai sensi dell’Art. 13 del regolamento generale sulla protezione dei dati - GDPR Regolamento CE, Parlamento Europeo 27/04/2016 n° 679</label></p>
+      <p class="intero nota">Leggi la nostra <a href="https://www.iubenda.com/privacy-policy/86091182/legal">policy sulla privacy</a>.</p>
+      <p class="intero"><button class="pillola oro" disabled>Invia richiesta</button></p>
+      <p class="intero nota">Versione di prova: l’invio non è ancora attivo.</p>
+    </form>
+  </div>
+  <div>
+    <h2>Come contattarci</h2>
+    <ul class="recapiti">
+      <li><?= vista('icona', ['quale' => 'azienda']) ?><div><h3>Dettagli</h3>Violi Macchine S.r.l.<br>P.IVA IT02200090518</div></li>
+      <li><?= vista('icona', ['quale' => 'luogo']) ?><div><h3>Indirizzo</h3>Violi Macchine S.r.l.<br>Via XXV Aprile, 86<br>Monte San Savino (AR) ITALY</div></li>
+      <li><?= vista('icona', ['quale' => 'telefono']) ?><div><h3>Info e supporto</h3><a href="tel:+390575810487">+39 0575 810487</a></div></li>
+      <li><?= vista('icona', ['quale' => 'posta']) ?><div><h3>La nostra e-mail</h3><a href="mailto:sales@violimacchine.it">sales@violimacchine.it</a></div></li>
+      <li><?= vista('icona', ['quale' => 'posta']) ?><div><h3>Contatti area India e GCC</h3>JTE DMCC<br>Mr. Tarun Thadeshwar<br><a href="tel:+917506010750">+91 7506010750</a><br><a href="mailto:tarun@jtedmcc.com">tarun@jtedmcc.com</a></div></li>
+    </ul>
+  </div>
+</div></div>

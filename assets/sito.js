@@ -1,7 +1,7 @@
 /* Catalogo, scelta dell'articolo e lista del preventivo. La lista resta nel browser di chi la compone, finché non la invia. */
 {
 const uno = (s, d = document) => d.querySelector(s), tutti = (s, d = document) => [...d.querySelectorAll(s)];
-const CHIAVE = 'violi-preventivo';
+const CHIAVE = 'violi-preventivo-2';
 let memoria = [];
 const leggi = () => { try { const v = JSON.parse(localStorage.getItem(CHIAVE)); return Array.isArray(v) ? v : memoria; } catch { return memoria; } };
 const salva = lista => { memoria = lista; try { localStorage.setItem(CHIAVE, JSON.stringify(lista)); } catch { /* resta solo in questa pagina */ } conta(); };
@@ -11,25 +11,63 @@ const crea = (tag, classe, testo) => { const x = document.createElement(tag); if
 const pulisci = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const compatta = t => pulisci(t).replace(/[^a-z0-9]/g, '');
 
+// Un termine trova una scheda se ci sono tutte le sue parole, oppure se il modello è scritto attaccato
+const cercatore = q => { const parole = pulisci(q).replace(/,(?=\d)/g, '.').split(/\s+/).filter(Boolean), intero = compatta(q); return s => !intero || parole.every(p => s.testo.includes(p)) || (/\d/.test(intero) && s.unito.includes(intero)); };
+const cercabile = t => ({ testo: pulisci(t).replace(/,(?=\d)/g, '.'), unito: compatta(t) });
+
+// Pulsanti che aprono e chiudono: menù, categorie, ricerca
+const chiudi = b => { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.dataset.apre).classList.remove('aperto'); };
+for (const b of tutti('[data-apre]')) b.addEventListener('click', () => {
+  const apri = b.getAttribute('aria-expanded') !== 'true', cosa = document.getElementById(b.dataset.apre);
+  if (b.closest('.attrezzi')) tutti('.attrezzi [data-apre]').forEach(chiudi);
+  b.setAttribute('aria-expanded', apri); cosa.classList.toggle('aperto', apri);
+  if (apri) uno('input', cosa)?.focus();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') tutti('.testa [data-apre][aria-expanded=true]').forEach(b => { chiudi(b); b.focus(); }); });
+addEventListener('click', e => { const b = uno('[data-apre=tendina]'); if (b && !e.target.closest('.con-tendina')) chiudi(b); });
+
+// Suggerimenti mentre si scrive: l'elenco si scarica solo al primo uso
+const { radice, file } = document.body.dataset;
+const indirizzo = p => radice + p + (file ? '/' + file : '');
+let indice;
+const carica = () => indice ||= new Promise(si => { const s = crea('script'); s.src = radice + 'indice.js'; s.onload = () => si(INDICE.map(([u, nome, sotto, foto, parole]) => ({ u, nome, sotto, foto, ...cercabile(parole), titolo: pulisci(nome) }))); s.onerror = () => si([]); document.head.append(s); });
+for (const f of tutti('.cerca')) {
+  const q = f.elements.q, lista = uno('.suggeriti', f);
+  q.addEventListener('focus', carica, { once: true });
+  q.addEventListener('input', async () => {
+    const v = q.value.trim(), voci = v.length < 2 ? [] : (await carica()).filter(cercatore(v));
+    if (v !== q.value.trim()) return;
+    const prima = pulisci(v), peso = x => (x.titolo.startsWith(prima) ? 0 : x.titolo.includes(prima) ? 1 : 2);
+    voci.sort((x, y) => peso(x) - peso(y));
+    lista.replaceChildren(...voci.slice(0, 6).map(x => { const li = crea('li'), a = crea('a'), t = crea('span', '', x.nome); a.href = indirizzo(x.u); if (x.foto) { const i = crea('img'); i.src = radice + 'assets/foto/' + x.foto; i.alt = ''; a.append(i); } t.append(crea('small', '', x.sotto)); a.append(t); li.append(a); return li; }));
+    if (v.length > 1 && !voci.length) lista.append(crea('li', 'niente', 'Nessun ricambio trovato. Prova con meno parole.'));
+    if (voci.length > 6) { const li = crea('li'), b = crea('button', 'testo', 'Vedi tutti i risultati (' + voci.length + ')'); li.append(b); lista.append(li); }
+    lista.hidden = !lista.children.length;
+  });
+  f.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { lista.hidden = true; q.focus(); return; }
+    const su = e.key === 'ArrowUp'; if (!su && e.key !== 'ArrowDown') return;
+    const l = [q, ...tutti('a,button', lista)], i = l.indexOf(document.activeElement); if (i < 0) return;
+    e.preventDefault(); l[(i + (su ? -1 : 1) + l.length) % l.length].focus();
+  });
+  f.addEventListener('focusout', e => { if (e.relatedTarget && !f.contains(e.relatedTarget)) lista.hidden = true; });
+  addEventListener('click', e => { if (!f.contains(e.target)) lista.hidden = true; });
+}
+
 const catalogo = uno('[data-catalogo]');
 if (catalogo) {
-  const f = uno('.filtri', catalogo), schede = tutti('.griglia > li', catalogo).map(li => ({ li, testo: pulisci(li.dataset.parole), unito: compatta(li.dataset.parole), macchine: li.dataset.macchine.split(' ') }));
-  const campi = ['q', 'macchina'];
+  const f = uno('.filtri', catalogo), visti = new Set();
+  // Un articolo può stare in più categorie: quando si cerca compare una volta sola
+  const schede = tutti('.griglia > li', catalogo).map(li => { const doppio = visti.has(li.dataset.codice); visti.add(li.dataset.codice); return { li, doppio, ...cercabile(li.dataset.parole) }; });
   const filtra = () => {
-    const [q, macchina] = campi.map(c => f.elements[c].value.trim());
-    const parole = pulisci(q).split(/\s+/).filter(Boolean), intero = compatta(q);
-    let n = 0;
-    for (const s of schede) {
-      const si = (!macchina || s.macchine.includes(macchina)) && (!intero || parole.every(p => s.testo.includes(p)) || (/\d/.test(intero) && s.unito.includes(intero)));
-      s.li.hidden = !si; n += si;
-    }
+    const q = f.elements.q.value.trim(), va = cercatore(q); let n = 0;
+    for (const s of schede) { const si = va(s) && !(q && s.doppio); s.li.hidden = !si; n += si && !s.doppio; }
+    for (const g of tutti('.gruppo, .reparto', catalogo)) g.hidden = !!q && !uno('.griglia > li:not([hidden])', g);
     uno('.quanti', catalogo).textContent = n === 1 ? '1 articolo' : n + ' articoli';
     uno('.vuoto', catalogo).hidden = n > 0;
-    const p = new URLSearchParams(campi.filter(c => f.elements[c].value).map(c => [c, f.elements[c].value]));
-    try { history.replaceState(null, '', location.pathname + (p.size ? '?' + p : '')); } catch { /* anteprima */ }
+    try { history.replaceState(null, '', location.pathname + (q ? '?q=' + encodeURIComponent(q) : '')); } catch { /* anteprima */ }
   };
-  const p = new URLSearchParams(location.search);
-  campi.forEach(c => { if (p.has(c)) f.elements[c].value = p.get(c); });
+  f.elements.q.value = new URLSearchParams(location.search).get('q') || '';
   f.hidden = false;
   f.addEventListener('input', filtra);
   f.addEventListener('submit', e => e.preventDefault());
@@ -37,25 +75,30 @@ if (catalogo) {
   filtra();
 }
 
+uno('[data-mappa]')?.addEventListener('click', e => { const i = crea('iframe'); i.src = e.target.dataset.mappa; i.title = 'Mappa: Violi Macchine a Monte San Savino'; e.target.parentElement.replaceChildren(i); });
+uno('[data-modulo]')?.addEventListener('submit', e => e.preventDefault());
+
 for (const b of tutti('.miniature button')) b.addEventListener('click', () => {
   tutti('.miniature button').forEach(x => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true');
   uno('.grande img').src = uno('img', b).src;
 });
 
-const scelta = uno('.scelta');
-scelta?.addEventListener('submit', e => {
-  e.preventDefault();
-  const d = scelta.dataset, v = uno('[name=versione]:checked', scelta), quantita = Number(scelta.elements.quantita.value) || 1;
-  const scelte = tutti('[data-parametro]', scelta).map(x => { const c = uno('input:checked', x) || uno('input:not([type=radio])', x); return c?.value ? [x.dataset.parametro, c.value.replace('.', x.dataset.misura ? ',' : '.') + (x.dataset.misura ? ' ' + x.dataset.misura : '')] : null; }).filter(Boolean);
-  const riga = { articolo: d.articolo, versione: v?.value || '', nome: d.nome, nomeVersione: v?.dataset.nome || '', scelte, unita: d.unita, foto: d.foto, quantita, nota: '' };
-  const uguale = r => r.articolo === riga.articolo && r.versione === riga.versione && JSON.stringify(r.scelte) === JSON.stringify(scelte);
-  const lista = leggi(), gia = lista.find(uguale);
-  gia ? gia.quantita += quantita : lista.push(riga);
-  salva(lista);
-  const a = uno('.avviso'), link = crea('a', '', 'Vedi il preventivo');
-  link.href = scelta.getAttribute('action'); a.replaceChildren('Aggiunto al preventivo.', link); a.hidden = false;
-  clearTimeout(a.t); a.t = setTimeout(() => a.hidden = true, 6000);
-});
+for (const scelta of tutti('.scelta')) {
+  const opzioni = tutti('[data-opzione]', scelta).map(x => ({ nome: x.dataset.opzione, misura: x.dataset.misura, separa: 'separa' in x.dataset, obbligatoria: 'obbligatoria' in x.dataset, spunte: tutti('input[type=checkbox],input[type=radio]', x), altra: uno('[data-altra]', x), campo: uno('select,input[type=number],input[type=text]:not([data-altra])', x) }));
+  const valori = o => o.campo ? (o.campo.value ? [o.campo.value.replace('.', ',') + (o.misura ? ' ' + o.misura : '')] : []) : [...o.spunte.filter(c => c.checked).map(c => c.value), ...(o.altra?.value.trim() ? ['altro: ' + o.altra.value.trim()] : [])];
+  const controlla = () => { for (const o of opzioni) if (o.spunte[0]?.type === 'checkbox') o.spunte[0].setCustomValidity(o.obbligatoria && !valori(o).length ? 'Scegli almeno una voce.' : ''); };
+  scelta.addEventListener('input', controlla); controlla();
+  scelta.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = scelta.dataset, quantita = Number(scelta.elements.quantita.value) || 1, sep = opzioni.find(o => o.separa && valori(o).length > 1);
+    const lista = leggi(), nuove = (sep ? valori(sep) : [null]).map(v => ({ articolo: d.articolo, nome: d.nome, scelte: opzioni.map(o => [o.nome, o === sep ? v : valori(o).join(', ')]).filter(x => x[1]), unita: d.unita, foto: d.foto, quantita, nota: '' }));
+    for (const r of nuove) { const gia = lista.find(x => x.articolo === r.articolo && JSON.stringify(x.scelte) === JSON.stringify(r.scelte)); gia ? gia.quantita += quantita : lista.push(r); }
+    salva(lista);
+    const a = uno('.avviso'), link = crea('a', '', 'Vedi il preventivo');
+    link.href = scelta.getAttribute('action'); a.replaceChildren(nuove.length > 1 ? 'Aggiunte ' + nuove.length + ' righe al preventivo.' : 'Aggiunto al preventivo.', link); a.hidden = false;
+    clearTimeout(a.t); a.t = setTimeout(() => a.hidden = true, 6000);
+  });
+}
 
 const prev = uno('[data-preventivo]');
 if (prev) {
@@ -67,7 +110,6 @@ if (prev) {
       const li = crea('li'), img = crea('img'), testo = crea('div'), q = crea('p', 'campo');
       img.alt = ''; if (r.foto) img.src = foto + r.foto; else img.hidden = true;
       testo.append(crea('strong', '', r.nome));
-      if (r.nomeVersione) testo.append(crea('div', '', r.nomeVersione));
       for (const [k, v] of r.scelte) testo.append(crea('div', '', k + ': ' + v));
       const nota = crea('input', 'nota-riga'); nota.placeholder = 'Nota per questo articolo'; nota.setAttribute('aria-label', 'Nota per ' + r.nome); nota.value = r.nota;
       nota.addEventListener('input', () => { const l = leggi(); l[i].nota = nota.value; salva(l); });

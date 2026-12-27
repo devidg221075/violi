@@ -1,1 +1,1 @@
-<div class="largo blocco testo-lungo"><h1>Pagina non trovata</h1><p class="guida">L’indirizzo non esiste più o è scritto male.</p><p><a class="bottone" href="<?= url('ricambi') ?>">Guarda tutti i ricambi</a></p></div>
+<div class="largo blocco testo-lungo"><h1>Pagina non trovata</h1><p class="guida">L’indirizzo non esiste più o è scritto male.</p><p><a class="bottone" href="<?= url("negozio") ?>">Vai allo shop</a></p></div>

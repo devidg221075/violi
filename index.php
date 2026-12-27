@@ -14,17 +14,25 @@ if (PHP_SAPI === 'cli-server') {
 }
 $percorso = trim(rawurldecode(substr($indirizzo, strlen($base))), '/');
 
+Contesto::$base = $base . '/';
+
 $nuovo = vecchio_indirizzo($percorso);
+if ($nuovo === null && $percorso !== '' && substr($indirizzo, -1) === '/') {
+    $nuovo = implode('/', array_map('rawurlencode', explode('/', $percorso)));   // un solo indirizzo per pagina, senza «/» finale
+}
 if ($nuovo !== null) {
-    header('Location: ' . $base . '/' . $nuovo, true, 301);
+    $domanda = (string) ($_SERVER['QUERY_STRING'] ?? '');
+    header('Location: ' . $base . '/' . $nuovo . ($domanda !== '' ? '?' . $domanda : ''), true, 301);
     exit;
 }
-if ($percorso !== '' && substr($indirizzo, -1) !== '/') {
-    // Gli indirizzi finiscono sempre con «/»: così i collegamenti relativi funzionano
-    $domanda = (string) ($_SERVER['QUERY_STRING'] ?? '');
-    $pulito = implode('/', array_map('rawurlencode', explode('/', $percorso)));
-    header('Location: ' . $base . '/' . $pulito . '/' . ($domanda !== '' ? '?' . $domanda : ''), true, 301);
-    exit;
+if ($percorso === 'indice.js') {
+    header('Content-Type: application/javascript; charset=utf-8');
+    header('Cache-Control: public, max-age=3600');
+    exit(indice());
+}
+if ($percorso === 'sitemap.xml') {
+    header('Content-Type: application/xml; charset=utf-8');
+    exit(mappa_del_sito());
 }
 
 $pagina = pagina($percorso);

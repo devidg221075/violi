@@ -1,8 +1,8 @@
-<div class="largo blocco" data-preventivo data-ricambi="<?= url('ricambi') ?>">
+<div class="largo blocco" data-preventivo >
   <?= vista('briciole', ['passi' => [], 'ora' => 'Preventivo']) ?>
-  <h1>Il tuo preventivo</h1>
+  <h1>Richiedi un preventivo</h1>
   <noscript><p>Per comporre il preventivo serve JavaScript. Puoi scriverci a <a href="mailto:sales@violimacchine.it">sales@violimacchine.it</a>.</p></noscript>
-  <div class="vuoto" hidden><p><strong>Non hai ancora scelto nessun articolo.</strong><br><a href="<?= url('ricambi') ?>">Guarda tutti i ricambi</a>.</p></div>
+  <div class="vuoto" hidden><p><strong>Non hai ancora scelto nessun articolo.</strong><br><a href="<?= url('negozio') ?>">Guarda tutti i ricambi</a>.</p></div>
   <div class="due" hidden>
     <ul class="righe"></ul>
     <form class="richiesta">

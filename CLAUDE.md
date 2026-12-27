@@ -22,3 +22,9 @@
 - I dati dubbi degli articoli non si inventano: si tolgono dalla pagina e si scrivono in `da_verificare`.
 - L'abbinamento ricambio-macchina è facoltativo e vale per tipo di macchina: i dati per modello potrebbero non esserci. Mai scrivere «compatibile»; il cliente può indicare modello o matricola nella richiesta.
 - È uno store di **ricambi**: home, menù e percorsi partono dai ricambi; le pagine macchina restano come guida secondaria.
+- **I prodotti di riferimento sono i 49 di violistore**, uno a uno. Categorie, opzioni e indirizzi restano identici a quelli dello store.
+- Da mechanicalparts.it non si importa nulla (codici, prezzi, opzioni, prodotti) senza il suo benestare: il confronto è in `docs/confronto-mechanicalparts.md`.
+- Barra in alto, menù e piè di pagina come violimacchine.it. L'anno del copyright si aggiorna da solo.
+- **Pagine istituzionali (Azienda, Contatti, eventuali News) identiche all'originale**: non si rielaborano.
+- Cambi di struttura o grafica di home, prodotti e preventivo: prima 2 o 3 varianti da valutare, un passo alla volta, partendo dalla home.
+- Più avanti: mappa «Violi Macchine nel mondo» in 3D, con stelle proporzionate ai clienti per Paese.

@@ -6,13 +6,11 @@ if ($dove === '') {
     exit("Indica la cartella in cui scrivere l'anteprima.\n");
 }
 Contesto::$file = 'index.html';
-// Nell'anteprima i moduli non si inviano: la ricerca della home passa la parola alla pagina dei ricambi in un altro modo
-const PONTE = '<script>{const c=document.querySelector(".cerca"),k="anteprima-cerca";c?.addEventListener("submit",e=>{e.preventDefault();try{sessionStorage.setItem(k,c.elements.q.value)}catch{}location.href=c.getAttribute("action")});addEventListener("DOMContentLoaded",()=>{const q=document.querySelector("#f-q");try{const v=sessionStorage.getItem(k);if(q&&v){q.value=v;q.dispatchEvent(new Event("input",{bubbles:true}));sessionStorage.removeItem(k)}}catch{}})}</script>';
-$pagine = ['', 'macchine', 'ricambi', 'preventivo', 'azienda', 'contatti'];
-foreach (macchine() as $m) { $pagine[] = 'macchine/' . $m['codice']; }
-foreach (categorie() as $c) { if (articoli_in($c['codice'])) { $pagine[] = 'ricambi/' . $c['codice']; } }
-foreach (articoli() as $a) { $pagine[] = 'ricambi/' . $a['codice']; }
+// Nell'anteprima i moduli non si inviano: «Cerca» passa la parola alla pagina dello shop in un altro modo
+const PONTE = '<script>{const k="anteprima-cerca";for(const c of document.querySelectorAll(".cerca"))c.addEventListener("submit",e=>{e.preventDefault();try{sessionStorage.setItem(k,c.elements.q.value)}catch{}location.href=c.getAttribute("action")});addEventListener("DOMContentLoaded",()=>{const q=document.querySelector("#f-q");try{const v=sessionStorage.getItem(k);if(q&&v){q.value=v;q.dispatchEvent(new Event("input",{bubbles:true}));sessionStorage.removeItem(k)}}catch{}})}</script>';
+$pagine = indirizzi();
 $foto = [];
+file_put_contents("$dove/indice.js", indice());
 foreach ($pagine as $p) {
     $r = pagina($p);
     if ($r['stato'] !== 200) { exit("Errore nella pagina $p\n"); }

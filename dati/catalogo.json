@@ -1,58 +1,30 @@
 {
- "formato": 1,
+ "formato": 2,
  "categorie": [
   {
    "codice": "per-filo",
    "nome": {
     "it": "Per filo"
    },
+   "padre": null,
+   "descrizione": null,
+   "modelli": [],
+   "foto": {
+    "file": "categorie/filo.webp",
+    "l": 390,
+    "a": 200
+   },
+   "schede": [],
    "visibile": true
   },
-  {
-   "codice": "per-tubo",
-   "nome": {
-    "it": "Per tubo"
-   },
-   "visibile": true
-  },
-  {
-   "codice": "per-ceneri",
-   "nome": {
-    "it": "Per ceneri"
-   },
-   "visibile": true
-  },
-  {
-   "codice": "per-catalizzatori",
-   "nome": {
-    "it": "Per catalizzatori"
-   },
-   "visibile": true
-  },
-  {
-   "codice": "per-pulitura",
-   "nome": {
-    "it": "Per pulitura"
-   },
-   "visibile": true
-  },
-  {
-   "codice": "orafi-basso-fondente",
-   "nome": {
-    "it": "Macchinari orafi e basso fondente"
-   },
-   "visibile": true
-  }
- ],
- "macchine": [
   {
    "codice": "trafile-passaggi-multipli",
    "nome": {
-    "it": "Trafile a passaggi multipli per filo"
+    "it": "Trafile passaggi multipli"
    },
-   "categoria": "per-filo",
+   "padre": "per-filo",
    "descrizione": {
-    "it": "Filiere, aspi, feltri e bobine per le trafile da filo."
+    "it": "Ricambi per le trafile a passaggi multipli per filo."
    },
    "modelli": [
     "VM/6P",
@@ -64,107 +36,306 @@
     "VM/12PE"
    ],
    "foto": {
-    "file": "macchine/trafile-passaggi-multipli.webp",
-    "l": 900,
-    "a": 489
+    "file": "archivio/trafila-14p-chiusa.webp",
+    "l": 1497,
+    "a": 814
    },
-   "scheda": "https://violimacchine.it/it/prodotti/per-filo/trafile-a-passaggi-multipli-per-filo",
+   "schede": [
+    {
+     "nome": {
+      "it": "Trafile a passaggi multipli per filo"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-filo/trafile-a-passaggi-multipli-per-filo"
+    }
+   ],
    "visibile": true
   },
   {
-   "codice": "trafile-idrauliche",
+   "codice": "trafile",
    "nome": {
-    "it": "Trafile idrauliche per tubo"
+    "it": "Trafile"
    },
-   "categoria": "per-tubo",
-   "descrizione": {
-    "it": "Ganasce, trafile in widia, barre e smandrinatori per la trafilatura del tubo."
+   "padre": "per-filo",
+   "descrizione": null,
+   "modelli": [],
+   "foto": null,
+   "schede": [],
+   "visibile": true
+  },
+  {
+   "codice": "per-tubo",
+   "nome": {
+    "it": "Per tubo"
    },
+   "padre": null,
+   "descrizione": null,
    "modelli": [],
    "foto": {
-    "file": "macchine/trafile-idrauliche.webp",
-    "l": 900,
-    "a": 474
+    "file": "categorie/tubo.webp",
+    "l": 390,
+    "a": 200
    },
-   "scheda": "https://violimacchine.it/it/prodotti/per-tubo/trafile-idrauliche-per-tubo",
+   "schede": [],
    "visibile": true
   },
   {
-   "codice": "raddrizzatubo",
+   "codice": "raddrizzatori",
    "nome": {
-    "it": "Raddrizzatubo"
+    "it": "Raddrizzatori"
    },
-   "categoria": "per-tubo",
+   "padre": "per-tubo",
    "descrizione": {
-    "it": "Rulli completi di boccole per i raddrizzatori per tubo."
+    "it": "Rulli per raddrizzare tubi e profili."
    },
    "modelli": [
     "VM/MRT5",
     "VM/MRT5M",
-    "VM/MRT5M50"
-   ],
-   "foto": {
-    "file": "macchine/raddrizzatubo.webp",
-    "l": 900,
-    "a": 600
-   },
-   "scheda": "https://violimacchine.it/it/prodotti/per-tubo/raddrizzatrici-per-tubo",
-   "visibile": true
-  },
-  {
-   "codice": "raddrizzatrici-profili",
-   "nome": {
-    "it": "Raddrizzatrici per profili"
-   },
-   "categoria": "per-tubo",
-   "descrizione": {
-    "it": "Set di rulli piani in acciaio per raddrizzare profili."
-   },
-   "modelli": [
+    "VM/MRT5M50",
     "VM/RDP1",
     "VM/RDP2",
     "VM/RDP3"
    ],
    "foto": {
-    "file": "macchine/raddrizzatrici-profili.webp",
-    "l": 900,
-    "a": 600
+    "file": "home/raddrizzatrice-rulli.webp",
+    "l": 1800,
+    "a": 1200
    },
-   "scheda": "https://violimacchine.it/it/prodotti/per-tubo/raddrizzatrici-per-profili",
+   "schede": [
+    {
+     "nome": {
+      "it": "Raddrizzatrici per tubo"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-tubo/raddrizzatrici-per-tubo"
+    },
+    {
+     "nome": {
+      "it": "Raddrizzatrici per profili"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-tubo/raddrizzatrici-per-profili"
+    }
+   ],
    "visibile": true
   },
   {
-   "codice": "mulini-a-sfere",
+   "codice": "trafile-idrauliche",
    "nome": {
-    "it": "Mulini a sfere"
+    "it": "Trafile idrauliche"
    },
-   "categoria": "per-ceneri",
+   "padre": "per-tubo",
    "descrizione": {
-    "it": "Sfere in ghisa e reti di filtraggio per la macinazione."
+    "it": "Ricambi per le trafile idrauliche per tubo."
+   },
+   "modelli": [],
+   "foto": {
+    "file": "home/trafila-idraulica-chiusa.webp",
+    "l": 1800,
+    "a": 948
+   },
+   "schede": [
+    {
+     "nome": {
+      "it": "Trafile idrauliche per tubo"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-tubo/trafile-idrauliche-per-tubo"
+    }
+   ],
+   "visibile": true
+  },
+  {
+   "codice": "appuntatrici",
+   "nome": {
+    "it": "Appuntatrici"
+   },
+   "padre": "per-tubo",
+   "descrizione": {
+    "it": "Ricambi per le appuntatrici per tubo."
+   },
+   "modelli": [],
+   "foto": null,
+   "schede": [
+    {
+     "nome": {
+      "it": "Appuntatrici per tubo"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-tubo/appuntatrici-per-tubo"
+    }
+   ],
+   "visibile": true
+  },
+  {
+   "codice": "per-lavaggio",
+   "nome": {
+    "it": "Per lavaggio ad ultrasuoni"
+   },
+   "padre": null,
+   "descrizione": null,
+   "modelli": [],
+   "foto": {
+    "file": "categorie/lavaggio.webp",
+    "l": 390,
+    "a": 200
+   },
+   "schede": [],
+   "visibile": true
+  },
+  {
+   "codice": "per-lavaggio-ad-ultrasuoni",
+   "nome": {
+    "it": "Per lavaggio ad ultrasuoni"
+   },
+   "padre": "per-lavaggio",
+   "descrizione": {
+    "it": "Ricambi per le lavatrici ad ultrasuoni."
+   },
+   "modelli": [],
+   "foto": {
+    "file": "archivio/lavatrice-2porte.webp",
+    "l": 920,
+    "a": 978
+   },
+   "schede": [
+    {
+     "nome": {
+      "it": "Lavatrici ad ultrasuoni"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-lavaggio-ultrasuoni/lavatrici-ad-ultrasuoni"
+    }
+   ],
+   "visibile": true
+  },
+  {
+   "codice": "per-pulitura",
+   "nome": {
+    "it": "Per pulitura"
+   },
+   "padre": null,
+   "descrizione": null,
+   "modelli": [],
+   "foto": {
+    "file": "categorie/pulitura.webp",
+    "l": 390,
+    "a": 200
+   },
+   "schede": [],
+   "visibile": true
+  },
+  {
+   "codice": "pulitrici",
+   "nome": {
+    "it": "Pulitrici"
+   },
+   "padre": "per-pulitura",
+   "descrizione": {
+    "it": "Ricambi per i banchi pulitrice per orafi."
+   },
+   "modelli": [],
+   "foto": {
+    "file": "archivio/pulitrice-front.webp",
+    "l": 997,
+    "a": 1059
+   },
+   "schede": [
+    {
+     "nome": {
+      "it": "Banco pulitrice per orafi"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-pulitura/banco-pulitrice-per-orafi"
+    }
+   ],
+   "visibile": true
+  },
+  {
+   "codice": "per-bricchettare",
+   "nome": {
+    "it": "Per bricchettare"
+   },
+   "padre": null,
+   "descrizione": null,
+   "modelli": [],
+   "foto": {
+    "file": "categorie/bricchettare.webp",
+    "l": 390,
+    "a": 200
+   },
+   "schede": [],
+   "visibile": true
+  },
+  {
+   "codice": "bricchettatrici-per-truciolo",
+   "nome": {
+    "it": "Bricchettatrici per truciolo"
+   },
+   "padre": "per-bricchettare",
+   "descrizione": {
+    "it": "Ricambi per le bricchettatrici per truciolo."
+   },
+   "modelli": [],
+   "foto": {
+    "file": "archivio/bricchettatrice-s23.webp",
+    "l": 1045,
+    "a": 1094
+   },
+   "schede": [
+    {
+     "nome": {
+      "it": "Bricchettatrici per truciolo"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-bricchettare-trucioli/bricchettatrici-per-truciolo"
+    }
+   ],
+   "visibile": true
+  },
+  {
+   "codice": "per-ceneri",
+   "nome": {
+    "it": "Per ceneri"
+   },
+   "padre": null,
+   "descrizione": null,
+   "modelli": [],
+   "foto": {
+    "file": "categorie/ceneri.webp",
+    "l": 390,
+    "a": 200
+   },
+   "schede": [],
+   "visibile": true
+  },
+  {
+   "codice": "forni-a-microonde",
+   "nome": {
+    "it": "Forni a microonde"
+   },
+   "padre": "per-ceneri",
+   "descrizione": {
+    "it": "Ricambi per i forni a microonde."
    },
    "modelli": [
-    "VM/60P",
-    "VM/80P",
-    "VM/120P",
-    "VM/MA50",
-    "VM/MA70"
+    "VM/FMW"
    ],
    "foto": {
-    "file": "macchine/mulini-a-sfere.webp",
-    "l": 699,
-    "a": 900
+    "file": "prodotti/forno-a-microonde-scontornata.webp",
+    "l": 945,
+    "a": 945
    },
-   "scheda": "https://violimacchine.it/it/prodotti/per-ceneri/mulini-a-sfere-per-ceneri",
+   "schede": [
+    {
+     "nome": {
+      "it": "Forni a microonde"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-ceneri/forni-a-microonde"
+    }
+   ],
    "visibile": true
   },
   {
-   "codice": "miscelatori",
+   "codice": "miscelatori-per-ceneri",
    "nome": {
     "it": "Miscelatori per ceneri"
    },
-   "categoria": "per-ceneri",
+   "padre": "per-ceneri",
    "descrizione": {
-    "it": "Spazzole e tubi campionatori per la miscelazione delle polveri."
+    "it": "Ricambi per i miscelatori per ceneri."
    },
    "modelli": [
     "VM/MX5",
@@ -176,49 +347,172 @@
     "VM/MX150"
    ],
    "foto": {
-    "file": "macchine/miscelatori.webp",
-    "l": 863,
-    "a": 900
+    "file": "archivio/miscelatore.webp",
+    "l": 1177,
+    "a": 1227
    },
-   "scheda": "https://violimacchine.it/it/prodotti/per-ceneri/miscelatori-per-ceneri",
+   "schede": [
+    {
+     "nome": {
+      "it": "Miscelatori per ceneri"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-ceneri/miscelatori-per-ceneri"
+    }
+   ],
    "visibile": true
   },
   {
-   "codice": "forni-a-microonde",
+   "codice": "mulini-a-sfere-per-ceneri",
    "nome": {
-    "it": "Forni a microonde"
+    "it": "Mulini a sfere per ceneri"
    },
-   "categoria": "per-ceneri",
+   "padre": "per-ceneri",
    "descrizione": {
-    "it": "Crogioli, vetri di quarzo, o-ring e guarnizioni."
+    "it": "Ricambi per i mulini a sfere per ceneri."
    },
    "modelli": [
-    "VM/FMW"
+    "VM/60P",
+    "VM/80P",
+    "VM/120P",
+    "VM/MA50",
+    "VM/MA70"
    ],
    "foto": {
-    "file": "macchine/forni-a-microonde.webp",
-    "l": 900,
-    "a": 900
+    "file": "archivio/mulino-ma50-chiuso.webp",
+    "l": 961,
+    "a": 1237
    },
-   "scheda": "https://violimacchine.it/it/prodotti/per-ceneri/forni-a-microonde",
+   "schede": [
+    {
+     "nome": {
+      "it": "Mulini a sfere per ceneri"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-ceneri/mulini-a-sfere-per-ceneri"
+    }
+   ],
    "visibile": true
   },
   {
-   "codice": "banco-pulitrice",
+   "codice": "per-catalizzatori",
    "nome": {
-    "it": "Banco pulitrice per orafi"
+    "it": "Per catalizzatori"
    },
-   "categoria": "per-pulitura",
+   "padre": null,
+   "descrizione": null,
+   "modelli": [],
+   "foto": {
+    "file": "categorie/catalizzatori.webp",
+    "l": 390,
+    "a": 200
+   },
+   "schede": [],
+   "visibile": true
+  },
+  {
+   "codice": "mulino-a-ganasce",
+   "nome": {
+    "it": "Mulino a ganasce"
+   },
+   "padre": "per-catalizzatori",
    "descrizione": {
-    "it": "Filtri, spazzole, lamelle e spine per i banchi pulitrice."
+    "it": "Ricambi per i mulini a ganasce."
+   },
+   "modelli": [],
+   "foto": null,
+   "schede": [
+    {
+     "nome": {
+      "it": "Mulino a ganasce per catalizzatori"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-catalizzatori/mulino-a-ganasce-per-catalizzatori"
+    }
+   ],
+   "visibile": true
+  },
+  {
+   "codice": "mulini-a-sfere-per-catalizzatori-ceramici",
+   "nome": {
+    "it": "Mulini a sfere per catalizzatori ceramici"
+   },
+   "padre": "per-catalizzatori",
+   "descrizione": {
+    "it": "Ricambi per i mulini a sfere per catalizzatori ceramici."
+   },
+   "modelli": [
+    "VM/60P",
+    "VM/80P",
+    "VM/120P",
+    "VM/MA50",
+    "VM/MA70"
+   ],
+   "foto": {
+    "file": "archivio/mulino-ma50-aperto.webp",
+    "l": 978,
+    "a": 1417
+   },
+   "schede": [
+    {
+     "nome": {
+      "it": "Mulini a sfere per catalizzatori ceramici"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-catalizzatori/mulini-a-sfere-per-catalizzatori-ceramici"
+    }
+   ],
+   "visibile": true
+  },
+  {
+   "codice": "mulini-per-catalizzatori-metallici",
+   "nome": {
+    "it": "Mulini per catalizzatori metallici"
+   },
+   "padre": "per-catalizzatori",
+   "descrizione": {
+    "it": "Ricambi per i mulini per catalizzatori metallici."
    },
    "modelli": [],
    "foto": {
-    "file": "macchine/banco-pulitrice.webp",
-    "l": 847,
-    "a": 900
+    "file": "prodotti/mulino-per-catalizzatori-metallici.webp",
+    "l": 1400,
+    "a": 788
    },
-   "scheda": "https://violimacchine.it/it/prodotti/per-pulitura/banco-pulitrice-per-orafi",
+   "schede": [
+    {
+     "nome": {
+      "it": "Mulini per catalizzatori metallici"
+     },
+     "url": "https://violimacchine.it/it/prodotti/per-catalizzatori/mulini-per-catalizzatori-metallici"
+    }
+   ],
+   "visibile": true
+  },
+  {
+   "codice": "per-macchinari-orafi-e-macchinari-basso-fondente",
+   "nome": {
+    "it": "Per macchinari orafi e macchinari basso fondente"
+   },
+   "padre": null,
+   "descrizione": null,
+   "modelli": [],
+   "foto": {
+    "file": "archivio/cesoia-3.webp",
+    "l": 1000,
+    "a": 1500
+   },
+   "schede": [],
+   "visibile": true
+  },
+  {
+   "codice": "svuotatore",
+   "nome": {
+    "it": "Svuotatore"
+   },
+   "padre": "per-macchinari-orafi-e-macchinari-basso-fondente",
+   "descrizione": {
+    "it": "Ricambi per lo svuotatore per elettroformatura."
+   },
+   "modelli": [],
+   "foto": null,
+   "schede": [],
    "visibile": true
   },
   {
@@ -226,9 +520,9 @@
    "nome": {
     "it": "Cesoie"
    },
-   "categoria": "orafi-basso-fondente",
+   "padre": "per-macchinari-orafi-e-macchinari-basso-fondente",
    "descrizione": {
-    "it": "Cesoie e trascinatori in gomma."
+    "it": "Ricambi per le cesoie."
    },
    "modelli": [
     "VM/C10",
@@ -236,58 +530,42 @@
     "VM/C20"
    ],
    "foto": {
-    "file": "macchine/cesoie.webp",
-    "l": 700,
-    "a": 900
+    "file": "archivio/cesoia-1.webp",
+    "l": 965,
+    "a": 1240
    },
-   "scheda": null,
-   "visibile": true
-  },
-  {
-   "codice": "svuotatore",
-   "nome": {
-    "it": "Svuotatore per elettroformatura"
-   },
-   "categoria": "orafi-basso-fondente",
-   "descrizione": {
-    "it": "Gruppo rotante, dischi forati e spugne per lo svuotamento dei pezzi elettroformati."
-   },
-   "modelli": [],
-   "foto": null,
-   "scheda": null,
+   "schede": [],
    "visibile": true
   },
   {
    "codice": "sgrappolatore",
    "nome": {
-    "it": "Sgrappolatore per microfusione"
+    "it": "Sgrappolatore"
    },
-   "categoria": "orafi-basso-fondente",
+   "padre": "per-macchinari-orafi-e-macchinari-basso-fondente",
    "descrizione": {
-    "it": "Utensili di taglio per lo sgrappolatore automatico."
+    "it": "Ricambi per lo sgrappolatore automatico per microfusione."
    },
    "modelli": [
     "VM/SAM"
    ],
    "foto": null,
-   "scheda": null,
+   "schede": [],
    "visibile": true
   }
  ],
  "articoli": [
   {
+   "id": 15750,
    "codice": "filiere-in-diamante",
    "nome": {
     "it": "Filiere in diamante"
    },
    "categorie": [
-    "per-filo"
-   ],
-   "macchine": [
     "trafile-passaggi-multipli"
    ],
    "descrizione": {
-    "it": "Per le trafile a passaggi multipli per filo."
+    "it": "Le filiere in diamante vengono utilizzate nelle trafile a passaggi multipli per filo. Il foro può avere un diametro da 0,15 a 1 mm, e può comunque variare su richiesta."
    },
    "dati": [
     {
@@ -295,32 +573,90 @@
       "it": "Diametro del foro"
      },
      "valore": {
-      "it": "da 0,15 a 1 mm, altri su richiesta"
+      "it": "da 0,15 a 1 mm"
      }
     }
    ],
    "condizioni": [
     {
-     "it": "Spese di spedizione calcolate dopo l’ordine."
+     "it": "I costi di spedizione verranno calcolati a seguito dell’ordine."
     }
    ],
    "unita": "pezzi",
-   "parametri": [
+   "opzioni": [
     {
-     "codice": "foro",
+     "codice": "diametro",
      "nome": {
-      "it": "Diametro del foro"
+      "it": "Diametro filiere in diamante"
      },
-     "tipo": "numero",
-     "unita": "mm",
-     "min": 0.15,
-     "max": 1,
-     "nota": {
-      "it": "Da 0,15 a 1 mm. Per altre misure scrivilo nelle note."
-     }
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "0,15 mm"
+      },
+      {
+       "it": "0,20 mm"
+      },
+      {
+       "it": "0,25 mm"
+      },
+      {
+       "it": "0,30 mm"
+      },
+      {
+       "it": "0,35 mm"
+      },
+      {
+       "it": "0,40 mm"
+      },
+      {
+       "it": "0,45 mm"
+      },
+      {
+       "it": "0,50 mm"
+      },
+      {
+       "it": "0,55 mm"
+      },
+      {
+       "it": "0,60 mm"
+      },
+      {
+       "it": "0,65 mm"
+      },
+      {
+       "it": "0,70 mm"
+      },
+      {
+       "it": "0,75 mm"
+      },
+      {
+       "it": "0,80 mm"
+      },
+      {
+       "it": "0,85 mm"
+      },
+      {
+       "it": "0,90 mm"
+      },
+      {
+       "it": "0,95 mm"
+      },
+      {
+       "it": "1,00 mm"
+      }
+     ],
+     "multipla": true,
+     "separa": true,
+     "obbligatoria": true,
+     "altra": {
+      "it": "Altro diametro su richiesta (mm)"
+     },
+     "nota": null,
+     "unita": null
     }
    ],
-   "varianti": null,
+   "gruppo": null,
    "foto": [
     {
      "file": "ricambi/15750-0.webp",
@@ -334,82 +670,157 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15750,
-     "indirizzo": "prodotto/filiere-in-diamante",
-     "nome": "Filiere in diamante"
-    }
-   ],
-   "da_verificare": []
+   "da_verificare": [
+    "Sullo store è anche nella sottocategoria nascosta «Aste temperate e rettificate» (sotto Trafile idrauliche), ma è un ricambio per filo."
+   ]
   },
   {
-   "codice": "aspi",
+   "id": 15746,
+   "codice": "trafile-di-widia",
    "nome": {
-    "it": "Aspi"
+    "it": "Trafile di Widia"
    },
    "categorie": [
-    "per-filo"
-   ],
-   "macchine": [
+    "trafile-idrauliche",
     "trafile-passaggi-multipli"
    ],
    "descrizione": {
-    "it": "Aspi con riporto in cromo per trafile a passaggi multipli."
+    "it": "Le filiere (trafile) in widia sono utilizzate nelle trafile idrauliche per tubo."
    },
    "dati": [],
+   "condizioni": [
+    {
+     "it": "I prezzi sono variabili in base alle scalature necessarie."
+    }
+   ],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "diametro",
+     "nome": {
+      "it": "Diametro filiere in widia"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "da 10,1 mm a 14 mm"
+      },
+      {
+       "it": "da 14,1 mm a 18 mm"
+      },
+      {
+       "it": "da 18,1 mm a 22 mm"
+      },
+      {
+       "it": "da 22,1 mm a 26 mm"
+      },
+      {
+       "it": "da 26,1 mm a 30 mm"
+      },
+      {
+       "it": "da 30,1 mm a 34 mm"
+      },
+      {
+       "it": "da 34,1 mm a 38 mm"
+      },
+      {
+       "it": "da 38,1 mm a 42 mm"
+      },
+      {
+       "it": "da 42,1 mm a 45 mm"
+      },
+      {
+       "it": "da 45,1 mm a 50 mm"
+      },
+      {
+       "it": "da 50,1 mm a 55 mm"
+      },
+      {
+       "it": "da 55,1 mm a 58 mm"
+      },
+      {
+       "it": "da 58,1 mm a 62 mm"
+      },
+      {
+       "it": "da 62,1 mm a 67 mm"
+      },
+      {
+       "it": "da 67,1 mm a 70 mm"
+      },
+      {
+       "it": "da 70,1 mm a 75 mm"
+      },
+      {
+       "it": "da 75,1 mm a 78 mm"
+      },
+      {
+       "it": "da 78,1 mm a 83 mm"
+      }
+     ],
+     "multipla": true,
+     "separa": true,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15746-0.webp",
+     "l": 1100,
+     "a": 825
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "È anche in «Trafile passaggi multipli», ma il testo cita solo le trafile idrauliche per tubo."
+   ]
+  },
+  {
+   "id": 15636,
+   "codice": "aspo-6-gole-trafila-6-passaggi",
+   "nome": {
+    "it": "Aspo 6 gole – Trafila 6 passaggi"
+   },
+   "categorie": [
+    "trafile-passaggi-multipli"
+   ],
+   "descrizione": {
+    "it": "Aspo con riporto in cromo per trafila a 6 passaggi."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Gole"
+     },
+     "valore": {
+      "it": "6"
+     }
+    },
+    {
+     "nome": {
+      "it": "Trafila"
+     },
+     "valore": {
+      "it": "6 passaggi"
+     }
+    }
+   ],
    "condizioni": [],
    "unita": "pezzi",
-   "parametri": [],
-   "varianti": {
+   "opzioni": [],
+   "gruppo": {
+    "codice": "aspi",
     "etichetta": {
      "it": "Versione"
     },
-    "voci": [
-     {
-      "codice": "aspi-6-gole",
-      "nome": {
-       "it": "6 gole"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Trafila"
-        },
-        "valore": {
-         "it": "6 passaggi"
-        }
-       }
-      ],
-      "modelli": [],
-      "visibile": true
-     },
-     {
-      "codice": "aspi-12-gole",
-      "nome": {
-       "it": "12 gole"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Trafila"
-        },
-        "valore": {
-         "it": "12 passaggi"
-        }
-       }
-      ],
-      "modelli": [],
-      "visibile": true
-     }
-    ]
+    "voce": {
+     "it": "6 gole"
+    }
    },
    "foto": [
-    {
-     "file": "ricambi/15739-0.webp",
-     "l": 821,
-     "a": 1100
-    },
     {
      "file": "ricambi/15636-0.webp",
      "l": 822,
@@ -417,87 +828,71 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15636,
-     "indirizzo": "prodotto/aspo-6-gole-trafila-6-passaggi",
-     "nome": "Aspo 6 gole – Trafila 6 passaggi"
-    },
-    {
-     "id": 15739,
-     "indirizzo": "prodotto/aspo-12-gole-trafila-12-passaggi",
-     "nome": "Aspo 12 gole – Trafila 12 passaggi"
-    }
-   ],
    "da_verificare": []
   },
   {
-   "codice": "feltro-per-trafila",
+   "id": 15739,
+   "codice": "aspo-12-gole-trafila-12-passaggi",
    "nome": {
-    "it": "Feltro per trafila"
+    "it": "Aspo 12 gole – Trafila 12 passaggi"
    },
    "categorie": [
-    "per-filo"
-   ],
-   "macchine": [
     "trafile-passaggi-multipli"
    ],
    "descrizione": {
-    "it": "Feltro di ricambio per trafile a passaggi multipli per filo."
+    "it": "Aspo da 12 gole per trafilatrice elettronica, con riporto in cromo per trafila a 12 passaggi."
    },
    "dati": [
     {
      "nome": {
-      "it": "Trafile"
+      "it": "Gole"
      },
      "valore": {
-      "it": "6, 10 e 12 passaggi"
+      "it": "12"
+     }
+    },
+    {
+     "nome": {
+      "it": "Trafila"
+     },
+     "valore": {
+      "it": "12 passaggi"
      }
     }
    ],
-   "condizioni": [
-    {
-     "it": "Ricambio composto da 2 pezzi."
-    },
-    {
-     "it": "Spese di spedizione calcolate dopo l’ordine."
-    }
-   ],
+   "condizioni": [],
    "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
+   "opzioni": [],
+   "gruppo": {
+    "codice": "aspi",
+    "etichetta": {
+     "it": "Versione"
+    },
+    "voce": {
+     "it": "12 gole"
+    }
+   },
    "foto": [
     {
-     "file": "ricambi/15642-0.webp",
-     "l": 1100,
-     "a": 733
+     "file": "ricambi/15739-0.webp",
+     "l": 821,
+     "a": 1100
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15642,
-     "indirizzo": "prodotto/feltro-per-trafila-6-10-12-passaggi",
-     "nome": "Feltro per trafila 6/10/12 passaggi"
-    }
-   ],
-   "da_verificare": [
-    "Nel testo attuale i modelli VM/6P…12PE sono introdotti da «Sfere in ghisa per mulini»: sembra un refuso."
-   ]
+   "da_verificare": []
   },
   {
+   "id": 15639,
    "codice": "bobine-in-titanio",
    "nome": {
     "it": "Bobine in titanio"
    },
    "categorie": [
-    "per-filo"
-   ],
-   "macchine": [
     "trafile-passaggi-multipli"
    ],
    "descrizione": {
-    "it": "Per avvolgere il filo da ricuocere nei forni. Si usano nei bobinatori delle trafile a passaggi multipli. Flange saldate a TIG al nucleo centrale, tornite e forate al centro con foro di trascinamento."
+    "it": "Le bobine in titanio sono utilizzate per avvolgere il filo da ricuocere nei forni, nei bobinatori delle nostre trafile a passaggi multipli per filo. Le flange laterali vengono unite al nucleo centrale tramite saldatura interna a TIG, tornite e forate al centro con foro di trascinamento."
    },
    "dati": [
     {
@@ -505,15 +900,15 @@
       "it": "Diametro flange"
      },
      "valore": {
-      "it": "125 o 140 mm"
+      "it": "125 mm o 140 mm"
      }
     },
     {
      "nome": {
-      "it": "Diametro nucleo"
+      "it": "Diametro nucleo centrale"
      },
      "valore": {
-      "it": "72 o 89 mm"
+      "it": "72 mm o 89 mm"
      }
     },
     {
@@ -527,21 +922,21 @@
    ],
    "condizioni": [
     {
-     "it": "Il prezzo dipende dalle misure e dal costo del titanio."
+     "it": "Il prezzo varia in base alle misure e al costo del titanio."
     },
     {
-     "it": "Spese di spedizione calcolate dopo l’ordine."
+     "it": "I costi di spedizione verranno calcolati a seguito dell’ordine."
     }
    ],
    "unita": "pezzi",
-   "parametri": [
+   "opzioni": [
     {
      "codice": "flange",
      "nome": {
       "it": "Diametro flange"
      },
      "tipo": "scelta",
-     "opzioni": [
+     "voci": [
       {
        "it": "125 mm"
       },
@@ -549,15 +944,20 @@
        "it": "140 mm"
       }
      ],
-     "nota": null
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
     },
     {
      "codice": "nucleo",
      "nome": {
-      "it": "Diametro nucleo"
+      "it": "Diametro nucleo centrale"
      },
      "tipo": "scelta",
-     "opzioni": [
+     "voci": [
       {
        "it": "72 mm"
       },
@@ -565,21 +965,29 @@
        "it": "89 mm"
       }
      ],
-     "nota": null
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
     },
     {
      "codice": "lunghezza",
      "nome": {
-      "it": "Lunghezza bobina"
+      "it": "Lunghezza della bobina"
      },
      "tipo": "numero",
-     "unita": "mm",
-     "min": null,
-     "max": null,
-     "nota": null
+     "voci": [],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": "mm"
     }
    ],
-   "varianti": null,
+   "gruppo": null,
    "foto": [
     {
      "file": "ricambi/15639-0.webp",
@@ -588,139 +996,1539 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15639,
-     "indirizzo": "prodotto/bobine-in-titanio",
-     "nome": "Bobine in titanio"
-    }
-   ],
-   "da_verificare": []
-  },
-  {
-   "codice": "trafile-di-widia",
-   "nome": {
-    "it": "Trafile di widia"
-   },
-   "categorie": [
-    "per-tubo"
-   ],
-   "macchine": [
-    "trafile-idrauliche"
-   ],
-   "descrizione": {
-    "it": "Filiere in widia per trafile idrauliche per tubo."
-   },
-   "dati": [],
-   "condizioni": [
-    {
-     "it": "Il prezzo dipende dalle scalature necessarie."
-    }
-   ],
-   "unita": "pezzi",
-   "parametri": [
-    {
-     "codice": "scalature",
-     "nome": {
-      "it": "Scalature necessarie"
-     },
-     "tipo": "testo",
-     "nota": {
-      "it": "Per esempio: 25 – 23,5 – 22 mm"
-     }
-    }
-   ],
-   "varianti": null,
-   "foto": [
-    {
-     "file": "ricambi/15746-0.webp",
-     "l": 1100,
-     "a": 825
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15746,
-     "indirizzo": "prodotto/trafile-di-widia",
-     "nome": "Trafile di Widia"
-    }
-   ],
    "da_verificare": [
-    "Oggi è anche nella categoria «Trafile passaggi multipli», ma il testo cita solo le trafile idrauliche."
+    "Descrizione breve copiata da un altro articolo: usata quella lunga."
    ]
   },
   {
-   "codice": "ganasce-per-trafila-idraulica",
+   "id": 15642,
+   "codice": "feltro-per-trafila-6-10-12-passaggi",
    "nome": {
-    "it": "Ganasce per trafila idraulica"
+    "it": "Feltro per trafila 6/10/12 passaggi"
    },
    "categorie": [
-    "per-tubo"
+    "trafile-passaggi-multipli"
    ],
-   "macchine": [
+   "descrizione": {
+    "it": "Feltro per trafile a passaggi multipli per filo."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Trafile"
+     },
+     "valore": {
+      "it": "6, 10 e 12 passaggi"
+     }
+    }
+   ],
+   "condizioni": [
+    {
+     "it": "I feltri vengono venduti a ricambio, composto da 2 pezzi."
+    },
+    {
+     "it": "I costi di spedizione verranno calcolati a seguito dell’ordine."
+    }
+   ],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "trafila",
+     "nome": {
+      "it": "Trafile multiple"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "Trafila 6 passaggi VM/6P"
+      },
+      {
+       "it": "Trafila 6 passaggi VM/6P2"
+      },
+      {
+       "it": "Trafila 10 passaggi VM/10P"
+      },
+      {
+       "it": "Trafila 10 passaggi VM/10P2"
+      },
+      {
+       "it": "Trafila 12 passaggi VM/12P"
+      },
+      {
+       "it": "Trafila 12 passaggi VM/12P2"
+      },
+      {
+       "it": "Trafila 12 passaggi VM/12PE"
+      }
+     ],
+     "multipla": true,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15642-0.webp",
+     "l": 1100,
+     "a": 733
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Nel testo i modelli sono introdotti da «Sfere in ghisa per mulini»: refuso, tolto."
+   ]
+  },
+  {
+   "id": 15635,
+   "codice": "smandrinatore-manuale-st18",
+   "nome": {
+    "it": "Smandrinatore manuale ST18"
+   },
+   "categorie": [
+    "trafile",
     "trafile-idrauliche"
    ],
    "descrizione": {
-    "it": "Ganasce per carrello, con incastro a coda di rondine."
+    "it": "Smandrinatore manuale tondo per trafile idrauliche per tubo."
    },
-   "dati": [],
+   "dati": [
+    {
+     "nome": {
+      "it": "Rulli"
+     },
+     "valore": {
+      "it": "3"
+     }
+    },
+    {
+     "nome": {
+      "it": "Diametro del tubo"
+     },
+     "valore": {
+      "it": "da 5 a 18 mm"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "smandrinatori",
+    "etichetta": {
+     "it": "Modello"
+    },
+    "voce": {
+     "it": "ST18"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15547-0.webp",
+     "l": 825,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "È nella categoria Per filo › Trafile, come sullo store, ma serve per il tubo.",
+    "La foto è la stessa dello smandrinatore VM/SM20."
+   ]
+  },
+  {
+   "id": 15547,
+   "codice": "smandrinatore-manuale-da-20-a-5-mm",
+   "nome": {
+    "it": "Smandrinatore manuale da 20 a 5 mm"
+   },
+   "categorie": [
+    "trafile",
+    "trafile-idrauliche"
+   ],
+   "descrizione": {
+    "it": "Smandrinatore manuale VM/SM20 da utilizzare su trafile idrauliche per tubo."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Diametro del tubo"
+     },
+     "valore": {
+      "it": "da 20 a 5 mm"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "smandrinatori",
+    "etichetta": {
+     "it": "Modello"
+    },
+    "voce": {
+     "it": "VM/SM20"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15547-0.webp",
+     "l": 825,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "È nella categoria Per filo › Trafile, come sullo store, ma serve per il tubo."
+   ]
+  },
+  {
+   "id": 15631,
+   "codice": "smandrinatore-manuale-vm-sm30-da-30-a-10-mm",
+   "nome": {
+    "it": "Smandrinatore manuale VM/SM30 da 30 a 10 mm"
+   },
+   "categorie": [
+    "trafile",
+    "trafile-idrauliche"
+   ],
+   "descrizione": {
+    "it": "Smandrinatore manuale VM/SM30 da applicare alle trafile idrauliche per tubo. Gruppo indispensabile per la smandrinatura del tubo utilizzato nel ciclo di lavorazione per diminuire spessore e diametro dei tubi con mandrino interno."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Diametro del tubo"
+     },
+     "valore": {
+      "it": "da 30 a 10 mm"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "smandrinatori",
+    "etichetta": {
+     "it": "Modello"
+    },
+    "voce": {
+     "it": "VM/SM30"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15631-0.webp",
+     "l": 441,
+     "a": 400
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "È nella categoria Per filo › Trafile, come sullo store, ma serve per il tubo."
+   ]
+  },
+  {
+   "id": 15732,
+   "codice": "barre-temperate-e-rettificate-da-metri-1_5",
+   "nome": {
+    "it": "Barre temperate e rettificate da metri 1,5"
+   },
+   "categorie": [
+    "trafile-idrauliche"
+   ],
+   "descrizione": {
+    "it": "Barre in acciaio CF53 cementate e rettificate con tolleranza sul diametro h6."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Lunghezza"
+     },
+     "valore": {
+      "it": "1,5 m"
+     }
+    },
+    {
+     "nome": {
+      "it": "Diametro"
+     },
+     "valore": {
+      "it": "da 3 a 36 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Rugosità RA"
+     },
+     "valore": {
+      "it": "0,20 – 0,30"
+     }
+    },
+    {
+     "nome": {
+      "it": "Tempra superficiale"
+     },
+     "valore": {
+      "it": "tra 54 e 61 HRC"
+     }
+    },
+    {
+     "nome": {
+      "it": "Tolleranza sul diametro"
+     },
+     "valore": {
+      "it": "h6"
+     }
+    }
+   ],
+   "condizioni": [
+    {
+     "it": "Per alcune forniture può essere richiesto un quantitativo minimo."
+    },
+    {
+     "it": "Il prezzo varia in base ai diametri richiesti."
+    },
+    {
+     "it": "I costi di spedizione verranno calcolati a seguito dell’ordine."
+    }
+   ],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "diametro",
+     "nome": {
+      "it": "Seleziona un diametro (mm)"
+     },
+     "tipo": "elenco",
+     "voci": [
+      {
+       "it": "3"
+      },
+      {
+       "it": "4"
+      },
+      {
+       "it": "4,5"
+      },
+      {
+       "it": "5"
+      },
+      {
+       "it": "6"
+      },
+      {
+       "it": "6,5"
+      },
+      {
+       "it": "7"
+      },
+      {
+       "it": "8"
+      },
+      {
+       "it": "8,5"
+      },
+      {
+       "it": "9"
+      },
+      {
+       "it": "9,5"
+      },
+      {
+       "it": "10"
+      },
+      {
+       "it": "10,5"
+      },
+      {
+       "it": "11"
+      },
+      {
+       "it": "11,5"
+      },
+      {
+       "it": "12"
+      },
+      {
+       "it": "12,5"
+      },
+      {
+       "it": "13"
+      },
+      {
+       "it": "13,5"
+      },
+      {
+       "it": "14"
+      },
+      {
+       "it": "14,5"
+      },
+      {
+       "it": "15"
+      },
+      {
+       "it": "15,5"
+      },
+      {
+       "it": "16"
+      },
+      {
+       "it": "16,5"
+      },
+      {
+       "it": "17"
+      },
+      {
+       "it": "17,5"
+      },
+      {
+       "it": "18"
+      },
+      {
+       "it": "18,5"
+      },
+      {
+       "it": "19"
+      },
+      {
+       "it": "19,5"
+      },
+      {
+       "it": "20"
+      },
+      {
+       "it": "20,5"
+      },
+      {
+       "it": "21"
+      },
+      {
+       "it": "21,5"
+      },
+      {
+       "it": "22"
+      },
+      {
+       "it": "22,5"
+      },
+      {
+       "it": "23"
+      },
+      {
+       "it": "23,5"
+      },
+      {
+       "it": "24"
+      },
+      {
+       "it": "24,5"
+      },
+      {
+       "it": "25"
+      },
+      {
+       "it": "25,5"
+      },
+      {
+       "it": "26"
+      },
+      {
+       "it": "27"
+      },
+      {
+       "it": "28"
+      },
+      {
+       "it": "29"
+      },
+      {
+       "it": "36"
+      }
+     ],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": "mm"
+    }
+   ],
+   "gruppo": {
+    "codice": "barre",
+    "etichetta": {
+     "it": "Lunghezza"
+    },
+    "voce": {
+     "it": "1,5 m"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15738-0.webp",
+     "l": 858,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": []
+  },
+  {
+   "id": 15735,
+   "codice": "barre-temperate-e-rettificate-da-metri-3",
+   "nome": {
+    "it": "Barre temperate e rettificate da metri 3"
+   },
+   "categorie": [
+    "trafile-idrauliche"
+   ],
+   "descrizione": {
+    "it": "Barre in acciaio CF53 cementate e rettificate con tolleranza sul diametro h6."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Lunghezza"
+     },
+     "valore": {
+      "it": "3 m"
+     }
+    },
+    {
+     "nome": {
+      "it": "Diametro"
+     },
+     "valore": {
+      "it": "da 3 a 36 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Rugosità RA"
+     },
+     "valore": {
+      "it": "0,20 – 0,30"
+     }
+    },
+    {
+     "nome": {
+      "it": "Tempra superficiale"
+     },
+     "valore": {
+      "it": "tra 54 e 61 HRC"
+     }
+    },
+    {
+     "nome": {
+      "it": "Tolleranza sul diametro"
+     },
+     "valore": {
+      "it": "h6"
+     }
+    }
+   ],
+   "condizioni": [
+    {
+     "it": "Per alcune forniture può essere richiesto un quantitativo minimo."
+    },
+    {
+     "it": "Il prezzo varia in base ai diametri richiesti."
+    },
+    {
+     "it": "I costi di spedizione verranno calcolati a seguito dell’ordine."
+    }
+   ],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "diametro",
+     "nome": {
+      "it": "Seleziona un diametro (mm)"
+     },
+     "tipo": "elenco",
+     "voci": [
+      {
+       "it": "3"
+      },
+      {
+       "it": "4"
+      },
+      {
+       "it": "4,5"
+      },
+      {
+       "it": "5"
+      },
+      {
+       "it": "6"
+      },
+      {
+       "it": "6,5"
+      },
+      {
+       "it": "7"
+      },
+      {
+       "it": "8"
+      },
+      {
+       "it": "8,5"
+      },
+      {
+       "it": "9"
+      },
+      {
+       "it": "9,5"
+      },
+      {
+       "it": "10"
+      },
+      {
+       "it": "10,5"
+      },
+      {
+       "it": "11"
+      },
+      {
+       "it": "11,5"
+      },
+      {
+       "it": "12"
+      },
+      {
+       "it": "12,5"
+      },
+      {
+       "it": "13"
+      },
+      {
+       "it": "13,5"
+      },
+      {
+       "it": "14"
+      },
+      {
+       "it": "14,5"
+      },
+      {
+       "it": "15"
+      },
+      {
+       "it": "15,5"
+      },
+      {
+       "it": "16"
+      },
+      {
+       "it": "16,5"
+      },
+      {
+       "it": "17"
+      },
+      {
+       "it": "17,5"
+      },
+      {
+       "it": "18"
+      },
+      {
+       "it": "18,5"
+      },
+      {
+       "it": "19"
+      },
+      {
+       "it": "19,5"
+      },
+      {
+       "it": "20"
+      },
+      {
+       "it": "20,5"
+      },
+      {
+       "it": "21"
+      },
+      {
+       "it": "21,5"
+      },
+      {
+       "it": "22"
+      },
+      {
+       "it": "22,5"
+      },
+      {
+       "it": "23"
+      },
+      {
+       "it": "23,5"
+      },
+      {
+       "it": "24"
+      },
+      {
+       "it": "24,5"
+      },
+      {
+       "it": "25"
+      },
+      {
+       "it": "25,5"
+      },
+      {
+       "it": "26"
+      },
+      {
+       "it": "27"
+      },
+      {
+       "it": "28"
+      },
+      {
+       "it": "29"
+      },
+      {
+       "it": "36"
+      }
+     ],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": "mm"
+    }
+   ],
+   "gruppo": {
+    "codice": "barre",
+    "etichetta": {
+     "it": "Lunghezza"
+    },
+    "voce": {
+     "it": "3 m"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15738-0.webp",
+     "l": 858,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": []
+  },
+  {
+   "id": 15736,
+   "codice": "barre-temperate-e-rettificate-da-metri-4",
+   "nome": {
+    "it": "Barre temperate e rettificate da metri 4"
+   },
+   "categorie": [
+    "trafile-idrauliche"
+   ],
+   "descrizione": {
+    "it": "Barre in acciaio CF53 cementate e rettificate con tolleranza sul diametro h6."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Lunghezza"
+     },
+     "valore": {
+      "it": "4 m"
+     }
+    },
+    {
+     "nome": {
+      "it": "Diametro"
+     },
+     "valore": {
+      "it": "da 3 a 36 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Rugosità RA"
+     },
+     "valore": {
+      "it": "0,20 – 0,30"
+     }
+    },
+    {
+     "nome": {
+      "it": "Tempra superficiale"
+     },
+     "valore": {
+      "it": "tra 54 e 61 HRC"
+     }
+    },
+    {
+     "nome": {
+      "it": "Tolleranza sul diametro"
+     },
+     "valore": {
+      "it": "h6"
+     }
+    }
+   ],
+   "condizioni": [
+    {
+     "it": "Per alcune forniture può essere richiesto un quantitativo minimo."
+    },
+    {
+     "it": "Il prezzo varia in base ai diametri richiesti."
+    },
+    {
+     "it": "I costi di spedizione verranno calcolati a seguito dell’ordine."
+    }
+   ],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "diametro",
+     "nome": {
+      "it": "Seleziona un diametro (mm)"
+     },
+     "tipo": "elenco",
+     "voci": [
+      {
+       "it": "3"
+      },
+      {
+       "it": "4"
+      },
+      {
+       "it": "4,5"
+      },
+      {
+       "it": "5"
+      },
+      {
+       "it": "6"
+      },
+      {
+       "it": "6,5"
+      },
+      {
+       "it": "7"
+      },
+      {
+       "it": "8"
+      },
+      {
+       "it": "8,5"
+      },
+      {
+       "it": "9"
+      },
+      {
+       "it": "9,5"
+      },
+      {
+       "it": "10"
+      },
+      {
+       "it": "10,5"
+      },
+      {
+       "it": "11"
+      },
+      {
+       "it": "11,5"
+      },
+      {
+       "it": "12"
+      },
+      {
+       "it": "12,5"
+      },
+      {
+       "it": "13"
+      },
+      {
+       "it": "13,5"
+      },
+      {
+       "it": "14"
+      },
+      {
+       "it": "14,5"
+      },
+      {
+       "it": "15"
+      },
+      {
+       "it": "15,5"
+      },
+      {
+       "it": "16"
+      },
+      {
+       "it": "16,5"
+      },
+      {
+       "it": "17"
+      },
+      {
+       "it": "17,5"
+      },
+      {
+       "it": "18"
+      },
+      {
+       "it": "18,5"
+      },
+      {
+       "it": "19"
+      },
+      {
+       "it": "19,5"
+      },
+      {
+       "it": "20"
+      },
+      {
+       "it": "20,5"
+      },
+      {
+       "it": "21"
+      },
+      {
+       "it": "21,5"
+      },
+      {
+       "it": "22"
+      },
+      {
+       "it": "22,5"
+      },
+      {
+       "it": "23"
+      },
+      {
+       "it": "23,5"
+      },
+      {
+       "it": "24"
+      },
+      {
+       "it": "24,5"
+      },
+      {
+       "it": "25"
+      },
+      {
+       "it": "25,5"
+      },
+      {
+       "it": "26"
+      },
+      {
+       "it": "27"
+      },
+      {
+       "it": "28"
+      },
+      {
+       "it": "29"
+      },
+      {
+       "it": "36"
+      }
+     ],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": "mm"
+    }
+   ],
+   "gruppo": {
+    "codice": "barre",
+    "etichetta": {
+     "it": "Lunghezza"
+    },
+    "voce": {
+     "it": "4 m"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15738-0.webp",
+     "l": 858,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": []
+  },
+  {
+   "id": 15737,
+   "codice": "barre-temperate-e-rettificate-da-metri-5",
+   "nome": {
+    "it": "Barre temperate e rettificate da metri 5"
+   },
+   "categorie": [
+    "trafile-idrauliche"
+   ],
+   "descrizione": {
+    "it": "Barre in acciaio CF53 cementate e rettificate con tolleranza sul diametro h6."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Lunghezza"
+     },
+     "valore": {
+      "it": "5 m"
+     }
+    },
+    {
+     "nome": {
+      "it": "Diametro"
+     },
+     "valore": {
+      "it": "da 3 a 36 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Rugosità RA"
+     },
+     "valore": {
+      "it": "0,20 – 0,30"
+     }
+    },
+    {
+     "nome": {
+      "it": "Tempra superficiale"
+     },
+     "valore": {
+      "it": "tra 54 e 61 HRC"
+     }
+    },
+    {
+     "nome": {
+      "it": "Tolleranza sul diametro"
+     },
+     "valore": {
+      "it": "h6"
+     }
+    }
+   ],
+   "condizioni": [
+    {
+     "it": "Per alcune forniture può essere richiesto un quantitativo minimo."
+    },
+    {
+     "it": "Il prezzo varia in base ai diametri richiesti."
+    },
+    {
+     "it": "I costi di spedizione verranno calcolati a seguito dell’ordine."
+    }
+   ],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "diametro",
+     "nome": {
+      "it": "Seleziona un diametro (mm)"
+     },
+     "tipo": "elenco",
+     "voci": [
+      {
+       "it": "3"
+      },
+      {
+       "it": "4"
+      },
+      {
+       "it": "4,5"
+      },
+      {
+       "it": "5"
+      },
+      {
+       "it": "6"
+      },
+      {
+       "it": "6,5"
+      },
+      {
+       "it": "7"
+      },
+      {
+       "it": "8"
+      },
+      {
+       "it": "8,5"
+      },
+      {
+       "it": "9"
+      },
+      {
+       "it": "9,5"
+      },
+      {
+       "it": "10"
+      },
+      {
+       "it": "10,5"
+      },
+      {
+       "it": "11"
+      },
+      {
+       "it": "11,5"
+      },
+      {
+       "it": "12"
+      },
+      {
+       "it": "12,5"
+      },
+      {
+       "it": "13"
+      },
+      {
+       "it": "13,5"
+      },
+      {
+       "it": "14"
+      },
+      {
+       "it": "14,5"
+      },
+      {
+       "it": "15"
+      },
+      {
+       "it": "15,5"
+      },
+      {
+       "it": "16"
+      },
+      {
+       "it": "16,5"
+      },
+      {
+       "it": "17"
+      },
+      {
+       "it": "17,5"
+      },
+      {
+       "it": "18"
+      },
+      {
+       "it": "18,5"
+      },
+      {
+       "it": "19"
+      },
+      {
+       "it": "19,5"
+      },
+      {
+       "it": "20"
+      },
+      {
+       "it": "20,5"
+      },
+      {
+       "it": "21"
+      },
+      {
+       "it": "21,5"
+      },
+      {
+       "it": "22"
+      },
+      {
+       "it": "22,5"
+      },
+      {
+       "it": "23"
+      },
+      {
+       "it": "23,5"
+      },
+      {
+       "it": "24"
+      },
+      {
+       "it": "24,5"
+      },
+      {
+       "it": "25"
+      },
+      {
+       "it": "25,5"
+      },
+      {
+       "it": "26"
+      },
+      {
+       "it": "27"
+      },
+      {
+       "it": "28"
+      },
+      {
+       "it": "29"
+      },
+      {
+       "it": "36"
+      }
+     ],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": "mm"
+    }
+   ],
+   "gruppo": {
+    "codice": "barre",
+    "etichetta": {
+     "it": "Lunghezza"
+    },
+    "voce": {
+     "it": "5 m"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15738-0.webp",
+     "l": 858,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": []
+  },
+  {
+   "id": 15738,
+   "codice": "barre-temperate-e-rettificate-da-metri-6",
+   "nome": {
+    "it": "Barre temperate e rettificate da metri 6"
+   },
+   "categorie": [
+    "trafile-idrauliche"
+   ],
+   "descrizione": {
+    "it": "Barre in acciaio CF53 cementate e rettificate con tolleranza sul diametro h6."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Lunghezza"
+     },
+     "valore": {
+      "it": "6 m"
+     }
+    },
+    {
+     "nome": {
+      "it": "Diametro"
+     },
+     "valore": {
+      "it": "da 3 a 36 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Rugosità RA"
+     },
+     "valore": {
+      "it": "0,20 – 0,30"
+     }
+    },
+    {
+     "nome": {
+      "it": "Tempra superficiale"
+     },
+     "valore": {
+      "it": "tra 54 e 61 HRC"
+     }
+    },
+    {
+     "nome": {
+      "it": "Tolleranza sul diametro"
+     },
+     "valore": {
+      "it": "h6"
+     }
+    }
+   ],
+   "condizioni": [
+    {
+     "it": "Per alcune forniture può essere richiesto un quantitativo minimo."
+    },
+    {
+     "it": "Il prezzo varia in base ai diametri richiesti."
+    },
+    {
+     "it": "I costi di spedizione verranno calcolati a seguito dell’ordine."
+    }
+   ],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "diametro",
+     "nome": {
+      "it": "Seleziona un diametro (mm)"
+     },
+     "tipo": "elenco",
+     "voci": [
+      {
+       "it": "3"
+      },
+      {
+       "it": "4"
+      },
+      {
+       "it": "4,5"
+      },
+      {
+       "it": "5"
+      },
+      {
+       "it": "6"
+      },
+      {
+       "it": "6,5"
+      },
+      {
+       "it": "7"
+      },
+      {
+       "it": "8"
+      },
+      {
+       "it": "8,5"
+      },
+      {
+       "it": "9"
+      },
+      {
+       "it": "9,5"
+      },
+      {
+       "it": "10"
+      },
+      {
+       "it": "10,5"
+      },
+      {
+       "it": "11"
+      },
+      {
+       "it": "11,5"
+      },
+      {
+       "it": "12"
+      },
+      {
+       "it": "12,5"
+      },
+      {
+       "it": "13"
+      },
+      {
+       "it": "13,5"
+      },
+      {
+       "it": "14"
+      },
+      {
+       "it": "14,5"
+      },
+      {
+       "it": "15"
+      },
+      {
+       "it": "15,5"
+      },
+      {
+       "it": "16"
+      },
+      {
+       "it": "16,5"
+      },
+      {
+       "it": "17"
+      },
+      {
+       "it": "17,5"
+      },
+      {
+       "it": "18"
+      },
+      {
+       "it": "18,5"
+      },
+      {
+       "it": "19"
+      },
+      {
+       "it": "19,5"
+      },
+      {
+       "it": "20"
+      },
+      {
+       "it": "20,5"
+      },
+      {
+       "it": "21"
+      },
+      {
+       "it": "21,5"
+      },
+      {
+       "it": "22"
+      },
+      {
+       "it": "22,5"
+      },
+      {
+       "it": "23"
+      },
+      {
+       "it": "23,5"
+      },
+      {
+       "it": "24"
+      },
+      {
+       "it": "24,5"
+      },
+      {
+       "it": "25"
+      },
+      {
+       "it": "25,5"
+      },
+      {
+       "it": "26"
+      },
+      {
+       "it": "27"
+      },
+      {
+       "it": "28"
+      },
+      {
+       "it": "29"
+      },
+      {
+       "it": "36"
+      }
+     ],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": "mm"
+    }
+   ],
+   "gruppo": {
+    "codice": "barre",
+    "etichetta": {
+     "it": "Lunghezza"
+    },
+    "voce": {
+     "it": "6 m"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15738-0.webp",
+     "l": 858,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": []
+  },
+  {
+   "id": 15764,
+   "codice": "ganasce-per-trafila-idraulica-10-000-kg-a-coda-di-rondine",
+   "nome": {
+    "it": "Ganasce per trafila idraulica 10.000 kg a coda di rondine"
+   },
+   "categorie": [
+    "trafile-idrauliche"
+   ],
+   "descrizione": {
+    "it": "Ganasce per carrello a coppia, utilizzate nelle trafile idrauliche per tubo."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Portata"
+     },
+     "valore": {
+      "it": "10.000 kg"
+     }
+    },
+    {
+     "nome": {
+      "it": "Fissaggio"
+     },
+     "valore": {
+      "it": "incastro a coda di rondine"
+     }
+    }
+   ],
    "condizioni": [
     {
      "it": "Vendute a coppia."
     }
    ],
-   "unita": "coppie",
-   "parametri": [],
-   "varianti": {
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "tipo",
+     "nome": {
+      "it": "Dimensioni"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "60 × 63 mm, spessore 10 mm, incastro 50 mm"
+      },
+      {
+       "it": "65 × 48 mm, spessore 6 mm, incastro 33 mm"
+      }
+     ],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": {
+    "codice": "ganasce",
     "etichetta": {
      "it": "Portata"
     },
-    "voci": [
-     {
-      "codice": "ganasce-per-trafila-idraulica-10000",
-      "nome": {
-       "it": "10.000 kg"
-      },
-      "dati": [],
-      "modelli": [],
-      "visibile": true
-     },
-     {
-      "codice": "ganasce-per-trafila-idraulica-30000",
-      "nome": {
-       "it": "30.000 kg"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Dimensioni"
-        },
-        "valore": {
-         "it": "116 × 84 mm"
-        }
-       },
-       {
-        "nome": {
-         "it": "Spessore"
-        },
-        "valore": {
-         "it": "16 mm"
-        }
-       },
-       {
-        "nome": {
-         "it": "Incastro"
-        },
-        "valore": {
-         "it": "53,5 mm"
-        }
-       }
-      ],
-      "modelli": [],
-      "visibile": true
-     }
-    ]
+    "voce": {
+     "it": "10.000 kg"
+    }
    },
    "foto": [
     {
@@ -732,7 +2540,76 @@
      "file": "ricambi/15764-1.webp",
      "l": 1099,
      "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "La descrizione lunga parla di ganasce da 2.000 kg (40 × 45 mm, incastro 22 mm, foro 20 mm): su mechanicalparts.it è un articolo a parte. Qui sono rimaste le due misure da 10.000 kg."
+   ]
+  },
+  {
+   "id": 15759,
+   "codice": "ganasce-per-trafila-idraulica-30000-kg",
+   "nome": {
+    "it": "Ganasce per trafila idraulica 30000 kg"
+   },
+   "categorie": [
+    "trafile-idrauliche"
+   ],
+   "descrizione": {
+    "it": "Ganasce per carrello a coppia, utilizzate nella trafila idraulica 30.000 kg."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Portata"
+     },
+     "valore": {
+      "it": "30.000 kg"
+     }
     },
+    {
+     "nome": {
+      "it": "Dimensioni"
+     },
+     "valore": {
+      "it": "116 × 84 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Spessore"
+     },
+     "valore": {
+      "it": "16 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Incastro a coda di rondine"
+     },
+     "valore": {
+      "it": "53,5 mm"
+     }
+    }
+   ],
+   "condizioni": [
+    {
+     "it": "Vendute a coppia."
+    }
+   ],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "ganasce",
+    "etichetta": {
+     "it": "Portata"
+    },
+    "voce": {
+     "it": "30.000 kg"
+    }
+   },
+   "foto": [
     {
      "file": "ricambi/15759-0.webp",
      "l": 822,
@@ -740,412 +2617,41 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15764,
-     "indirizzo": "prodotto/ganasce-per-trafila-idraulica-10-000-kg-a-coda-di-rondine",
-     "nome": "Ganasce per trafila idraulica 10.000 kg a coda di rondine"
-    },
-    {
-     "id": 15759,
-     "indirizzo": "prodotto/ganasce-per-trafila-idraulica-30000-kg",
-     "nome": "Ganasce per trafila idraulica 30000 kg"
-    }
-   ],
-   "da_verificare": [
-    "Ganasce 10.000 kg: il testo parla di 2.000 kg (40 × 45 mm, incastro 22, foro 20) e la descrizione breve di altre due misure (60 × 63 e 65 × 48). Misure tolte finché non sono confermate; forse sono più articoli distinti."
-   ]
+   "da_verificare": []
   },
   {
-   "codice": "smandrinatori-manuali",
+   "id": 15722,
+   "codice": "rullo-per-raddrizzatore-completo-di-boccole-vm-mrt5",
    "nome": {
-    "it": "Smandrinatori manuali"
+    "it": "Rullo per raddrizzatore completo di boccole VM/MRT5"
    },
    "categorie": [
-    "per-tubo"
-   ],
-   "macchine": [
-    "trafile-idrauliche"
+    "raddrizzatori"
    ],
    "descrizione": {
-    "it": "Da applicare alle trafile idrauliche: servono a smandrinare il tubo lavorato con mandrino interno."
-   },
-   "dati": [],
-   "condizioni": [],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": {
-    "etichetta": {
-     "it": "Modello"
-    },
-    "voci": [
-     {
-      "codice": "smandrinatori-manuali-st18",
-      "nome": {
-       "it": "ST18"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Tubo"
-        },
-        "valore": {
-         "it": "da 5 a 18 mm"
-        }
-       },
-       {
-        "nome": {
-         "it": "Rulli"
-        },
-        "valore": {
-         "it": "3"
-        }
-       }
-      ],
-      "modelli": [],
-      "visibile": true
-     },
-     {
-      "codice": "smandrinatori-manuali-sm20",
-      "nome": {
-       "it": "VM/SM20"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Tubo"
-        },
-        "valore": {
-         "it": "da 20 a 5 mm"
-        }
-       }
-      ],
-      "modelli": [],
-      "visibile": true
-     },
-     {
-      "codice": "smandrinatori-manuali-sm30",
-      "nome": {
-       "it": "VM/SM30"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Tubo"
-        },
-        "valore": {
-         "it": "da 30 a 10 mm"
-        }
-       }
-      ],
-      "modelli": [],
-      "visibile": true
-     }
-    ]
-   },
-   "foto": [
-    {
-     "file": "ricambi/15547-0.webp",
-     "l": 825,
-     "a": 1100
-    },
-    {
-     "file": "ricambi/15635-0.webp",
-     "l": 825,
-     "a": 1100
-    },
-    {
-     "file": "ricambi/15631-0.webp",
-     "l": 441,
-     "a": 400
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15635,
-     "indirizzo": "prodotto/smandrinatore-manuale-st18",
-     "nome": "Smandrinatore manuale ST18"
-    },
-    {
-     "id": 15547,
-     "indirizzo": "prodotto/smandrinatore-manuale-da-20-a-5-mm",
-     "nome": "Smandrinatore manuale da 20 a 5 mm"
-    },
-    {
-     "id": 15631,
-     "indirizzo": "prodotto/smandrinatore-manuale-vm-sm30-da-30-a-10-mm",
-     "nome": "Smandrinatore manuale VM/SM30 da 30 a 10 mm"
-    }
-   ],
-   "da_verificare": [
-    "Oggi sono anche nella categoria «Per filo», ma servono per il tubo."
-   ]
-  },
-  {
-   "codice": "barre-temperate-e-rettificate",
-   "nome": {
-    "it": "Barre temperate e rettificate"
-   },
-   "categorie": [
-    "per-tubo"
-   ],
-   "macchine": [
-    "trafile-idrauliche"
-   ],
-   "descrizione": {
-    "it": "Barre in acciaio CF53 cementate e rettificate."
+    "it": "Rullo per raddrizzatubo VM/MRT5 completo di boccole. I raddrizzatori sono dotati di 5 gruppi di raddrizzatura costituiti da coppie di rulli iperbolici montati obliquamente e con inclinazione contraria per ogni coppia."
    },
    "dati": [
     {
      "nome": {
-      "it": "Diametro"
+      "it": "Diametro del tubo"
      },
      "valore": {
-      "it": "da 3 a 36 mm"
-     }
-    },
-    {
-     "nome": {
-      "it": "Tolleranza sul diametro"
-     },
-     "valore": {
-      "it": "h6"
-     }
-    },
-    {
-     "nome": {
-      "it": "Rugosità Ra"
-     },
-     "valore": {
-      "it": "0,20 – 0,30"
-     }
-    },
-    {
-     "nome": {
-      "it": "Durezza superficiale"
-     },
-     "valore": {
-      "it": "54 – 61 HRC"
+      "it": "da 3 a 11 mm"
      }
     }
    ],
-   "condizioni": [
-    {
-     "it": "Per alcune forniture può servire una quantità minima."
-    },
-    {
-     "it": "Il prezzo dipende dal diametro."
-    },
-    {
-     "it": "Spese di spedizione calcolate dopo l’ordine."
-    }
-   ],
-   "unita": "pezzi",
-   "parametri": [
-    {
-     "codice": "diametro",
-     "nome": {
-      "it": "Diametro"
-     },
-     "tipo": "numero",
-     "unita": "mm",
-     "min": 3,
-     "max": 36,
-     "nota": {
-      "it": "Da 3 a 36 mm"
-     }
-    }
-   ],
-   "varianti": {
-    "etichetta": {
-     "it": "Lunghezza"
-    },
-    "voci": [
-     {
-      "codice": "barre-temperate-e-rettificate-1-5m",
-      "nome": {
-       "it": "1,5 m"
-      },
-      "dati": [],
-      "modelli": [],
-      "visibile": true
-     },
-     {
-      "codice": "barre-temperate-e-rettificate-3m",
-      "nome": {
-       "it": "3 m"
-      },
-      "dati": [],
-      "modelli": [],
-      "visibile": true
-     },
-     {
-      "codice": "barre-temperate-e-rettificate-4m",
-      "nome": {
-       "it": "4 m"
-      },
-      "dati": [],
-      "modelli": [],
-      "visibile": true
-     },
-     {
-      "codice": "barre-temperate-e-rettificate-5m",
-      "nome": {
-       "it": "5 m"
-      },
-      "dati": [],
-      "modelli": [],
-      "visibile": true
-     },
-     {
-      "codice": "barre-temperate-e-rettificate-6m",
-      "nome": {
-       "it": "6 m"
-      },
-      "dati": [],
-      "modelli": [],
-      "visibile": true
-     }
-    ]
-   },
-   "foto": [
-    {
-     "file": "ricambi/15738-0.webp",
-     "l": 858,
-     "a": 1100
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15732,
-     "indirizzo": "prodotto/barre-temperate-e-rettificate-da-metri-1_5",
-     "nome": "Barre temperate e rettificate da metri 1,5"
-    },
-    {
-     "id": 15735,
-     "indirizzo": "prodotto/barre-temperate-e-rettificate-da-metri-3",
-     "nome": "Barre temperate e rettificate da metri 3"
-    },
-    {
-     "id": 15736,
-     "indirizzo": "prodotto/barre-temperate-e-rettificate-da-metri-4",
-     "nome": "Barre temperate e rettificate da metri 4"
-    },
-    {
-     "id": 15737,
-     "indirizzo": "prodotto/barre-temperate-e-rettificate-da-metri-5",
-     "nome": "Barre temperate e rettificate da metri 5"
-    },
-    {
-     "id": 15738,
-     "indirizzo": "prodotto/barre-temperate-e-rettificate-da-metri-6",
-     "nome": "Barre temperate e rettificate da metri 6"
-    }
-   ],
-   "da_verificare": []
-  },
-  {
-   "codice": "rulli-per-raddrizzatubo",
-   "nome": {
-    "it": "Rulli per raddrizzatubo"
-   },
-   "categorie": [
-    "per-tubo"
-   ],
-   "macchine": [
-    "raddrizzatubo"
-   ],
-   "descrizione": {
-    "it": "Rulli iperbolici completi di boccole. Ogni raddrizzatore ha 5 gruppi di raddrizzatura, con coppie di rulli montate oblique."
-   },
-   "dati": [],
    "condizioni": [],
    "unita": "pezzi",
-   "parametri": [],
-   "varianti": {
+   "opzioni": [],
+   "gruppo": {
+    "codice": "mrt5",
     "etichetta": {
      "it": "Modello"
     },
-    "voci": [
-     {
-      "codice": "rulli-per-raddrizzatubo-mrt5",
-      "nome": {
-       "it": "VM/MRT5"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Tubo"
-        },
-        "valore": {
-         "it": "da 3 a 11 mm"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/MRT5"
-      ],
-      "visibile": true
-     },
-     {
-      "codice": "rulli-per-raddrizzatubo-mrt5m",
-      "nome": {
-       "it": "VM/MRT5M"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Tubo"
-        },
-        "valore": {
-         "it": "da 10 a 30 mm"
-        }
-       },
-       {
-        "nome": {
-         "it": "Attacco quadro"
-        },
-        "valore": {
-         "it": "18 × 18"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/MRT5M"
-      ],
-      "visibile": true
-     },
-     {
-      "codice": "rulli-per-raddrizzatubo-mrt5m50",
-      "nome": {
-       "it": "VM/MRT5M50"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Tubi e barre"
-        },
-        "valore": {
-         "it": "da 25 a 63 mm"
-        }
-       },
-       {
-        "nome": {
-         "it": "Materiale"
-        },
-        "valore": {
-         "it": "acciaio speciale temperato"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/MRT5M50"
-      ],
-      "visibile": true
-     }
-    ]
+    "voce": {
+     "it": "VM/MRT5"
+    }
    },
    "foto": [
     {
@@ -1175,116 +2681,198 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15722,
-     "indirizzo": "prodotto/rullo-per-raddrizzatore-completo-di-boccole-vm-mrt5",
-     "nome": "Rullo per raddrizzatore completo di boccole VM/MRT5"
-    },
-    {
-     "id": 15741,
-     "indirizzo": "prodotto/rullo-per-raddrizzatore-completo-di-boccole-vm-mrt5m",
-     "nome": "Rullo per raddrizzatore completo di boccole VM/MRT5M"
-    },
-    {
-     "id": 15742,
-     "indirizzo": "prodotto/rullo-per-raddrizzatore-completo-di-boccole-vm-mrt5m50",
-     "nome": "Rullo per raddrizzatore completo di boccole VM/MRT5M50"
-    }
-   ],
    "da_verificare": [
-    "Le foto sono identiche per i tre modelli.",
-    "Lo store li metteva entrambi in «Raddrizzatori», senza distinguere: confermare quale va sul raddrizzatubo e quale sulla raddrizzatrice per profili."
+    "Le foto sono identiche per i tre modelli MRT5."
    ]
   },
   {
-   "codice": "set-rulli-piani",
+   "id": 15741,
+   "codice": "rullo-per-raddrizzatore-completo-di-boccole-vm-mrt5m",
    "nome": {
-    "it": "Set di rulli piani in acciaio"
+    "it": "Rullo per raddrizzatore completo di boccole VM/MRT5M"
    },
    "categorie": [
-    "per-tubo"
-   ],
-   "macchine": [
-    "raddrizzatrici-profili"
+    "raddrizzatori"
    ],
    "descrizione": {
-    "it": "Rulli per raddrizzatrici per profili."
+    "it": "Rullo per raddrizzatubo VM/MRT5M completo di boccole. I raddrizzatori sono dotati di 5 gruppi di raddrizzatura costituiti da coppie di rulli iperbolici montati obliquamente e con inclinazione contraria per ogni coppia."
    },
-   "dati": [],
-   "condizioni": [
+   "dati": [
     {
-     "it": "Il prezzo è per un set di 14 rulli; quantità diverse su richiesta."
+     "nome": {
+      "it": "Diametro del tubo"
+     },
+     "valore": {
+      "it": "da 10 a 30 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Attacco quadrato"
+     },
+     "valore": {
+      "it": "18 × 18"
+     }
     }
    ],
-   "unita": "set",
-   "parametri": [],
-   "varianti": {
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "mrt5",
     "etichetta": {
      "it": "Modello"
     },
-    "voci": [
-     {
-      "codice": "set-rulli-piani-rdp1",
-      "nome": {
-       "it": "VM/RDP1"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Profilo"
-        },
-        "valore": {
-         "it": "da 2 a 6 mm"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/RDP1"
-      ],
-      "visibile": true
+    "voce": {
+     "it": "VM/MRT5M"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15742-0.webp",
+     "l": 822,
+     "a": 1100
+    },
+    {
+     "file": "ricambi/15742-1.webp",
+     "l": 822,
+     "a": 1100
+    },
+    {
+     "file": "ricambi/15742-2.webp",
+     "l": 1100,
+     "a": 825
+    },
+    {
+     "file": "ricambi/15742-3.webp",
+     "l": 822,
+     "a": 1100
+    },
+    {
+     "file": "ricambi/15742-4.webp",
+     "l": 821,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Le foto sono identiche per i tre modelli MRT5."
+   ]
+  },
+  {
+   "id": 15742,
+   "codice": "rullo-per-raddrizzatore-completo-di-boccole-vm-mrt5m50",
+   "nome": {
+    "it": "Rullo per raddrizzatore completo di boccole VM/MRT5M50"
+   },
+   "categorie": [
+    "raddrizzatori"
+   ],
+   "descrizione": {
+    "it": "Rullo per raddrizzatubo VM/MRT5M50 completo di boccole. Pezzo costruito in acciaio speciale temperato con iperbole idonea a raddrizzare tubi e/o barre."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Diametro di tubi e barre"
      },
-     {
-      "codice": "set-rulli-piani-rdp2",
-      "nome": {
-       "it": "VM/RDP2"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Profilo"
-        },
-        "valore": {
-         "it": "da 5 a 15 mm"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/RDP2"
-      ],
-      "visibile": true
-     },
-     {
-      "codice": "set-rulli-piani-rdp3",
-      "nome": {
-       "it": "VM/RDP3"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Profilo"
-        },
-        "valore": {
-         "it": "da 10 a 35 mm"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/RDP3"
-      ],
-      "visibile": true
+     "valore": {
+      "it": "da 25 a 63 mm"
      }
-    ]
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "mrt5",
+    "etichetta": {
+     "it": "Modello"
+    },
+    "voce": {
+     "it": "VM/MRT5M50"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15742-0.webp",
+     "l": 822,
+     "a": 1100
+    },
+    {
+     "file": "ricambi/15742-1.webp",
+     "l": 822,
+     "a": 1100
+    },
+    {
+     "file": "ricambi/15742-2.webp",
+     "l": 1100,
+     "a": 825
+    },
+    {
+     "file": "ricambi/15742-3.webp",
+     "l": 822,
+     "a": 1100
+    },
+    {
+     "file": "ricambi/15742-4.webp",
+     "l": 821,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Le foto sono identiche per i tre modelli MRT5."
+   ]
+  },
+  {
+   "id": 15728,
+   "codice": "set-14-rulli-piani-in-acciaio-vm-rdp1",
+   "nome": {
+    "it": "Set 14 rulli piani in acciaio VM/RDP1"
+   },
+   "categorie": [
+    "raddrizzatori"
+   ],
+   "descrizione": {
+    "it": "Rulli utilizzati nelle raddrizzatrici per profili."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Dimensioni del profilo"
+     },
+     "valore": {
+      "it": "da 2 a 6 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Rulli nel set"
+     },
+     "valore": {
+      "it": "14"
+     }
+    }
+   ],
+   "condizioni": [
+    {
+     "it": "Il prezzo si intende per un set di 14 rulli."
+    },
+    {
+     "it": "Su richiesta può essere spedita una quantità diversa."
+    }
+   ],
+   "unita": "set",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "rdp",
+    "etichetta": {
+     "it": "Modello"
+    },
+    "voce": {
+     "it": "VM/RDP1"
+    }
    },
    "foto": [
     {
@@ -1299,349 +2887,424 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15728,
-     "indirizzo": "prodotto/set-14-rulli-piani-in-acciaio-vm-rdp1",
-     "nome": "Set 14 rulli piani in acciaio VM/RDP1"
-    },
-    {
-     "id": 15744,
-     "indirizzo": "prodotto/set-14-rulli-piani-in-acciaio-vm-rdp2",
-     "nome": "Set 14 rulli piani in acciaio VM/RDP2"
-    },
-    {
-     "id": 15745,
-     "indirizzo": "prodotto/set-14-rulli-piani-in-acciaio-vm-rdp3",
-     "nome": "Set 14 rulli piani in acciaio VM/RDP3"
-    }
-   ],
    "da_verificare": [
-    "Il modello è scritto RDP nel titolo e RPD nel testo: qual è giusto?",
-    "Lo store li metteva entrambi in «Raddrizzatori», senza distinguere: confermare quale va sul raddrizzatubo e quale sulla raddrizzatrice per profili."
+    "Nel titolo è «RDP», nel testo «RPD» (anche su mechanicalparts.it): qual è giusto?"
    ]
   },
   {
-   "codice": "sfere-in-ghisa",
+   "id": 15744,
+   "codice": "set-14-rulli-piani-in-acciaio-vm-rdp2",
    "nome": {
-    "it": "Sfere in ghisa"
+    "it": "Set 14 rulli piani in acciaio VM/RDP2"
    },
    "categorie": [
-    "per-ceneri",
-    "per-catalizzatori"
-   ],
-   "macchine": [
-    "mulini-a-sfere"
+    "raddrizzatori"
    ],
    "descrizione": {
-    "it": "In ghisa sabbiata e sbavata. Si inseriscono nel rotore dei mulini per macinare il prodotto."
-   },
-   "dati": [],
-   "condizioni": [],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": {
-    "etichetta": {
-     "it": "Diametro"
-    },
-    "voci": [
-     {
-      "codice": "sfere-in-ghisa-60",
-      "nome": {
-       "it": "60 mm"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Peso"
-        },
-        "valore": {
-         "it": "630 g"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/60P",
-       "VM/80P",
-       "VM/120P",
-       "VM/MA50",
-       "VM/MA70"
-      ],
-      "visibile": true
-     },
-     {
-      "codice": "sfere-in-ghisa-80",
-      "nome": {
-       "it": "80 mm"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Peso"
-        },
-        "valore": {
-         "it": "1,8 kg"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/60P",
-       "VM/80P",
-       "VM/120P",
-       "VM/MA50",
-       "VM/MA70"
-      ],
-      "visibile": true
-     },
-     {
-      "codice": "sfere-in-ghisa-100",
-      "nome": {
-       "it": "100 mm"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Peso"
-        },
-        "valore": {
-         "it": "3,82 kg"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/60P",
-       "VM/80P",
-       "VM/120P",
-       "VM/MA50",
-       "VM/MA70"
-      ],
-      "visibile": true
-     },
-     {
-      "codice": "sfere-in-ghisa-120",
-      "nome": {
-       "it": "120 mm"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Peso"
-        },
-        "valore": {
-         "it": "6,60 kg"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/80P",
-       "VM/120P",
-       "VM/MA50",
-       "VM/MA70"
-      ],
-      "visibile": true
-     }
-    ]
-   },
-   "foto": [
-    {
-     "file": "ricambi/15813-0.webp",
-     "l": 800,
-     "a": 800
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15812,
-     "indirizzo": "prodotto/sfera-in-ghisa-diam-60",
-     "nome": "Sfera in ghisa diam. 60"
-    },
-    {
-     "id": 15813,
-     "indirizzo": "prodotto/sfera-in-ghisa-diam-80",
-     "nome": "Sfera in ghisa diam. 80"
-    },
-    {
-     "id": 15597,
-     "indirizzo": "prodotto/sfera-in-ghisa-diam-100",
-     "nome": "Sfera in ghisa diam. 100"
-    },
-    {
-     "id": 15811,
-     "indirizzo": "prodotto/sfera-in-ghisa-diam-120",
-     "nome": "Sfera in ghisa diam. 120"
-    }
-   ],
-   "da_verificare": [
-    "Sfera da 60 mm: il modello VM/60P c’è nella descrizione ma non in quella breve."
-   ]
-  },
-  {
-   "codice": "rete-di-filtraggio",
-   "nome": {
-    "it": "Rete di filtraggio"
-   },
-   "categorie": [
-    "per-ceneri",
-    "per-catalizzatori"
-   ],
-   "macchine": [
-    "mulini-a-sfere"
-   ],
-   "descrizione": {
-    "it": "Filtra la polvere macinata all’interno dei rotori del mulino."
+    "it": "Rulli utilizzati nelle raddrizzatrici per profili."
    },
    "dati": [
     {
      "nome": {
-      "it": "Maglie"
+      "it": "Dimensioni del profilo"
      },
      "valore": {
-      "it": "1296 per cm²"
+      "it": "da 5 a 15 mm"
      }
     },
     {
      "nome": {
-      "it": "Mulini"
+      "it": "Rulli nel set"
      },
      "valore": {
-      "it": "VM/60P, VM/80P, VM/120P, VM/MA50, VM/MA70"
-     }
-    }
-   ],
-   "condizioni": [],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
-   "foto": [
-    {
-     "file": "ricambi/15809-0.webp",
-     "l": 1100,
-     "a": 847
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15809,
-     "indirizzo": "prodotto/rete-di-filtraggo",
-     "nome": "Rete di filtraggo"
-    }
-   ],
-   "da_verificare": []
-  },
-  {
-   "codice": "tubo-campionatore",
-   "nome": {
-    "it": "Tubo campionatore"
-   },
-   "categorie": [
-    "per-ceneri"
-   ],
-   "macchine": [
-    "miscelatori"
-   ],
-   "descrizione": {
-    "it": "Preleva campioni di polveri già miscelate, dal contenitore o dal miscelatore."
-   },
-   "dati": [
-    {
-     "nome": {
-      "it": "Miscelatori"
-     },
-     "valore": {
-      "it": "VM/MX5, MX10, MX20, MX30, MX50, MX100, MX150"
-     }
-    }
-   ],
-   "condizioni": [],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
-   "foto": [
-    {
-     "file": "ricambi/15819-0.webp",
-     "l": 250,
-     "a": 250
-    },
-    {
-     "file": "ricambi/15819-1.webp",
-     "l": 250,
-     "a": 250
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15819,
-     "indirizzo": "prodotto/tubo-campionatore-per-miscelatore",
-     "nome": "Tubo campionatore per miscelatore"
-    }
-   ],
-   "da_verificare": []
-  },
-  {
-   "codice": "spazzola-in-pelle",
-   "nome": {
-    "it": "Spazzola in pelle per miscelatore"
-   },
-   "categorie": [
-    "per-ceneri"
-   ],
-   "macchine": [
-    "miscelatori"
-   ],
-   "descrizione": {
-    "it": "Raschiatore in pelle da applicare alle pale del gruppo rotante."
-   },
-   "dati": [
-    {
-     "nome": {
-      "it": "Miscelatori"
-     },
-     "valore": {
-      "it": "VM/MX5, MX10, MX20, MX30, MX50, MX100, MX150"
+      "it": "14"
      }
     }
    ],
    "condizioni": [
     {
-     "it": "Spese di spedizione calcolate dopo l’ordine."
+     "it": "Il prezzo si intende per un set di 14 rulli."
+    },
+    {
+     "it": "Su richiesta può essere spedita una quantità diversa."
     }
    ],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
+   "unita": "set",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "rdp",
+    "etichetta": {
+     "it": "Modello"
+    },
+    "voce": {
+     "it": "VM/RDP2"
+    }
+   },
    "foto": [
     {
-     "file": "ricambi/15814-0.webp",
-     "l": 250,
-     "a": 250
+     "file": "ricambi/15745-0.webp",
+     "l": 822,
+     "a": 1100
+    },
+    {
+     "file": "ricambi/15745-1.webp",
+     "l": 823,
+     "a": 1100
     }
    ],
    "visibile": true,
-   "origine": [
+   "da_verificare": [
+    "Nel titolo è «RDP», nel testo «RPD» (anche su mechanicalparts.it): qual è giusto?"
+   ]
+  },
+  {
+   "id": 15745,
+   "codice": "set-14-rulli-piani-in-acciaio-vm-rdp3",
+   "nome": {
+    "it": "Set 14 rulli piani in acciaio VM/RDP3"
+   },
+   "categorie": [
+    "raddrizzatori"
+   ],
+   "descrizione": {
+    "it": "Rulli utilizzati nelle raddrizzatrici per profili."
+   },
+   "dati": [
     {
-     "id": 15814,
-     "indirizzo": "prodotto/spazzola-in-pelle-per-miscelatore",
-     "nome": "Spazzola in pelle per miscelatore"
+     "nome": {
+      "it": "Dimensioni del profilo"
+     },
+     "valore": {
+      "it": "da 10 a 35 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Rulli nel set"
+     },
+     "valore": {
+      "it": "14"
+     }
     }
    ],
+   "condizioni": [
+    {
+     "it": "Il prezzo si intende per un set di 14 rulli."
+    },
+    {
+     "it": "Su richiesta può essere spedita una quantità diversa."
+    }
+   ],
+   "unita": "set",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "rdp",
+    "etichetta": {
+     "it": "Modello"
+    },
+    "voce": {
+     "it": "VM/RDP3"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15745-0.webp",
+     "l": 822,
+     "a": 1100
+    },
+    {
+     "file": "ricambi/15745-1.webp",
+     "l": 823,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Nel titolo è «RDP», nel testo «RPD» (anche su mechanicalparts.it): qual è giusto?"
+   ]
+  },
+  {
+   "id": 15702,
+   "codice": "filtro-assoluto",
+   "nome": {
+    "it": "Filtro assoluto"
+   },
+   "categorie": [
+    "pulitrici"
+   ],
+   "descrizione": {
+    "it": "I filtri assoluti sono utilizzati nelle pulitrici. Filtro piano a pieghe profonde EPA classe E10 secondo EN 1822:2010 (E ≥ 85% @ MPPS). La soluzione a piega profonda offre una grande superficie filtrante e rappresenta un’alternativa vantaggiosa al filtro poliedro. Carta di fibra di vetro idrorepellente pieghettata a passo calibrato, con separazione a filo termoplastico."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Dimensioni"
+     },
+     "valore": {
+      "it": "610 × 610 × h 290 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Classe"
+     },
+     "valore": {
+      "it": "EPA E10, EN 1822:2010"
+     }
+    },
+    {
+     "nome": {
+      "it": "Profondità delle pieghe"
+     },
+     "valore": {
+      "it": "120 mm"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15702-0.webp",
+     "l": 754,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Nel testo «pieghettata a basso calibrato»: corretto in «passo calibrato», come su mechanicalparts.it."
+   ]
+  },
+  {
+   "id": 15705,
+   "codice": "filtro-a-cartuccia-h-1000-mm",
+   "nome": {
+    "it": "Filtro a cartuccia h 1000 mm"
+   },
+   "categorie": [
+    "pulitrici"
+   ],
+   "descrizione": {
+    "it": "Filtro a cartuccia per banco pulitrice per orafi. Tessuto filtrante 100% poliestere, un lato aperto con bordo in gomma. La cartuccia Ø 450 h 660 viene utilizzata per le prime tipologie di banchi, la Ø 325 h 660 nella pulitrice 1 posto, attualmente fuori produzione."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Tessuto filtrante"
+     },
+     "valore": {
+      "it": "100% poliestere, 270 g/m²"
+     }
+    },
+    {
+     "nome": {
+      "it": "Pieghe (h 660)"
+     },
+     "valore": {
+      "it": "145"
+     }
+    },
+    {
+     "nome": {
+      "it": "Superficie (h 660)"
+     },
+     "valore": {
+      "it": "6,5 m² Ø 450; 4 m² Ø 325"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "misura",
+     "nome": {
+      "it": "Misura"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "h 1000 mm, Ø 450 mm"
+      },
+      {
+       "it": "h 660 mm, Ø 450 mm"
+      },
+      {
+       "it": "h 660 mm, Ø 325 mm"
+      }
+     ],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15705-0.webp",
+     "l": 768,
+     "a": 1024
+    },
+    {
+     "file": "ricambi/15705-1.webp",
+     "l": 468,
+     "a": 1100
+    },
+    {
+     "file": "ricambi/15705-2.webp",
+     "l": 768,
+     "a": 1024
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Cartuccia da 1000 mm: superficie 10 m² in un punto e 11 in un altro. Tolta finché non è confermata.",
+    "«Un lato aperto» e «aperta da entrambi i lati» compaiono nella stessa frase.",
+    "Il titolo dice h 1000, ma la scheda contiene tre cartucce."
+   ]
+  },
+  {
+   "id": 15709,
+   "codice": "lamella-in-acciaio-per-filtro-autopulente",
+   "nome": {
+    "it": "Lamella in acciaio per filtro autopulente"
+   },
+   "categorie": [
+    "pulitrici"
+   ],
+   "descrizione": {
+    "it": "Lamella in acciaio armonico per filtro autopulente per banco pulitrice."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "acciaio armonico"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15709-0.webp",
+     "l": 822,
+     "a": 1100
+    },
+    {
+     "file": "ricambi/15709-1.webp",
+     "l": 822,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
    "da_verificare": []
   },
   {
-   "codice": "crogiolo",
+   "id": 15712,
+   "codice": "spazzola-di-ricambio-per-filtro-autopulente",
+   "nome": {
+    "it": "Spazzola di ricambio per filtro autopulente"
+   },
+   "categorie": [
+    "pulitrici"
+   ],
+   "descrizione": {
+    "it": "Spazzola di ricambio per filtro autopulente per banco pulitrice."
+   },
+   "dati": [],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15712-0.webp",
+     "l": 1100,
+     "a": 499
+    },
+    {
+     "file": "ricambi/15712-1.webp",
+     "l": 977,
+     "a": 977
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Descrizione breve copiata da un altro articolo: usata quella lunga."
+   ]
+  },
+  {
+   "id": 15717,
+   "codice": "spine-filettate-dx-e-sx",
+   "nome": {
+    "it": "Spine filettate dx e sx"
+   },
+   "categorie": [
+    "pulitrici"
+   ],
+   "descrizione": {
+    "it": "Spina conica con filettatura esterna a destra o a sinistra, supporto spazzola per banco pulitrice per orafi."
+   },
+   "dati": [],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "filettatura",
+     "nome": {
+      "it": "Caratteristiche spine"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "Destre"
+      },
+      {
+       "it": "Sinistre"
+      }
+     ],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15717-0.webp",
+     "l": 822,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Il testo dello store annuncia un menù a tendina destre/sinistre che sulla pagina manca: aggiunto."
+   ]
+  },
+  {
+   "id": 15644,
+   "codice": "crogiolo-di-ricambio",
    "nome": {
     "it": "Crogiolo di ricambio"
    },
    "categorie": [
-    "per-ceneri"
-   ],
-   "macchine": [
     "forni-a-microonde"
    ],
    "descrizione": {
-    "it": "In ceramica speciale, vetrificato all’interno e all’esterno."
+    "it": "Crogiolo in ceramica speciale per forni a microonde, vetrificato all’interno e all’esterno."
    },
    "dati": [
     {
@@ -1650,6 +3313,14 @@
      },
      "valore": {
       "it": "60 l"
+     }
+    },
+    {
+     "nome": {
+      "it": "Temperatura di esercizio"
+     },
+     "valore": {
+      "it": "1650 °C"
      }
     },
     {
@@ -1675,20 +3346,12 @@
      "valore": {
       "it": "495 mm"
      }
-    },
-    {
-     "nome": {
-      "it": "Temperatura di esercizio"
-     },
-     "valore": {
-      "it": "1650 °C"
-     }
     }
    ],
    "condizioni": [],
    "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
+   "opzioni": [],
+   "gruppo": null,
    "foto": [
     {
      "file": "ricambi/15644-0.webp",
@@ -1702,126 +3365,21 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15644,
-     "indirizzo": "prodotto/crogiolo-di-ricambio",
-     "nome": "Crogiolo di ricambio"
-    }
-   ],
-   "da_verificare": []
+   "da_verificare": [
+    "Descrizione breve copiata da un altro articolo: usata quella lunga."
+   ]
   },
   {
-   "codice": "vetri-di-quarzo",
+   "id": 15657,
+   "codice": "guarnizione-in-teflon-16x16",
    "nome": {
-    "it": "Vetri di quarzo"
+    "it": "Guarnizione in teflon 16×16"
    },
    "categorie": [
-    "per-ceneri"
-   ],
-   "macchine": [
     "forni-a-microonde"
    ],
    "descrizione": {
-    "it": "Per il forno VM/FMW. Il quarzo isola bene dall’elettricità e si dilata pochissimo con il calore."
-   },
-   "dati": [
-    {
-     "nome": {
-      "it": "Dimensioni"
-     },
-     "valore": {
-      "it": "9,5 × 5,5 cm"
-     }
-    }
-   ],
-   "condizioni": [],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
-   "foto": [
-    {
-     "file": "ricambi/15661-1.webp",
-     "l": 792,
-     "a": 501
-    },
-    {
-     "file": "ricambi/15661-2.webp",
-     "l": 1100,
-     "a": 702
-    },
-    {
-     "file": "ricambi/15661-0.webp",
-     "l": 640,
-     "a": 640
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15661,
-     "indirizzo": "prodotto/vetri-di-quarzo",
-     "nome": "Vetri di quarzo"
-    }
-   ],
-   "da_verificare": []
-  },
-  {
-   "codice": "set-o-ring",
-   "nome": {
-    "it": "Set o-ring"
-   },
-   "categorie": [
-    "per-ceneri"
-   ],
-   "macchine": [
-    "forni-a-microonde"
-   ],
-   "descrizione": {
-    "it": "In silicone naturale: sigillano il vetrino di quarzo nel suo supporto, dentro la camera di bruciatura."
-   },
-   "dati": [],
-   "condizioni": [
-    {
-     "it": "Altri tipi su richiesta."
-    },
-    {
-     "it": "Spese di spedizione calcolate dopo l’ordine."
-    }
-   ],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
-   "foto": [
-    {
-     "file": "ricambi/15659-0.webp",
-     "l": 821,
-     "a": 1100
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15659,
-     "indirizzo": "prodotto/set-o-ring",
-     "nome": "Set O-Ring"
-    }
-   ],
-   "da_verificare": []
-  },
-  {
-   "codice": "guarnizione-in-teflon",
-   "nome": {
-    "it": "Guarnizione in teflon"
-   },
-   "categorie": [
-    "per-ceneri"
-   ],
-   "macchine": [
-    "forni-a-microonde"
-   ],
-   "descrizione": {
-    "it": "Guarnizione per forni a microonde."
+    "it": "Guarnizione in teflon per forni a microonde."
    },
    "dati": [
     {
@@ -1835,8 +3393,8 @@
    ],
    "condizioni": [],
    "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
+   "opzioni": [],
+   "gruppo": null,
    "foto": [
     {
      "file": "ricambi/15657-0.webp",
@@ -1845,435 +3403,734 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15657,
-     "indirizzo": "prodotto/guarnizione-in-teflon-16x16",
-     "nome": "Guarnizione in teflon 16×16"
-    }
-   ],
    "da_verificare": [
-    "La scheda attuale non ha testo: servono descrizione, unità di misura e come si vende (a metro?)."
+    "La scheda dello store non ha testo. Su mechanicalparts.it: «per sportello 16x16 – 2.25 m»."
    ]
   },
   {
-   "codice": "filtro-a-cartuccia",
+   "id": 15659,
+   "codice": "set-o-ring",
    "nome": {
-    "it": "Filtro a cartuccia"
+    "it": "Set O-Ring"
    },
    "categorie": [
-    "per-pulitura"
-   ],
-   "macchine": [
-    "banco-pulitrice"
+    "forni-a-microonde"
    ],
    "descrizione": {
-    "it": "Tessuto filtrante 100% poliestere da 270 g/m², con bordo in gomma."
-   },
-   "dati": [],
-   "condizioni": [],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": {
-    "etichetta": {
-     "it": "Misura"
-    },
-    "voci": [
-     {
-      "codice": "filtro-a-cartuccia-660-450",
-      "nome": {
-       "it": "660 mm, Ø 450"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Superficie"
-        },
-        "valore": {
-         "it": "6,5 m²"
-        }
-       },
-       {
-        "nome": {
-         "it": "Pieghe"
-        },
-        "valore": {
-         "it": "145"
-        }
-       },
-       {
-        "nome": {
-         "it": "Uso"
-        },
-        "valore": {
-         "it": "primi banchi pulitrice"
-        }
-       }
-      ],
-      "modelli": [],
-      "visibile": true
-     },
-     {
-      "codice": "filtro-a-cartuccia-660-325",
-      "nome": {
-       "it": "660 mm, Ø 325"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Superficie"
-        },
-        "valore": {
-         "it": "4 m²"
-        }
-       },
-       {
-        "nome": {
-         "it": "Pieghe"
-        },
-        "valore": {
-         "it": "145"
-        }
-       },
-       {
-        "nome": {
-         "it": "Uso"
-        },
-        "valore": {
-         "it": "pulitrice 1 posto, fuori produzione"
-        }
-       }
-      ],
-      "modelli": [],
-      "visibile": true
-     },
-     {
-      "codice": "filtro-a-cartuccia-1000-450",
-      "nome": {
-       "it": "1000 mm, Ø 450"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Uso"
-        },
-        "valore": {
-         "it": "banco pulitrice"
-        }
-       }
-      ],
-      "modelli": [],
-      "visibile": true
-     }
-    ]
-   },
-   "foto": [
-    {
-     "file": "ricambi/15705-0.webp",
-     "l": 768,
-     "a": 1024
-    },
-    {
-     "file": "ricambi/15705-1.webp",
-     "l": 468,
-     "a": 1100
-    },
-    {
-     "file": "ricambi/15705-2.webp",
-     "l": 768,
-     "a": 1024
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15705,
-     "indirizzo": "prodotto/filtro-a-cartuccia-h-1000-mm",
-     "nome": "Filtro a cartuccia h 1000 mm"
-    }
-   ],
-   "da_verificare": [
-    "Filtro da 1000 mm: la superficie è 10 m² in un punto e 11 in un altro. Tolta finché non è confermata.",
-    "«Un lato aperto» e «aperta da entrambi i lati» compaiono nella stessa frase."
-   ]
-  },
-  {
-   "codice": "filtro-assoluto",
-   "nome": {
-    "it": "Filtro assoluto"
-   },
-   "categorie": [
-    "per-pulitura"
-   ],
-   "macchine": [
-    "banco-pulitrice"
-   ],
-   "descrizione": {
-    "it": "Filtro piano a pieghe profonde, in carta di fibra di vetro idrorepellente."
+    "it": "Set o-ring in silicone naturale per la sigillatura del vetrino di quarzo nel suo supporto, all’interno della camera di bruciatura del forno a microonde."
    },
    "dati": [
     {
      "nome": {
-      "it": "Classe"
+      "it": "Materiale"
      },
      "valore": {
-      "it": "EPA E10 (EN 1822:2010)"
+      "it": "silicone naturale"
      }
+    }
+   ],
+   "condizioni": [
+    {
+     "it": "Per altre tipologie mandare richiesta."
     },
+    {
+     "it": "I costi di spedizione verranno calcolati a seguito dell’ordine."
+    }
+   ],
+   "unita": "set",
+   "opzioni": [
+    {
+     "codice": "oring",
+     "nome": {
+      "it": "O-ring"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "152"
+      },
+      {
+       "it": "155"
+      },
+      {
+       "it": "237"
+      }
+     ],
+     "multipla": true,
+     "separa": true,
+     "obbligatoria": true,
+     "altra": {
+      "it": "Altra tipologia su richiesta"
+     },
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15659-0.webp",
+     "l": 821,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": []
+  },
+  {
+   "id": 15661,
+   "codice": "vetri-di-quarzo",
+   "nome": {
+    "it": "Vetri di quarzo"
+   },
+   "categorie": [
+    "forni-a-microonde"
+   ],
+   "descrizione": {
+    "it": "Vetri di quarzo per forno a microonde VM/FMW. Il quarzo è un buonissimo isolante elettrico, ha un basso coefficiente di espansione termica e un alto grado di purezza: può essere utilizzato in diversi settori, per esempio chimico e forni industriali."
+   },
+   "dati": [
     {
      "nome": {
       "it": "Dimensioni"
      },
      "valore": {
-      "it": "610 × 610 × 290 mm"
+      "it": "9,5 × 5,5 cm"
      }
     },
     {
      "nome": {
-      "it": "Profondità pieghe"
+      "it": "Forno"
+     },
+     "valore": {
+      "it": "VM/FMW"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15661-0.webp",
+     "l": 640,
+     "a": 640
+    },
+    {
+     "file": "ricambi/15661-1.webp",
+     "l": 792,
+     "a": 501
+    },
+    {
+     "file": "ricambi/15661-2.webp",
+     "l": 1100,
+     "a": 702
+    }
+   ],
+   "visibile": true,
+   "da_verificare": []
+  },
+  {
+   "id": 15812,
+   "codice": "sfera-in-ghisa-diam-60",
+   "nome": {
+    "it": "Sfera in ghisa diam. 60"
+   },
+   "categorie": [
+    "mulini-a-sfere-per-catalizzatori-ceramici",
+    "mulini-a-sfere-per-ceneri"
+   ],
+   "descrizione": {
+    "it": "Le sfere in ghisa sono costituite da materiale sabbiato e sbavato. Vengono inserite all’interno del rotore dei mulini per ceneri per macinare il prodotto."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Diametro"
+     },
+     "valore": {
+      "it": "60 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Peso"
+     },
+     "valore": {
+      "it": "630 g"
+     }
+    },
+    {
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "ghisa sabbiata e sbavata"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "mulino",
+     "nome": {
+      "it": "Mulini polverizzatori"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "VM/60P"
+      },
+      {
+       "it": "VM/80P"
+      },
+      {
+       "it": "VM/120P"
+      },
+      {
+       "it": "VM/MA50"
+      },
+      {
+       "it": "VM/MA70"
+      }
+     ],
+     "multipla": true,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": {
+    "codice": "sfere",
+    "etichetta": {
+     "it": "Diametro"
+    },
+    "voce": {
+     "it": "60 mm"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15813-0.webp",
+     "l": 800,
+     "a": 800
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "VM/60P è nella descrizione lunga ma non in quella breve."
+   ]
+  },
+  {
+   "id": 15813,
+   "codice": "sfera-in-ghisa-diam-80",
+   "nome": {
+    "it": "Sfera in ghisa diam. 80"
+   },
+   "categorie": [
+    "mulini-a-sfere-per-catalizzatori-ceramici",
+    "mulini-a-sfere-per-ceneri"
+   ],
+   "descrizione": {
+    "it": "Le sfere in ghisa sono costituite da materiale sabbiato e sbavato. Vengono inserite all’interno del rotore dei mulini per ceneri per macinare il prodotto."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Diametro"
+     },
+     "valore": {
+      "it": "80 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Peso"
+     },
+     "valore": {
+      "it": "1,8 kg"
+     }
+    },
+    {
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "ghisa sabbiata e sbavata"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "mulino",
+     "nome": {
+      "it": "Mulini polverizzatori"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "VM/60P"
+      },
+      {
+       "it": "VM/80P"
+      },
+      {
+       "it": "VM/120P"
+      },
+      {
+       "it": "VM/MA50"
+      },
+      {
+       "it": "VM/MA70"
+      }
+     ],
+     "multipla": true,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": {
+    "codice": "sfere",
+    "etichetta": {
+     "it": "Diametro"
+    },
+    "voce": {
+     "it": "80 mm"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15813-0.webp",
+     "l": 800,
+     "a": 800
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Sullo store manca il riquadro per scegliere il mulino, presente nelle altre sfere: aggiunto con i modelli scritti nel testo."
+   ]
+  },
+  {
+   "id": 15597,
+   "codice": "sfera-in-ghisa-diam-100",
+   "nome": {
+    "it": "Sfera in ghisa diam. 100"
+   },
+   "categorie": [
+    "mulini-a-sfere-per-catalizzatori-ceramici",
+    "mulini-a-sfere-per-ceneri"
+   ],
+   "descrizione": {
+    "it": "Le sfere in ghisa sono costituite da materiale sabbiato e sbavato. Vengono inserite all’interno del rotore dei mulini per ceneri per macinare il prodotto."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Diametro"
+     },
+     "valore": {
+      "it": "100 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Peso"
+     },
+     "valore": {
+      "it": "3,82 kg"
+     }
+    },
+    {
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "ghisa sabbiata e sbavata"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "mulino",
+     "nome": {
+      "it": "Mulini polverizzatori"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "VM/60P"
+      },
+      {
+       "it": "VM/80P"
+      },
+      {
+       "it": "VM/120P"
+      },
+      {
+       "it": "VM/MA50"
+      },
+      {
+       "it": "VM/MA70"
+      }
+     ],
+     "multipla": true,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": {
+    "codice": "sfere",
+    "etichetta": {
+     "it": "Diametro"
+    },
+    "voce": {
+     "it": "100 mm"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15813-0.webp",
+     "l": 800,
+     "a": 800
+    }
+   ],
+   "visibile": true,
+   "da_verificare": []
+  },
+  {
+   "id": 15811,
+   "codice": "sfera-in-ghisa-diam-120",
+   "nome": {
+    "it": "Sfera in ghisa diam. 120"
+   },
+   "categorie": [
+    "mulini-a-sfere-per-catalizzatori-ceramici",
+    "mulini-a-sfere-per-ceneri"
+   ],
+   "descrizione": {
+    "it": "Le sfere in ghisa sono costituite da materiale sabbiato e sbavato. Vengono inserite all’interno del rotore dei mulini per ceneri per macinare il prodotto."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Diametro"
      },
      "valore": {
       "it": "120 mm"
      }
-    }
-   ],
-   "condizioni": [],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
-   "foto": [
-    {
-     "file": "ricambi/15702-0.webp",
-     "l": 754,
-     "a": 1100
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15702,
-     "indirizzo": "prodotto/filtro-assoluto",
-     "nome": "Filtro assoluto"
-    }
-   ],
-   "da_verificare": []
-  },
-  {
-   "codice": "spazzola-filtro-autopulente",
-   "nome": {
-    "it": "Spazzola per filtro autopulente"
-   },
-   "categorie": [
-    "per-pulitura"
-   ],
-   "macchine": [
-    "banco-pulitrice"
-   ],
-   "descrizione": {
-    "it": "Spazzola di ricambio per il filtro autopulente del banco pulitrice."
-   },
-   "dati": [],
-   "condizioni": [],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
-   "foto": [
-    {
-     "file": "ricambi/15712-0.webp",
-     "l": 1100,
-     "a": 499
     },
     {
-     "file": "ricambi/15712-1.webp",
-     "l": 977,
-     "a": 977
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15712,
-     "indirizzo": "prodotto/spazzola-di-ricambio-per-filtro-autopulente",
-     "nome": "Spazzola di ricambio per filtro autopulente"
-    }
-   ],
-   "da_verificare": []
-  },
-  {
-   "codice": "lamella-filtro-autopulente",
-   "nome": {
-    "it": "Lamella per filtro autopulente"
-   },
-   "categorie": [
-    "per-pulitura"
-   ],
-   "macchine": [
-    "banco-pulitrice"
-   ],
-   "descrizione": {
-    "it": "In acciaio armonico, per il filtro autopulente del banco pulitrice."
-   },
-   "dati": [],
-   "condizioni": [],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
-   "foto": [
-    {
-     "file": "ricambi/15709-0.webp",
-     "l": 822,
-     "a": 1100
-    },
-    {
-     "file": "ricambi/15709-1.webp",
-     "l": 822,
-     "a": 1100
-    }
-   ],
-   "visibile": true,
-   "origine": [
-    {
-     "id": 15709,
-     "indirizzo": "prodotto/lamella-in-acciaio-per-filtro-autopulente",
-     "nome": "Lamella in acciaio per filtro autopulente"
-    }
-   ],
-   "da_verificare": []
-  },
-  {
-   "codice": "spine-filettate",
-   "nome": {
-    "it": "Spine filettate"
-   },
-   "categorie": [
-    "per-pulitura"
-   ],
-   "macchine": [
-    "banco-pulitrice"
-   ],
-   "descrizione": {
-    "it": "Spine coniche con filettatura esterna per banco pulitrice."
-   },
-   "dati": [],
-   "condizioni": [],
-   "unita": "pezzi",
-   "parametri": [],
-   "varianti": {
-    "etichetta": {
-     "it": "Filettatura"
-    },
-    "voci": [
-     {
-      "codice": "spine-filettate-destra",
-      "nome": {
-       "it": "Destra"
-      },
-      "dati": [],
-      "modelli": [],
-      "visibile": true
+     "nome": {
+      "it": "Peso"
      },
-     {
-      "codice": "spine-filettate-sinistra",
-      "nome": {
-       "it": "Sinistra"
-      },
-      "dati": [],
-      "modelli": [],
-      "visibile": true
+     "valore": {
+      "it": "6,60 kg"
      }
-    ]
+    },
+    {
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "ghisa sabbiata e sbavata"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "mulino",
+     "nome": {
+      "it": "Mulini polverizzatori"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "VM/80P"
+      },
+      {
+       "it": "VM/120P"
+      },
+      {
+       "it": "VM/MA50"
+      },
+      {
+       "it": "VM/MA70"
+      }
+     ],
+     "multipla": true,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": {
+    "codice": "sfere",
+    "etichetta": {
+     "it": "Diametro"
+    },
+    "voce": {
+     "it": "120 mm"
+    }
    },
    "foto": [
     {
-     "file": "ricambi/15717-0.webp",
-     "l": 822,
-     "a": 1100
+     "file": "ricambi/15813-0.webp",
+     "l": 800,
+     "a": 800
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15717,
-     "indirizzo": "prodotto/spine-filettate-dx-e-sx",
-     "nome": "Spine filettate dx e sx"
-    }
-   ],
    "da_verificare": []
   },
   {
-   "codice": "cesoia",
+   "id": 15809,
+   "codice": "rete-di-filtraggo",
    "nome": {
-    "it": "Cesoia"
+    "it": "Rete di filtraggio"
    },
    "categorie": [
-    "orafi-basso-fondente"
+    "mulini-a-sfere-per-catalizzatori-ceramici",
+    "mulini-a-sfere-per-ceneri"
    ],
-   "macchine": [
+   "descrizione": {
+    "it": "La rete di filtraggio serve per filtrare la polvere macinata all’interno dei rotori del mulino."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Maglie"
+     },
+     "valore": {
+      "it": "1296 per cm²"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "mulino",
+     "nome": {
+      "it": "Mulini polverizzatori"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "VM/60P"
+      },
+      {
+       "it": "VM/80P"
+      },
+      {
+       "it": "VM/120P"
+      },
+      {
+       "it": "VM/MA50"
+      },
+      {
+       "it": "VM/MA70"
+      }
+     ],
+     "multipla": true,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15809-0.webp",
+     "l": 1100,
+     "a": 847
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Titolo dello store «Rete di filtraggo»: corretto il refuso."
+   ]
+  },
+  {
+   "id": 15814,
+   "codice": "spazzola-in-pelle-per-miscelatore",
+   "nome": {
+    "it": "Spazzola in pelle per miscelatore"
+   },
+   "categorie": [
+    "miscelatori-per-ceneri"
+   ],
+   "descrizione": {
+    "it": "Raschiatore in pelle da applicare alle pale del gruppo rotante all’interno dei nostri miscelatori per polveri."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "pelle"
+     }
+    }
+   ],
+   "condizioni": [
+    {
+     "it": "I costi di spedizione verranno calcolati a seguito dell’ordine."
+    }
+   ],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "miscelatore",
+     "nome": {
+      "it": "Miscelatori"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "VM/MX5 – VM/MX10"
+      },
+      {
+       "it": "VM/MX20 – VM/MX30"
+      },
+      {
+       "it": "VM/MX50"
+      },
+      {
+       "it": "VM/MX100 – VM/MX150"
+      }
+     ],
+     "multipla": true,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15814-0.webp",
+     "l": 250,
+     "a": 250
+    }
+   ],
+   "visibile": true,
+   "da_verificare": []
+  },
+  {
+   "id": 15819,
+   "codice": "tubo-campionatore-per-miscelatore",
+   "nome": {
+    "it": "Tubo campionatore per miscelatore"
+   },
+   "categorie": [
+    "miscelatori-per-ceneri"
+   ],
+   "descrizione": {
+    "it": "Tubo campionatore per prelevare campioni di polveri, in contenitore o nel miscelatore, precedentemente miscelate con i nostri miscelatori per ceneri."
+   },
+   "dati": [],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "miscelatore",
+     "nome": {
+      "it": "Miscelatori"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
+       "it": "VM/MX5 – VM/MX10"
+      },
+      {
+       "it": "VM/MX20 – VM/MX30"
+      },
+      {
+       "it": "VM/MX50"
+      },
+      {
+       "it": "VM/MX100 – VM/MX150"
+      }
+     ],
+     "multipla": true,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15819-0.webp",
+     "l": 250,
+     "a": 250
+    },
+    {
+     "file": "ricambi/15819-1.webp",
+     "l": 250,
+     "a": 250
+    }
+   ],
+   "visibile": true,
+   "da_verificare": []
+  },
+  {
+   "id": 15665,
+   "codice": "cesoia-vmc10",
+   "nome": {
+    "it": "Cesoia VMC10"
+   },
+   "categorie": [
     "cesoie"
    ],
    "descrizione": {
-    "it": "Ricambio per cesoie Violi."
+    "it": "Cesoia di ricambio per VM/C10."
    },
-   "dati": [],
+   "dati": [
+    {
+     "nome": {
+      "it": "Macchina"
+     },
+     "valore": {
+      "it": "VM/C10"
+     }
+    }
+   ],
    "condizioni": [],
    "unita": "pezzi",
-   "parametri": [],
-   "varianti": {
+   "opzioni": [],
+   "gruppo": {
+    "codice": "cesoie",
     "etichetta": {
      "it": "Modello"
     },
-    "voci": [
-     {
-      "codice": "cesoia-c10",
-      "nome": {
-       "it": "VM/C10"
-      },
-      "dati": [],
-      "modelli": [
-       "VM/C10"
-      ],
-      "visibile": true
-     },
-     {
-      "codice": "cesoia-c12",
-      "nome": {
-       "it": "VM/C12"
-      },
-      "dati": [],
-      "modelli": [
-       "VM/C12"
-      ],
-      "visibile": true
-     },
-     {
-      "codice": "cesoia-c20",
-      "nome": {
-       "it": "VM/C20"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Diametro esterno"
-        },
-        "valore": {
-         "it": "200 mm"
-        }
-       },
-       {
-        "nome": {
-         "it": "Diametro interno"
-        },
-        "valore": {
-         "it": "55 mm"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/C20"
-      ],
-      "visibile": true
-     }
-    ]
+    "voce": {
+     "it": "VM/C10"
+    }
    },
    "foto": [
     {
@@ -2288,92 +4145,234 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15665,
-     "indirizzo": "prodotto/cesoia-vmc10",
-     "nome": "Cesoia VMC10"
-    },
-    {
-     "id": 15675,
-     "indirizzo": "prodotto/cesoia-vmc12",
-     "nome": "Cesoia VMC12"
-    },
-    {
-     "id": 15677,
-     "indirizzo": "prodotto/cesoia-vmc20",
-     "nome": "Cesoia VMC20"
-    }
-   ],
    "da_verificare": [
-    "Dalle foto sembra la lama circolare della cesoia: confermare il nome giusto.",
-    "C10 e C12: il diametro interno (250 mm) supera quello esterno (120 mm). Misure tolte finché non sono confermate."
+    "Diametro interno (250 mm) maggiore dell’esterno (120 mm), anche su mechanicalparts.it: misure tolte finché non sono confermate."
    ]
   },
   {
+   "id": 15675,
+   "codice": "cesoia-vmc12",
+   "nome": {
+    "it": "Cesoia VMC12"
+   },
+   "categorie": [
+    "cesoie"
+   ],
+   "descrizione": {
+    "it": "Cesoia di ricambio per VM/C12."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Macchina"
+     },
+     "valore": {
+      "it": "VM/C12"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "cesoie",
+    "etichetta": {
+     "it": "Modello"
+    },
+    "voce": {
+     "it": "VM/C12"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15677-0.webp",
+     "l": 1100,
+     "a": 1100
+    },
+    {
+     "file": "ricambi/15675-1.webp",
+     "l": 1100,
+     "a": 1099
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Diametro interno (250 mm) maggiore dell’esterno (120 mm), anche su mechanicalparts.it: misure tolte finché non sono confermate.",
+    "Descrizione breve copiata da un altro articolo: usata quella lunga."
+   ]
+  },
+  {
+   "id": 15677,
+   "codice": "cesoia-vmc20",
+   "nome": {
+    "it": "Cesoia VMC20"
+   },
+   "categorie": [
+    "cesoie"
+   ],
+   "descrizione": {
+    "it": "Cesoia di ricambio per VM/C20."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Macchina"
+     },
+     "valore": {
+      "it": "VM/C20"
+     }
+    },
+    {
+     "nome": {
+      "it": "Diametro esterno"
+     },
+     "valore": {
+      "it": "200 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Diametro interno"
+     },
+     "valore": {
+      "it": "55 mm"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "cesoie",
+    "etichetta": {
+     "it": "Modello"
+    },
+    "voce": {
+     "it": "VM/C20"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15677-0.webp",
+     "l": 1100,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": []
+  },
+  {
+   "id": 15673,
    "codice": "trascinatore-in-gomma",
    "nome": {
     "it": "Trascinatore in gomma"
    },
    "categorie": [
-    "orafi-basso-fondente"
-   ],
-   "macchine": [
-    "cesoie"
+    "per-macchinari-orafi-e-macchinari-basso-fondente"
    ],
    "descrizione": {
-    "it": "In gomma speciale antiacido e antiolio. Guida e fa avanzare con precisione lamiere sottili, fili o catene verso le lame."
+    "it": "Trascinatore in gomma speciale antiacido e antiolio per le cesoie VM/C10 e VM/C12. È un componente utilizzato per guidare e far avanzare con precisione il materiale (come lamiere sottili, fili o catene) verso le lame della cesoia durante l’operazione di taglio."
    },
-   "dati": [],
+   "dati": [
+    {
+     "nome": {
+      "it": "Cesoie"
+     },
+     "valore": {
+      "it": "VM/C10, VM/C12"
+     }
+    },
+    {
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "gomma antiacido e antiolio"
+     }
+    }
+   ],
    "condizioni": [],
    "unita": "pezzi",
-   "parametri": [],
-   "varianti": {
+   "opzioni": [],
+   "gruppo": {
+    "codice": "trascinatori",
     "etichetta": {
      "it": "Cesoia"
     },
-    "voci": [
-     {
-      "codice": "trascinatore-in-gomma-c10-c12",
-      "nome": {
-       "it": "VM/C10 e VM/C12"
-      },
-      "dati": [],
-      "modelli": [
-       "VM/C10",
-       "VM/C12"
-      ],
-      "visibile": true
+    "voce": {
+     "it": "VM/C10 – C12"
+    }
+   },
+   "foto": [
+    {
+     "file": "ricambi/15673-0.webp",
+     "l": 822,
+     "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Diametro interno (250 mm) maggiore dell’esterno (120 mm), anche su mechanicalparts.it: misure tolte finché non sono confermate.",
+    "Sullo store è solo nella categoria principale, non in «Cesoie»."
+   ]
+  },
+  {
+   "id": 15678,
+   "codice": "trascinatore-in-gomma-vm-c20",
+   "nome": {
+    "it": "Trascinatore in gomma VM/C20"
+   },
+   "categorie": [
+    "per-macchinari-orafi-e-macchinari-basso-fondente"
+   ],
+   "descrizione": {
+    "it": "Trascinatore in gomma speciale antiacido e antiolio per la cesoia VM/C20. È un componente utilizzato per guidare e far avanzare con precisione il materiale (come lamiere sottili, fili o catene) verso le lame della cesoia durante l’operazione di taglio."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Cesoia"
      },
-     {
-      "codice": "trascinatore-in-gomma-c20",
-      "nome": {
-       "it": "VM/C20"
-      },
-      "dati": [
-       {
-        "nome": {
-         "it": "Diametro esterno"
-        },
-        "valore": {
-         "it": "200 mm"
-        }
-       },
-       {
-        "nome": {
-         "it": "Diametro interno"
-        },
-        "valore": {
-         "it": "55 mm"
-        }
-       }
-      ],
-      "modelli": [
-       "VM/C20"
-      ],
-      "visibile": true
+     "valore": {
+      "it": "VM/C20"
      }
-    ]
+    },
+    {
+     "nome": {
+      "it": "Diametro esterno"
+     },
+     "valore": {
+      "it": "200 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Diametro interno"
+     },
+     "valore": {
+      "it": "55 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "gomma antiacido e antiolio"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": {
+    "codice": "trascinatori",
+    "etichetta": {
+     "it": "Cesoia"
+    },
+    "voce": {
+     "it": "VM/C20"
+    }
    },
    "foto": [
     {
@@ -2385,49 +4384,86 @@
      "file": "ricambi/15678-1.webp",
      "l": 822,
      "a": 1100
+    }
+   ],
+   "visibile": true,
+   "da_verificare": [
+    "Sullo store è solo nella categoria principale, non in «Cesoie»."
+   ]
+  },
+  {
+   "id": 15817,
+   "codice": "trascinatore-in-gomma-2",
+   "nome": {
+    "it": "Trascinatore in gomma"
+   },
+   "categorie": [
+    "cesoie"
+   ],
+   "descrizione": {
+    "it": "Trascinatore in gomma speciale antiacido e antiolio per la cesoia VM/C20. È un componente utilizzato per guidare e far avanzare con precisione il materiale (come lamiere sottili, fili o catene) verso le lame della cesoia durante l’operazione di taglio."
+   },
+   "dati": [
+    {
+     "nome": {
+      "it": "Cesoia"
+     },
+     "valore": {
+      "it": "VM/C20"
+     }
     },
     {
-     "file": "ricambi/15673-0.webp",
+     "nome": {
+      "it": "Diametro esterno"
+     },
+     "valore": {
+      "it": "200 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Diametro interno"
+     },
+     "valore": {
+      "it": "55 mm"
+     }
+    },
+    {
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "gomma antiacido e antiolio"
+     }
+    }
+   ],
+   "condizioni": [],
+   "unita": "pezzi",
+   "opzioni": [],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15678-0.webp",
      "l": 822,
      "a": 1100
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15673,
-     "indirizzo": "prodotto/trascinatore-in-gomma",
-     "nome": "Trascinatore in gomma"
-    },
-    {
-     "id": 15678,
-     "indirizzo": "prodotto/trascinatore-in-gomma-vm-c20",
-     "nome": "Trascinatore in gomma VM/C20"
-    },
-    {
-     "id": 15817,
-     "indirizzo": "prodotto/trascinatore-in-gomma-2",
-     "nome": "Trascinatore in gomma"
-    }
-   ],
    "da_verificare": [
-    "C10/C12: diametro interno (250 mm) maggiore dell’esterno (120 mm). Misure tolte finché non sono confermate.",
-    "L’articolo C20 è inserito due volte nello store attuale."
+    "Doppione di «Trascinatore in gomma VM/C20»."
    ]
   },
   {
+   "id": 15693,
    "codice": "gruppo-rotante",
    "nome": {
     "it": "Gruppo rotante"
    },
    "categorie": [
-    "orafi-basso-fondente"
-   ],
-   "macchine": [
     "svuotatore"
    ],
    "descrizione": {
-    "it": "Per la macchina che svuota la lega eutettica dai pezzi elettroformati. I pezzi si posano sulla spugna, separati dai dischi forati."
+    "it": "Gruppo rotante di ricambio per la macchina per la vuotatura della lega eutettica all’interno dei pezzi elettroformati. I pezzi da svuotare vengono posizionati all’interno sulla spugna ad alta temperatura con l’aiuto dei dischi forati separatori."
    },
    "dati": [
     {
@@ -2457,8 +4493,8 @@
    ],
    "condizioni": [],
    "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
+   "opzioni": [],
+   "gruppo": null,
    "foto": [
     {
      "file": "ricambi/15693-0.webp",
@@ -2467,28 +4503,21 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15693,
-     "indirizzo": "prodotto/gruppo-rotante",
-     "nome": "Gruppo rotante"
-    }
-   ],
-   "da_verificare": []
+   "da_verificare": [
+    "Descrizione breve copiata da un altro articolo: usata quella lunga."
+   ]
   },
   {
+   "id": 15690,
    "codice": "dischi-in-lamiera-forata",
    "nome": {
     "it": "Dischi in lamiera forata"
    },
    "categorie": [
-    "orafi-basso-fondente"
-   ],
-   "macchine": [
     "svuotatore"
    ],
    "descrizione": {
-    "it": "Dischi separatori in ferro da usare nel gruppo rotante."
+    "it": "Disco separatore in lamiera forata in ferro per svuotatore. Viene utilizzato nel gruppo rotante per svuotare il nucleo di lega eutettica dei pezzi elettroformati posizionati all’interno. Questo permette di ottimizzare il posizionamento della spugna per alte temperature per la collocazione dei pezzi da svuotare."
    },
    "dati": [
     {
@@ -2518,8 +4547,8 @@
    ],
    "condizioni": [],
    "unita": "pezzi",
-   "parametri": [],
-   "varianti": null,
+   "opzioni": [],
+   "gruppo": null,
    "foto": [
     {
      "file": "ricambi/15690-0.webp",
@@ -2528,30 +4557,29 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15690,
-     "indirizzo": "prodotto/dischi-in-lamiera-forata",
-     "nome": "Dischi in lamiera forata"
-    }
-   ],
    "da_verificare": []
   },
   {
-   "codice": "spugna-alta-temperatura",
+   "id": 15696,
+   "codice": "spugna-per-alta-temperatura",
    "nome": {
     "it": "Spugna per alta temperatura"
    },
    "categorie": [
-    "orafi-basso-fondente"
-   ],
-   "macchine": [
     "svuotatore"
    ],
    "descrizione": {
-    "it": "In melammina espansa, leggera e resistente al calore. Si mette nel cestello dello svuotatore per proteggere il materiale."
+    "it": "La spugna per elettroformatura, detta più precisamente melammina espansa, è un ottimo fonoassorbente e fonoisolante, estremamente leggero e resistente alle temperature. Viene inserita nel cestello dello svuotatore per elettrodeposizione per proteggere il materiale."
    },
    "dati": [
+    {
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "melammina espansa"
+     }
+    },
     {
      "nome": {
       "it": "Spessore"
@@ -2559,43 +4587,49 @@
      "valore": {
       "it": "15 mm"
      }
+    },
+    {
+     "nome": {
+      "it": "Formati"
+     },
+     "valore": {
+      "it": "2500 × 1250 mm o 550 × 550 mm"
+     }
     }
    ],
    "condizioni": [
     {
-     "it": "Il prezzo è al metro quadro."
+     "it": "Il prezzo si intende per m²."
     },
     {
-     "it": "Spese di spedizione calcolate dopo l’ordine."
+     "it": "I costi di spedizione verranno calcolati a seguito dell’ordine."
     }
    ],
    "unita": "m²",
-   "parametri": [],
-   "varianti": {
-    "etichetta": {
-     "it": "Formato"
-    },
-    "voci": [
-     {
-      "codice": "spugna-alta-temperatura-lastra",
-      "nome": {
+   "opzioni": [
+    {
+     "codice": "formato",
+     "nome": {
+      "it": "Formato"
+     },
+     "tipo": "scelta",
+     "voci": [
+      {
        "it": "Lastra intera 2500 × 1250 mm"
       },
-      "dati": [],
-      "modelli": [],
-      "visibile": true
-     },
-     {
-      "codice": "spugna-alta-temperatura-quadrati",
-      "nome": {
-       "it": "Quadrati 550 × 550 mm, su richiesta"
-      },
-      "dati": [],
-      "modelli": [],
-      "visibile": true
-     }
-    ]
-   },
+      {
+       "it": "Quadrati 550 × 550 mm"
+      }
+     ],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": null
+    }
+   ],
+   "gruppo": null,
    "foto": [
     {
      "file": "ricambi/15696-0.webp",
@@ -2604,30 +4638,37 @@
     }
    ],
    "visibile": true,
-   "origine": [
-    {
-     "id": 15696,
-     "indirizzo": "prodotto/spugna-per-alta-temperatura",
-     "nome": "Spugna per alta temperatura"
-    }
-   ],
    "da_verificare": []
   },
   {
-   "codice": "utensile-di-taglio-sgrappolatore",
+   "id": 15686,
+   "codice": "sgrappolatore-microfusione-vmsam",
    "nome": {
-    "it": "Utensile di taglio per sgrappolatore"
+    "it": "Sgrappolatore microfusione VMSAM"
    },
    "categorie": [
-    "orafi-basso-fondente"
-   ],
-   "macchine": [
-    "sgrappolatore"
+    "per-macchinari-orafi-e-macchinari-basso-fondente"
    ],
    "descrizione": {
-    "it": "In acciaio temperato, con seghettatura: taglio pulito anche su dettagli complessi."
+    "it": "Utensile di taglio per sgrappolatore automatico per microfusione VM/SAM. Garantisce un taglio preciso e pulito anche su dettagli complessi. Dotato di seghettatura, il foro viene realizzato in base al diametro fornito."
    },
    "dati": [
+    {
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "acciaio temperato"
+     }
+    },
+    {
+     "nome": {
+      "it": "Macchina"
+     },
+     "valore": {
+      "it": "VM/SAM"
+     }
+    },
     {
      "nome": {
       "it": "Foro"
@@ -2639,24 +4680,27 @@
    ],
    "condizioni": [
     {
-     "it": "Il prezzo è lo stesso per ogni diametro."
+     "it": "Il prezzo rimane lo stesso per ogni diametro."
     }
    ],
    "unita": "pezzi",
-   "parametri": [
+   "opzioni": [
     {
      "codice": "foro",
      "nome": {
       "it": "Diametro del foro"
      },
      "tipo": "numero",
-     "unita": "mm",
-     "min": null,
-     "max": null,
-     "nota": null
+     "voci": [],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": "mm"
     }
    ],
-   "varianti": null,
+   "gruppo": null,
    "foto": [
     {
      "file": "ricambi/15686-0.webp",
@@ -2675,20 +4719,82 @@
     }
    ],
    "visibile": true,
-   "origine": [
+   "da_verificare": [
+    "Stesso testo di «Utensile di taglio sgrappolatore»: probabile doppione. È solo nella categoria principale."
+   ]
+  },
+  {
+   "id": 15824,
+   "codice": "utensile-di-taglio-sgrappolatore",
+   "nome": {
+    "it": "Utensile di taglio sgrappolatore"
+   },
+   "categorie": [
+    "miscelatori-per-ceneri",
+    "sgrappolatore"
+   ],
+   "descrizione": {
+    "it": "Utensile di taglio per sgrappolatore automatico per microfusione VM/SAM. Garantisce un taglio preciso e pulito anche su dettagli complessi. Dotato di seghettatura, il foro viene realizzato in base al diametro fornito."
+   },
+   "dati": [
     {
-     "id": 15686,
-     "indirizzo": "prodotto/sgrappolatore-microfusione-vmsam",
-     "nome": "Sgrappolatore microfusione VMSAM"
+     "nome": {
+      "it": "Materiale"
+     },
+     "valore": {
+      "it": "acciaio temperato"
+     }
     },
     {
-     "id": 15824,
-     "indirizzo": "prodotto/utensile-di-taglio-sgrappolatore",
-     "nome": "Utensile di taglio sgrappolatore"
+     "nome": {
+      "it": "Macchina"
+     },
+     "valore": {
+      "it": "VM/SAM"
+     }
+    },
+    {
+     "nome": {
+      "it": "Foro"
+     },
+     "valore": {
+      "it": "su misura"
+     }
     }
    ],
+   "condizioni": [
+    {
+     "it": "Il prezzo rimane lo stesso per ogni diametro."
+    }
+   ],
+   "unita": "pezzi",
+   "opzioni": [
+    {
+     "codice": "foro",
+     "nome": {
+      "it": "Diametro del foro"
+     },
+     "tipo": "numero",
+     "voci": [],
+     "multipla": false,
+     "separa": false,
+     "obbligatoria": true,
+     "altra": null,
+     "nota": null,
+     "unita": "mm"
+    }
+   ],
+   "gruppo": null,
+   "foto": [
+    {
+     "file": "ricambi/15824-0.webp",
+     "l": 573,
+     "a": 839
+    }
+   ],
+   "visibile": true,
    "da_verificare": [
-    "Nello store attuale c’è due volte, con lo stesso testo."
+    "È anche in «Miscelatori per ceneri», ma serve allo sgrappolatore."
    ]
   }
  ]
